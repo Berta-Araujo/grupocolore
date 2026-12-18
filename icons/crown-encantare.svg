@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="crownGold" x1="0" y1="6" x2="32" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f3d87a"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#b58d1e"/>
+    </linearGradient>
+  </defs>
+  <!-- Coroa real -->
+  <path d="M4 23L2.8 10.5l6.8 5.2L16 7l6.4 8.7 6.8-5.2L28 23a1.5 1.5 0 0 1-1.5 1.4H5.5A1.5 1.5 0 0 1 4 23z" fill="url(#crownGold)" stroke="#9e7818" stroke-width="0.9" stroke-linejoin="round"/>
+  <!-- Base da coroa -->
+  <rect x="4.5" y="24.2" width="23" height="2.8" rx="1.4" fill="#c59b27"/>
+  <!-- Joia rosé central -->
+  <circle cx="16" cy="18.2" r="2.2" fill="#e89bb0" stroke="#c96a8b" stroke-width="0.7"/>
+  <!-- Pérolas nas pontas -->
+  <circle cx="2.8" cy="10" r="1.6" fill="#f3d87a"/>
+  <circle cx="16" cy="6.2" r="1.8" fill="#f3d87a"/>
+  <circle cx="29.2" cy="10" r="1.6" fill="#f3d87a"/>
+</svg>

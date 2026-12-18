@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Descubra qual empresa do Grupo Colorê combina com o seu evento." />
+  
+  <title>Questionário — Grupo Colorê</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="icons/brightness-high-fill.svg">
+</head>
+<body>
+
+   <header class="site-nav">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between gap-3">
+      <a class="brand" href="/">
+        <span>Grupo </span><span>Colorê</span>
+      </a>
+
+      <nav class="brand-logos-nav" aria-label="Empresas do Grupo Colorê">
+        <a href="/empresas/colore" class="brand-logo-link" title="Colorê" aria-label="Ir para a página da Colorê">
+          <img src="imgs/logos/colore-crop.png" alt="Logo Colorê" />
+        </a>
+        <a href="/empresas/quintal-adoleta" class="brand-logo-link" title="Quintal Adoleta" aria-label="Ir para a página da Quintal Adoleta">
+          <img src="imgs/logos/quintal-crop.png" alt="Logo Quintal Adoleta" />
+        </a>
+        <a href="/empresas/luar-do-pijama" class="brand-logo-link" title="Luar do Pijama" aria-label="Ir para a página da Luar do Pijama">
+          <img src="imgs/logos/luar-crop.png" alt="Logo Luar do Pijama" />
+        </a>
+        <a href="/empresas/encantare" class="brand-logo-link" title="Encantare Personagens Vivos" aria-label="Ir para a página da Encantare">
+          <img src="imgs/logos/encantare-crop.png" alt="Logo Encantare" />
+        </a>
+        <a href="/empresas/shine-glow" class="brand-logo-link" title="Shine Glow Open Glitter" aria-label="Ir para a página da Shine Glow">
+          <img src="imgs/logos/shine-crop.png" alt="Logo Shine Glow" />
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>
+    
+  <main class="quiz-page">
+    <div class="quiz-page-container">
+      <a class="quiz-back-link" href="/">← Voltar para as empresas</a>
+      <header class="quiz-page-header">
+        <h1>Vamos encontrar a experiência ideal?</h1>
+        <p>Conte um pouco sobre o seu evento. <br>
+            Ao final, você recebe sugestões que combinam com o que está planejando.</p>
+      </header>
+
+      <form class="quiz-form" id="questionario-form">
+        <fieldset class="quiz-question">
+          <legend><span>1</span> Que tipo de evento você está organizando?</legend>
+          <div class="quiz-options">
+            <label><input type="radio" name="evento" value="infantil" required /><span>Festa infantil</span></label>
+            <label><input type="radio" name="evento" value="pijama" /><span>Noite do pijama</span></label>
+            <label><input type="radio" name="evento" value="celebracao" /><span>Formatura, 15 anos ou casamento</span></label>
+            <label><input type="radio" name="evento" value="corporativo" /><span>Evento corporativo</span></label>
+            <label><input type="radio" name="evento" value="outro" /><span>Outro tipo de comemoração</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="quiz-question">
+          <legend><span>2</span> Qual é a faixa etária das crianças?</legend>
+          <div class="quiz-options">
+            <label><input type="radio" name="idade" value="bebes" required /><span>De 6 meses a 4 anos</span></label>
+            <label><input type="radio" name="idade" value="5a10" /><span>De 5 a 10 anos</span></label>
+            <label><input type="radio" name="idade" value="11a12" /><span>De 11 a 12 anos</span></label>
+            <label><input type="radio" name="idade" value="adolescentes" /><span>Adolescentes ou adultos</span></label>
+            <label><input type="radio" name="idade" value="mista" /><span>Idades variadas</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="quiz-question">
+          <legend><span>3</span> Onde o evento vai acontecer?</legend>
+          <div class="quiz-options">
+            <label><input type="radio" name="local" value="casa" required /><span>Em casa</span></label>
+            <label><input type="radio" name="local" value="salao" /><span>Em um salão</span></label>
+            <label><input type="radio" name="local" value="chacara" /><span>Em uma chácara</span></label>
+            <label><input type="radio" name="local" value="outro" /><span>Outro lugar ou ainda não defini</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="quiz-question">
+          <legend><span>4</span> O que você gostaria de oferecer?</legend>
+          <p class="quiz-question-hint">Pode escolher mais de uma opção.</p>
+          <div class="quiz-options">
+            <label><input type="checkbox" name="experiencia" value="pijama" /><span>Cabanas e uma noite do pijama</span></label>
+            <label><input type="checkbox" name="experiencia" value="personagem" /><span>Personagens vivos e surpresas</span></label>
+            <label><input type="checkbox" name="experiencia" value="brilho" /><span>Glitter, brilho e descontração</span></label>
+            <label><input type="checkbox" name="experiencia" value="espaco-kids" /><span>Um espaço kids com brinquedos e mobiliário</span></label>
+            <label><input type="checkbox" name="experiencia" value="recreacao" /><span>Recreação para entreter as crianças</span></label>
+            <label><input type="checkbox" name="experiencia" value="maquiagem" /><span>Maquiagem artística</span></label>
+            <label><input type="checkbox" name="experiencia" value="complemento" /><span>Uma atração que complemente outros serviços</span></label>
+          </div>
+        </fieldset>
+
+        <button class="quiz-submit" type="submit">Ver minhas sugestões <span aria-hidden="true">→</span></button>
+      </form>
+
+      <section class="quiz-results" id="quiz-results" aria-live="polite" hidden>
+        <h2>Estas empresas podem combinar com o seu evento</h2>
+        <p class="quiz-results-intro">Veja as sugestões e conheça cada experiência:</p>
+        <div class="quiz-result-list" id="quiz-result-list"></div>
+        <button class="quiz-restart" id="quiz-restart" type="button">Refazer o questionário</button>
+      </section>
+    </div>
+  </main>
+
+   <!-- RODAPÉ EDITORIAL COM FORMA ORGÂNICA E CORAÇÃO DELICADO -->
+  <footer class="footer-editorial">
+    <div class="footer-blob-right" aria-hidden="true"></div>
+    <span class="decor-dots decor-dots--hero" aria-hidden="true"></span>
+    <span class="decor-stripes decor-stripes--footer" aria-hidden="true"></span>
+
+    <div class="footer-content">
+      <h3 class="footer-tagline">
+        Mais do que eventos,<br />
+        <em>criamos memórias.</em>
+      </h3>
+
+      <svg class="footer-heart" viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <path d="M18 28.5C18 28.5 4.5 19.6 4.5 10.6C4.5 6.8 7.5 4 11.2 4C14 4 16.5 5.5 18 7.8C19.5 5.5 22 4 24.8 4C28.5 4 31.5 6.8 31.5 10.6C31.5 19.6 18 28.5 18 28.5Z" />
+      </svg>
+
+      <p class="footer-copy">
+        © <span id="ano-atual">2026</span> Grupo Colorê — Criado por
+        <a href="https://www.plimstudio.com.br/" target="_blank" rel="noopener noreferrer">Plim Studio</a>
+      </p>
+    </div>
+  </footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

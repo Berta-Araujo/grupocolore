@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quintal Adoleta | Espaço Kids, Brinquedoteca &amp; Infláveis Clean</title>
+  <meta name="description" content="Recreação infantil ao ar livre, brinquedoteca em madeira e infláveis clean para festas cheias de paz, delicadeza e charme.">
+
+  <!-- Google Fonts: Comfortaa, Patrick Hand e Open Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Favicon (Árvore Quintal Adoleta) -->
+  <link rel="icon" type="image/png" href="../imgs/logos/quintal/arvore.png">
+
+  <style>
+    :root {
+      --taupe: #9e9075;
+      --taupe-deep: #6b5f4a;
+      --terracotta: #c47e53;
+      --terracotta-deep: #a66238;
+      --lavender: #a598b8;
+      --lavender-deep: #7f7196;
+      --linen: #eae3d2;
+      --linen-light: #faf7f2;
+      --sage: #8da285;
+      --sage-deep: #677d5f;
+      --gold-leaf: #cdb47c;
+      --white: #ffffff;
+      --ink: #574e3f;
+      --ink-soft: #7f7565;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 400;
+      color: var(--ink);
+      background-color: var(--linen-light);
+      overflow-x: clip;
+    }
+
+    /* Tipografia */
+    h1, h2, h3, h4, .font-comfortaa {
+      font-family: 'Comfortaa', sans-serif;
+    }
+
+    .font-hand {
+      font-family: 'Patrick Hand', cursive;
+    }
+
+    .eyebrow-botanical {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-botanical .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--terracotta);
+      display: inline-block;
+    }
+
+    .section-title {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: clamp(2rem, 3.8vw, 2.9rem);
+      font-weight: 700;
+      color: var(--taupe-deep);
+      line-height: 1.22;
+    }
+
+    /* =====================================================
+       HEADER BOTÂNICO SERENO
+       ===================================================== */
+    .quintal-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1030;
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(158, 144, 117, 0.25);
+      padding: 12px 0;
+    }
+
+    .quintal-logo {
+      height: 56px;
+      width: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .navbar-brand:hover .quintal-logo {
+      transform: scale(1.04);
+    }
+
+    .quintal-header .nav-link {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--taupe-deep);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .quintal-header .nav-link:hover {
+      color: var(--terracotta-deep);
+      background-color: rgba(234, 227, 210, 0.65);
+    }
+
+    .quintal-header .nav-link-cta {
+      background-color: var(--sage);
+      color: var(--white) !important;
+      padding: 8px 22px;
+      margin-left: 8px;
+      box-shadow: 0 6px 16px rgba(141, 162, 133, 0.32);
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .quintal-header .nav-link-cta:hover {
+      background-color: var(--sage-deep);
+      transform: translateY(-2px);
+    }
+
+    .quintal-toggler {
+      border: 1px solid rgba(141, 162, 133, 0.55);
+      border-radius: 999px;
+      padding: 6px 15px;
+      background-color: var(--white);
+      color: var(--sage-deep);
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Botões orgânicos */
+    .btn-quintal-primary {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 13px 30px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--sage);
+      color: var(--white);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 10px 24px rgba(141, 162, 133, 0.32);
+      transition: transform 0.28s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-quintal-primary:hover {
+      background-color: var(--sage-deep);
+      color: var(--white);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(103, 125, 95, 0.38);
+    }
+
+    .btn-quintal-soft {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 13px 30px;
+      border-radius: 999px;
+      border: 1.5px solid var(--taupe);
+      background-color: rgba(255, 255, 255, 0.72);
+      color: var(--taupe-deep);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: transform 0.28s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-quintal-soft:hover {
+      background-color: var(--terracotta);
+      border-color: var(--terracotta);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    /* =====================================================
+       ELEMENTOS DA IDENTIDADE VISUAL ANIMADOS (MUITA VIDA E PAZ!)
+       ===================================================== */
+    .nature-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .id-asset {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      will-change: transform;
+    }
+
+    /* Árvore respirando suavemente */
+    .anim-tree {
+      transform-origin: bottom center;
+      animation: treeSway 8s ease-in-out infinite;
+    }
+
+    @keyframes treeSway {
+      0%, 100% { transform: rotate(-1.6deg) scale(1); }
+      50% { transform: rotate(1.6deg) scale(1.03); }
+    }
+
+    /* Passarinho planando tranquilamente */
+    .anim-bird-glide {
+      animation: birdAcross 24s linear infinite;
+    }
+
+    @keyframes birdAcross {
+      0%   { transform: translate(-120px, 28px) rotate(-6deg); opacity: 0; }
+      6%   { opacity: 0.9; }
+      28%  { transform: translate(28vw, -10px) rotate(4deg); }
+      54%  { transform: translate(58vw, 18px) rotate(-5deg); }
+      82%  { transform: translate(88vw, -16px) rotate(6deg); opacity: 0.9; }
+      100% { transform: translate(115vw, -30px) rotate(0deg); opacity: 0; }
+    }
+
+    /* Passarinho flutuando parado com leve balanço */
+    .anim-bird-hover {
+      animation: birdHover 5.5s ease-in-out infinite;
+    }
+
+    @keyframes birdHover {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-12px) rotate(5deg); }
+    }
+
+    /* Coração terracota pulsando delicadamente */
+    .anim-heart {
+      animation: heartBreathe 4.6s ease-in-out infinite;
+    }
+
+    @keyframes heartBreathe {
+      0%, 100% { transform: scale(1) rotate(-8deg); opacity: 0.85; }
+      50% { transform: scale(1.12) rotate(4deg); opacity: 1; }
+    }
+
+    /* Folha dourada balançando na brisa */
+    .anim-leaf {
+      transform-origin: bottom right;
+      animation: leafBreeze 6.2s ease-in-out infinite;
+    }
+
+    @keyframes leafBreeze {
+      0%, 100% { transform: rotate(-6deg) translateY(0); }
+      50% { transform: rotate(6deg) translateY(-8px); }
+    }
+
+    /* Tulipa lavanda balançando suavemente */
+    .anim-tulip {
+      transform-origin: bottom center;
+      animation: tulipSway 5.8s ease-in-out infinite;
+    }
+
+    @keyframes tulipSway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    /* Pontinhos orgânicos flutuando (idênticos aos da logo!) */
+    .organic-dot {
+      position: absolute;
+      border-radius: 50%;
+      animation: dotDrift ease-in-out infinite;
+    }
+
+    @keyframes dotDrift {
+      0%, 100% { transform: translateY(0) scale(0.92); opacity: 0.52; }
+      50% { transform: translateY(-14px) scale(1.15); opacity: 0.92; }
+    }
+
+    /* =====================================================
+       HERO — PAZ, GLAMOUR & NATUREZA
+       ===================================================== */
+    .hero-quintal {
+      position: relative;
+      min-height: 100vh;
+      padding-top: 132px;
+      padding-bottom: 84px;
+      background:
+        radial-gradient(ellipse 55% 48% at 14% 20%, rgba(165, 152, 184, 0.22) 0%, transparent 65%),
+        radial-gradient(ellipse 52% 48% at 88% 22%, rgba(141, 162, 133, 0.22) 0%, transparent 65%),
+        radial-gradient(ellipse 46% 42% at 78% 82%, rgba(205, 180, 124, 0.22) 0%, transparent 62%),
+        radial-gradient(ellipse 42% 38% at 22% 84%, rgba(196, 126, 83, 0.14) 0%, transparent 62%),
+        linear-gradient(180deg, #faf7f2 0%, #f4efe4 100%);
+      overflow: hidden;
+    }
+
+    .hero-title {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--taupe-deep);
+      margin-bottom: 16px;
+    }
+
+    .hero-hand-word {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.24em;
+      color: var(--terracotta);
+      font-weight: 400;
+    }
+
+    .hero-lead {
+      font-size: clamp(1rem, 1.45vw, 1.12rem);
+      line-height: 1.8;
+      color: var(--ink-soft);
+      max-width: 500px;
+      margin-bottom: 32px;
+    }
+
+    /* Composição botânica do Hero */
+    .hero-visual-stage {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      padding: 20px 18px 26px;
+    }
+
+    .hero-sanctuary-frame {
+      position: relative;
+      z-index: 2;
+      padding: 12px;
+      max-width: 430px;
+      width: 100%;
+      margin: 0 auto;
+      background-color: var(--white);
+      border-radius: 190px 190px 28px 28px;
+      border: 1.5px solid rgba(205, 180, 124, 0.65);
+      box-shadow: 0 24px 54px rgba(107, 95, 74, 0.15);
+    }
+
+    .hero-sanctuary-inner {
+      overflow: hidden;
+      border-radius: 178px 178px 18px 18px;
+      background-color: var(--linen);
+    }
+
+    .hero-sanctuary-inner img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+      transition: transform 0.65s ease;
+    }
+
+    .hero-sanctuary-frame:hover img {
+      transform: scale(1.04);
+    }
+
+    .hero-tree-corner {
+      position: absolute;
+      bottom: -10px;
+      left: -42px;
+      width: 122px;
+      z-index: 4;
+      filter: drop-shadow(0 10px 18px rgba(107, 95, 74, 0.16));
+    }
+
+    .hero-leaf-corner {
+      position: absolute;
+      top: 10px;
+      right: -34px;
+      width: 82px;
+      z-index: 1;
+    }
+
+    .hero-heart-corner {
+      position: absolute;
+      top: 38px;
+      left: -18px;
+      width: 38px;
+      z-index: 1;
+    }
+
+    /* =====================================================
+       SOBRE NÓS
+       ===================================================== */
+    .about-quintal {
+      position: relative;
+      padding: 100px 0;
+      background-color: var(--white);
+      overflow: hidden;
+    }
+
+    .about-photo-stage {
+      position: relative;
+      padding: 14px;
+      background-color: var(--linen-light);
+      border-radius: 30px;
+      border: 1.5px solid rgba(141, 162, 133, 0.45);
+      box-shadow: 0 22px 48px rgba(107, 95, 74, 0.12);
+    }
+
+    .about-photo-stage img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      object-position: center 22%;
+      border-radius: 20px;
+      display: block;
+    }
+
+    .about-tulip-badge {
+      position: absolute;
+      bottom: -20px;
+      right: -16px;
+      width: 82px;
+      z-index: 3;
+      filter: drop-shadow(0 8px 16px rgba(107, 95, 74, 0.14));
+    }
+
+    .quintal-quote {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.55rem;
+      color: var(--terracotta);
+      border-left: 3px solid var(--sage);
+      padding-left: 18px;
+      margin: 18px 0 20px;
+      line-height: 1.38;
+    }
+
+    .calm-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .calm-metric-pill {
+      background-color: var(--linen-light);
+      border: 1px solid rgba(205, 180, 124, 0.45);
+      border-radius: 20px;
+      padding: 16px 12px;
+      text-align: center;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .calm-metric-pill:hover {
+      transform: translateY(-4px);
+      border-color: var(--sage);
+    }
+
+    .calm-metric-val {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--sage-deep);
+      margin-bottom: 3px;
+    }
+
+    .calm-metric-lbl {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    /* =====================================================
+       SERVIÇOS — 3 PILARES BOTÂNICOS
+       ===================================================== */
+    .services-quintal {
+      position: relative;
+      padding: 100px 0;
+      background:
+        radial-gradient(circle at 10% 18%, rgba(141, 162, 133, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 90% 82%, rgba(165, 152, 184, 0.18) 0%, transparent 38%),
+        var(--linen-light);
+      overflow: hidden;
+    }
+
+    .botanical-card {
+      position: relative;
+      height: 100%;
+      background-color: var(--white);
+      border-radius: 32px;
+      padding: 40px 28px 34px;
+      border: 1px solid rgba(158, 144, 117, 0.28);
+      box-shadow: 0 16px 36px rgba(107, 95, 74, 0.08);
+      text-align: center;
+      transition: transform 0.32s ease, border-color 0.3s ease, box-shadow 0.32s ease;
+    }
+
+    .botanical-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--sage);
+      box-shadow: 0 24px 48px rgba(107, 95, 74, 0.13);
+    }
+
+    .botanical-card-art {
+      height: 62px;
+      width: auto;
+      margin: 0 auto 18px;
+      display: block;
+    }
+
+    .botanical-card-title {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--taupe-deep);
+      margin-bottom: 16px;
+    }
+
+    .botanical-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+    }
+
+    .botanical-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 10px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .botanical-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--terracotta);
+      opacity: 0.85;
+    }
+
+    .botanical-card--sage .botanical-list li::before { background-color: var(--sage); }
+    .botanical-card--lavender .botanical-list li::before { background-color: var(--lavender); }
+
+    /* =====================================================
+       GALERIA — MASONRY FILTRÁVEL (ÚNICA ENTRE AS 5 MARCAS!)
+       ===================================================== */
+    .gallery-quintal {
+      position: relative;
+      padding: 100px 0;
+      background-color: var(--white);
+      overflow: hidden;
+    }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .filter-tab-btn {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 9px 22px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(158, 144, 117, 0.42);
+      background-color: var(--linen-light);
+      color: var(--taupe-deep);
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .filter-tab-btn:hover {
+      border-color: var(--sage);
+      transform: translateY(-2px);
+    }
+
+    .filter-tab-btn.active {
+      background-color: var(--sage);
+      border-color: var(--sage);
+      color: var(--white);
+      box-shadow: 0 8px 18px rgba(141, 162, 133, 0.3);
+    }
+
+    .masonry-scrapbook {
+      column-count: 3;
+      column-gap: 24px;
+    }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 24px;
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid rgba(205, 180, 124, 0.4);
+      background-color: var(--linen-light);
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(107, 95, 74, 0.09);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.3s ease, opacity 0.35s ease;
+    }
+
+    .shape-a { border-radius: 32px 12px 32px 12px; }
+    .shape-b { border-radius: 12px 32px 12px 32px; }
+
+    .masonry-item:hover,
+    .masonry-item:focus-visible {
+      transform: translateY(-5px);
+      border-color: var(--terracotta);
+      box-shadow: 0 20px 42px rgba(107, 95, 74, 0.16);
+      outline: none;
+    }
+
+    .masonry-item.is-hidden {
+      display: none;
+    }
+
+    .masonry-item img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.55s ease;
+    }
+
+    .masonry-item:hover img {
+      transform: scale(1.045);
+    }
+
+    .masonry-caption-bar {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 36px 18px 14px;
+      background: linear-gradient(180deg, transparent 0%, rgba(78, 68, 52, 0.78) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .masonry-item:hover .masonry-caption-bar,
+    .masonry-item:focus-visible .masonry-caption-bar {
+      opacity: 1;
+    }
+
+    .masonry-caption {
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.15rem;
+      color: var(--white);
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .masonry-tag {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--linen-light);
+      background: rgba(141, 162, 133, 0.85);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Lightbox Sereno */
+    .lightbox-modal .modal-content {
+      background-color: var(--linen-light);
+      border: 1.5px solid rgba(205, 180, 124, 0.75);
+      border-radius: 26px;
+      box-shadow: 0 28px 66px rgba(78, 68, 52, 0.28);
+    }
+
+    .lightbox-img {
+      max-height: 75vh;
+      width: 100%;
+      object-fit: contain;
+      background-color: var(--white);
+      border-radius: 16px;
+    }
+
+    .lightbox-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(141, 162, 133, 0.65);
+      background-color: var(--white);
+      color: var(--sage-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .lightbox-nav-btn:hover {
+      background-color: var(--sage);
+      color: var(--white);
+    }
+
+    /* =====================================================
+       CONTATO — SPLIT ABERTA (SIMILAR AO FORMATO DA SHINE GLOW!)
+       ===================================================== */
+    .contact-split-quintal {
+      position: relative;
+      padding: 106px 0;
+      background:
+        radial-gradient(ellipse 52% 48% at 10% 22%, rgba(165, 152, 184, 0.22) 0%, transparent 65%),
+        radial-gradient(ellipse 48% 46% at 90% 80%, rgba(141, 162, 133, 0.22) 0%, transparent 65%),
+        linear-gradient(160deg, #faf7f2 0%, #f1ece0 100%);
+      overflow: hidden;
+    }
+
+    .contact-promise-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(158, 144, 117, 0.22);
+    }
+
+    .contact-promise-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background-color: rgba(141, 162, 133, 0.16);
+      border: 1px solid rgba(141, 162, 133, 0.48);
+      color: var(--sage-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+    }
+
+    .contact-direct-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(196, 126, 83, 0.55);
+      background-color: rgba(255, 255, 255, 0.72);
+      color: var(--terracotta-deep);
+      text-decoration: none;
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .contact-direct-pill:hover {
+      background-color: var(--terracotta);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .contact-form-panel {
+      position: relative;
+      padding-left: 38px;
+      border-left: 2px solid transparent;
+      border-image: linear-gradient(180deg, transparent, var(--sage), var(--gold-leaf), var(--lavender), transparent) 1;
+    }
+
+    .contact-form-panel .form-label {
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--taupe-deep);
+      margin-bottom: 5px;
+    }
+
+    .contact-form-panel .form-control {
+      background-color: rgba(255, 255, 255, 0.62);
+      border: 0;
+      border-bottom: 1.5px solid rgba(158, 144, 117, 0.48);
+      border-radius: 10px 10px 0 0;
+      color: var(--ink);
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      box-shadow: none;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .contact-form-panel .form-control:focus {
+      background-color: var(--white);
+      border-color: var(--sage-deep);
+      box-shadow: none;
+      color: var(--ink);
+    }
+
+    /* =====================================================
+       RODAPÉ SERENO + CRÉDITO PLIM STUDIO
+       ===================================================== */
+    .footer-quintal {
+      position: relative;
+      background: linear-gradient(180deg, #f3ede2 0%, #e7e0d1 100%);
+      border-top: 1px solid rgba(158, 144, 117, 0.3);
+      padding: 58px 0 34px;
+      overflow: hidden;
+    }
+
+    .footer-quintal-logo {
+      height: 78px;
+      width: auto;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    .footer-quintal .social-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(141, 162, 133, 0.65);
+      background-color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sage-deep);
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .footer-quintal .social-link:hover {
+      background-color: var(--sage);
+      border-color: var(--sage);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    .footer-plim-credit {
+      border-top: 1px dashed rgba(158, 144, 117, 0.42);
+      padding-top: 18px;
+      margin-top: 26px;
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    .footer-plim-link {
+      color: var(--terracotta-deep);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 0.25s ease;
+    }
+
+    .footer-plim-link:hover {
+      color: var(--sage-deep);
+    }
+
+    /* Botão Flutuante WhatsApp Botânico */
+    .whatsapp-float-wrapper {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1050;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .whatsapp-tooltip {
+      background-color: var(--white);
+      color: var(--sage-deep);
+      border: 1px solid rgba(141, 162, 133, 0.6);
+      font-family: 'Comfortaa', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 7px 15px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(107, 95, 74, 0.14);
+      opacity: 0;
+      transform: translateX(8px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .whatsapp-float-wrapper:hover .whatsapp-tooltip,
+    .whatsapp-float-wrapper:focus-within .whatsapp-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .whatsapp-float-btn {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: var(--sage);
+      color: var(--white);
+      border: 1.5px solid var(--linen-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.65rem;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(103, 125, 95, 0.38);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .whatsapp-float-btn::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 2px solid var(--sage);
+      opacity: 0.55;
+      animation: softPulse 2.8s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes softPulse {
+      0% { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(1.52); opacity: 0; }
+    }
+
+    .whatsapp-float-btn:hover {
+      background-color: var(--sage-deep);
+      color: var(--white);
+      transform: translateY(-3px) scale(1.06);
+    }
+
+    /* Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.78s ease, transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsivo */
+    @media (max-width: 991.98px) {
+      .masonry-scrapbook {
+        column-count: 2;
+      }
+
+      .contact-form-panel {
+        padding-left: 0;
+        border-left: none;
+        padding-top: 28px;
+        border-top: 1px solid rgba(158, 144, 117, 0.35);
+      }
+
+      .hero-tree-corner {
+        width: 92px;
+        left: -14px;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .quintal-logo {
+        height: 46px;
+      }
+
+      .quintal-header .nav-link-cta {
+        margin-left: 0;
+        margin-top: 6px;
+        display: inline-block;
+      }
+
+      .hero-quintal {
+        padding-top: 118px;
+        padding-bottom: 64px;
+      }
+
+      .hero-visual-stage {
+        padding: 18px 22px 24px;
+      }
+
+      .hero-tree-corner {
+        width: 72px;
+        left: 0;
+        bottom: 0;
+      }
+
+      .hero-leaf-corner {
+        width: 56px;
+        right: 0;
+        top: 6px;
+      }
+
+      .hero-heart-corner {
+        width: 28px;
+        left: 4px;
+        top: 26px;
+      }
+
+      .calm-metrics {
+        gap: 8px;
+      }
+
+      .calm-metric-pill {
+        padding: 12px 8px;
+      }
+
+      .calm-metric-val {
+        font-size: 1.05rem;
+      }
+
+      .calm-metric-lbl {
+        font-size: 0.7rem;
+      }
+
+      .masonry-scrapbook {
+        column-count: 1;
+      }
+
+      .whatsapp-float-wrapper {
+        bottom: 16px;
+        right: 16px;
+      }
+
+      .whatsapp-tooltip {
+        display: none;
+      }
+
+      .whatsapp-float-btn {
+        width: 52px;
+        height: 52px;
+        font-size: 1.45rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1) Header Botânico -->
+  <header>
+    <nav class="navbar navbar-expand-lg quintal-header">
+      <div class="container">
+        <a class="navbar-brand" href="#inicio" aria-label="Quintal Adoleta - Início">
+          <img src="../imgs/logos/quintal/logo.png" alt="Logo Quintal Adoleta" class="quintal-logo">
+        </a>
+
+        <button class="quintal-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuQuintal" aria-controls="menuQuintal" aria-expanded="false" aria-label="Abrir navegação">
+          <i class="bi bi-list me-1"></i>Menu
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuQuintal">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-1 mt-3 mt-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="#sobre">Sobre nós</a></li>
+            <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+            <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-cta" href="#contato">Reservar</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2) Hero — Natureza, Paz & Glamour com elementos da identidade animados -->
+    <section id="inicio" class="hero-quintal d-flex align-items-center">
+      <div class="nature-layer" aria-hidden="true">
+        <!-- Passarinho flutuando serenamente como os demais -->
+        <img src="../imgs/logos/quintal/passarinho.png" alt="" class="id-asset anim-bird-hover" style="top: 122px; right: 6%; width: 54px; opacity: 0.82;">
+        <!-- Folha dourada superior esquerda -->
+        <img src="../imgs/logos/quintal/folha.png" alt="" class="id-asset anim-leaf" style="top: 132px; left: 3%; width: 76px; opacity: 0.72;">
+        <!-- Tulipa lavanda canto inferior esquerdo -->
+        <img src="../imgs/logos/quintal/tulipa.png" alt="" class="id-asset anim-tulip" style="bottom: 24px; left: 4%; width: 72px; opacity: 0.75;">
+        <!-- Coração terracota suave direita -->
+        <img src="../imgs/logos/quintal/coracao.png" alt="" class="id-asset anim-heart" style="bottom: 42px; right: 5%; width: 42px; opacity: 0.75;">
+
+        <!-- Pontinhos orgânicos da marca flutuando -->
+        <span class="organic-dot" style="top: 22%; left: 18%; width: 12px; height: 12px; background: var(--lavender); animation-duration: 5.2s;"></span>
+        <span class="organic-dot" style="top: 34%; left: 44%; width: 9px; height: 9px; background: var(--terracotta); animation-duration: 4.4s; animation-delay: 0.8s;"></span>
+        <span class="organic-dot" style="top: 18%; right: 12%; width: 14px; height: 14px; background: var(--gold-leaf); animation-duration: 6.1s; animation-delay: 1.4s;"></span>
+        <span class="organic-dot" style="bottom: 20%; left: 30%; width: 10px; height: 10px; background: var(--sage); animation-duration: 5.5s; animation-delay: 0.4s;"></span>
+        <span class="organic-dot" style="bottom: 30%; right: 20%; width: 8px; height: 8px; background: var(--lavender); animation-duration: 4.8s; animation-delay: 1.9s;"></span>
+      </div>
+
+      <div class="container position-relative" style="z-index: 3;">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6 text-center text-lg-start reveal active">
+            <span class="eyebrow-botanical"><span class="dot"></span>Espaço Kids · Brinquedoteca &amp; Infláveis Clean</span>
+            <h1 class="hero-title">
+              Um quintal cheio de <span class="hero-hand-word">paz</span>, delicadeza &amp; brincadeira livre
+            </h1>
+            <p class="hero-lead mx-auto mx-lg-0">
+              Brinquedos em madeira, infláveis clean e espaços lúdicos desenhados com estética impecável para encantar os pequenos e harmonizar com a beleza da sua festa.
+            </p>
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+              <a href="#contato" class="btn-quintal-primary">
+                <i class="bi bi-whatsapp"></i>Reservar minha data
+              </a>
+              <a href="#galeria" class="btn-quintal-soft">
+                Explorar o quintal
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-6 text-center reveal active">
+            <div class="hero-visual-stage">
+              <img src="../imgs/logos/quintal/folha.png" alt="" class="id-asset anim-leaf hero-leaf-corner">
+              <img src="../imgs/logos/quintal/coracao.png" alt="" class="id-asset anim-heart hero-heart-corner">
+              <div class="hero-sanctuary-frame">
+                <div class="hero-sanctuary-inner">
+                  <img src="../imgs/fotos/quintaladoleta/WhatsApp%20Image%202026-12-17%20at%2010.45.09%20(1).jpeg" alt="Menina com expressão encantada brincando na churrasqueira de madeira do Quintal Adoleta">
+                </div>
+              </div>
+              <img src="../imgs/logos/quintal/arvore.png" alt="" class="id-asset anim-tree hero-tree-corner">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Sobre Nós -->
+    <section id="sobre" class="about-quintal">
+      <div class="nature-layer" aria-hidden="true">
+        <img src="../imgs/logos/quintal/passarinho.png" alt="" class="id-asset anim-bird-hover" style="top: 38px; right: 5%; width: 56px; opacity: 0.72;">
+        <img src="../imgs/logos/quintal/tulipa.png" alt="" class="id-asset anim-tulip" style="bottom: 24px; left: 2.5%; width: 68px; opacity: 0.65;">
+        <span class="organic-dot" style="top: 24%; left: 4%; width: 10px; height: 10px; background: var(--sage); opacity: 0.45; animation-duration: 5.4s;"></span>
+        <span class="organic-dot" style="bottom: 18%; right: 7%; width: 12px; height: 12px; background: var(--gold-leaf); opacity: 0.45; animation-duration: 6s; animation-delay: 1s;"></span>
+      </div>
+
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal">
+            <div class="about-photo-stage">
+              <img src="../imgs/fotos/quintaladoleta/WhatsApp%20Image%202026-12-17%20at%2010.41.52%20(5).jpeg" alt="Equipe Quintal Adoleta reunida em frente ao White Bounce Castle e à Bubble House">
+            </div>
+          </div>
+
+          <div class="col-lg-6 reveal">
+            <span class="eyebrow-botanical"><span class="dot"></span>Quem Somos</span>
+            <h2 class="section-title mb-2">Sobre o Quintal Adoleta</h2>
+            <p class="quintal-quote">
+              “Acreditamos em uma infância leve, bonita, criativa e cheia de conexões verdadeiras.”
+            </p>
+            <p class="mb-3" style="line-height: 1.82;">
+              O <strong>Quintal Adoleta</strong> nasceu do desejo de oferecer um espaço kids sofisticado, acolhedor e lúdico. Cada peça — da casinha em madeira ao nosso icônico <em>White Bounce Castle</em> — é escolhida para dialogar com a decoração do evento e acolher bebês e crianças com segurança.
+            </p>
+            <p class="text-muted mb-0" style="line-height: 1.82;">
+              Atendemos festas ao ar livre, salões, casamentos, formaturas e eventos corporativos, levando calma para os pais e encantamento genuíno para os pequenos.
+            </p>
+
+            <div class="calm-metrics">
+              <div class="calm-metric-pill">
+                <div class="calm-metric-val">6m–12a</div>
+                <div class="calm-metric-lbl">Faixa etária</div>
+              </div>
+              <div class="calm-metric-pill">
+                <div class="calm-metric-val">Clean</div>
+                <div class="calm-metric-lbl">Estética impecável</div>
+              </div>
+              <div class="calm-metric-pill">
+                <div class="calm-metric-val">5.0 ★</div>
+                <div class="calm-metric-lbl">Cuidado &amp; carinho</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Serviços — 3 Pilares Botânicos com elementos reais da marca -->
+    <section id="servicos" class="services-quintal">
+      <div class="nature-layer" aria-hidden="true">
+        <img src="../imgs/logos/quintal/folha.png" alt="" class="id-asset anim-leaf" style="top: 28px; right: 3%; width: 78px; opacity: 0.6;">
+        <img src="../imgs/logos/quintal/coracao.png" alt="" class="id-asset anim-heart" style="bottom: 28px; left: 3.5%; width: 42px; opacity: 0.65;">
+        <span class="organic-dot" style="top: 16%; left: 8%; width: 11px; height: 11px; background: var(--lavender); animation-duration: 5.2s;"></span>
+        <span class="organic-dot" style="bottom: 14%; right: 12%; width: 10px; height: 10px; background: var(--sage); animation-duration: 4.9s; animation-delay: 1s;"></span>
+      </div>
+
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="text-center mb-5 reveal">
+          <span class="eyebrow-botanical"><span class="dot"></span>Curadoria Lúdica</span>
+          <h2 class="section-title mb-2">Nossos Serviços</h2>
+          <p class="text-muted mx-auto" style="max-width: 560px;">
+            Estruturas pensadas com delicadeza, segurança e harmonia para encantar crianças e adultos.
+          </p>
+        </div>
+
+        <div class="row g-4 reveal">
+          <div class="col-lg-4">
+            <article class="botanical-card botanical-card--lavender">
+              <img src="../imgs/logos/quintal/tulipa.png" alt="" class="botanical-card-art anim-tulip">
+              <h3 class="botanical-card-title">Brinquedoteca &amp; Mobiliário</h3>
+              <ul class="botanical-list">
+                <li>Casinha em madeira, quitanda e sorveteria lúdicas</li>
+                <li>Mini mesas, cadeirinhas e tapetes em tons suaves</li>
+                <li>Espaço kids acolhedor para bebês a partir de 6 meses</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="col-lg-4">
+            <article class="botanical-card botanical-card--sage">
+              <img src="../imgs/logos/quintal/folha.png" alt="" class="botanical-card-art anim-leaf">
+              <h3 class="botanical-card-title">Infláveis Clean</h3>
+              <ul class="botanical-list">
+                <li><em>White Bounce Castle</em> impecável e fotogênico</li>
+                <li>Tobogãs em tons pastéis (secos ou com água)</li>
+                <li>Piscinas de bolinhas clean e <em>Bubble House</em></li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="col-lg-4">
+            <article class="botanical-card">
+              <img src="../imgs/logos/quintal/coracao.png" alt="" class="botanical-card-art anim-heart">
+              <h3 class="botanical-card-title">Recreação &amp; Eventos</h3>
+              <ul class="botanical-list">
+                <li>Brincadeiras livres e monitoria super atenciosa</li>
+                <li>Perfeito para aniversários, casamentos e formaturas</li>
+                <li>Montagem, higienização e desmontagem completas</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <div class="text-center mt-5 reveal">
+          <a href="#contato" class="btn-quintal-primary">
+            <i class="bi bi-whatsapp"></i>Montar meu espaço kids
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) Galeria — MASONRY FILTRÁVEL (exclusiva da Quintal Adoleta!) -->
+    <section id="galeria" class="gallery-quintal">
+      <div class="nature-layer" aria-hidden="true">
+        <img src="../imgs/logos/quintal/passarinho.png" alt="" class="id-asset anim-bird-hover" style="top: 46px; left: 3%; width: 52px; opacity: 0.62;">
+        <span class="organic-dot" style="top: 12%; right: 6%; width: 11px; height: 11px; background: var(--terracotta); opacity: 0.45; animation-duration: 5.5s;"></span>
+        <span class="organic-dot" style="bottom: 8%; right: 4%; width: 13px; height: 13px; background: var(--lavender); opacity: 0.42; animation-duration: 6.2s; animation-delay: 0.7s;"></span>
+      </div>
+
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="text-center mb-4 reveal">
+          <span class="eyebrow-botanical"><span class="dot"></span>Álbum ao Ar Livre</span>
+          <h2 class="section-title mb-2">Galeria do Quintal</h2>
+          <p class="text-muted mx-auto" style="max-width: 560px;">
+            Filtre por ambiente ou clique em qualquer fotografia para ver os detalhes de pertinho.
+          </p>
+        </div>
+
+        <!-- Abas de filtro -->
+        <div class="filter-tabs reveal" role="tablist" aria-label="Filtrar galeria">
+          <button type="button" class="filter-tab-btn active" data-filter="all">Todas</button>
+          <button type="button" class="filter-tab-btn" data-filter="inflaveis">Infláveis Clean</button>
+          <button type="button" class="filter-tab-btn" data-filter="brinquedoteca">Brinquedoteca</button>
+          <button type="button" class="filter-tab-btn" data-filter="momentos">Momentos</button>
+        </div>
+
+        <!-- Masonry orgânico com 10 fotos sem marca d'água -->
+        <div class="masonry-scrapbook reveal" id="masonryGallery">
+          <button type="button" class="masonry-item shape-a" data-category="inflaveis" data-gallery-index="0" aria-label="Ampliar: White Bounce Castle com piscina de bolinhas">
+            <img src="../imgs/fotos/quintaladoleta/WhatsApp%20Image%202026-12-17%20at%2010.45.09.jpeg" alt="White Bounce Castle com balões verde sálvia e piscina de bolinhas branca" loading="lazy">
+            <div class="masonry-caption-bar">
+              <span class="masonry-caption">Paz &amp; elegância em branco</span>
+              <span class="masonry-tag">Infláveis</span>
+            </div>
+          </button>
+
+          <button type="button" class="masonry-item shape-b" data-category="brinquedoteca" data-gallery-index="1" aria-label="Ampliar: Quitanda e Sorveteria Adoleta">
+            <img src="../imgs/fotos/quintaladoleta/WhatsApp%20Image%202026-12-17%20at%2010.45.10%20(3).jpeg" alt="Quitanda Adoleta e carrinho de sorveteria em madeira com cadeira de coelho" loading="lazy">
+            <div class="masonry-caption-bar">
+              <span class="masonry-caption">Quitanda &amp; Sorveteria</span>
+              <span class="masonry-tag">Brinquedoteca</span>
+            </div>
+          </button>
+
+          <button type="button" class="masonry-item shape-a" data-category="momentos" data-gallery-index="2" aria-label="Ampliar: Menino sorrindo na piscina de bolinhas">
+            <img src="../imgs/fotos/quintaladoleta/WhatsApp%20Image%202026-12-17%20at%2010.39.54%20(2).jpeg" alt="Menino sorrindo relaxado na piscina de bolinhas em tons pastéis" loading="lazy">
+            <div class="masonry-caption-bar">
+              <span class="masonry-caption">Leveza de ser criança</span>
+              <span class="masonry-tag">Momentos</span>
+            </div>
+          </button>
+
+          <button type="button" class="masonry-item shape-b" data-category="inflaveis" data-gallery-index="3" aria-label="Ampliar: White Bounce Castle no jardim ensolarado">
+            <img src="../imgs/fotos/quintaladoleta/WhatsApp%20Image%202026-12-17%20at%2010.41.52%20(4).jpeg" alt="Castelinho inflável branco montado em gramado verde sob céu azul" loading="lazy">
+            <div class="masonry-caption-bar">
+              <span class="masonry-caption">White Bounce Castle</span>
+              <span class="masonry-tag">Infláveis</span>
+            </div>
+          </button>
+
+          <button type="button" class="masonry-item shape-a" data-category="brinquedoteca" data-gallery-index="4" aria-label="Ampliar: Brinquedoteca completa em madeira">
+            <img src="../imgs/fotos/quintaladoleta/WhatsApp%20Image%202026-12-17%20at%2010.45.10%20(1).jpeg" alt="Brinquedoteca Quintal Adoleta com casinha de madeira, sorveteria, quitanda e cadeirinhas de coelho" loading="lazy">
+            <div class="masonry-caption-bar">
+              <span class="masonry-caption">Brinquedoteca completa</span>
+              <span class="masonry-tag">Brinquedoteca</span>
+            </div>
+          </button>
+
+          <button type="button" class="masonry-item shape-b" data-category="inflaveis" data-gallery-index="5" aria-label="Ampliar: Tobogã inflável pastel com água no jardim">
+            <img src="../imgs/fotos/quintaladoleta/WhatsApp%20Image%202026-12-17%20at%2010.41.52%20(2).jpeg" alt="Tobogã inflável em tons creme, lilás e sálvia com jatos de água no gramado" loading="lazy">
+            <div class="masonry-caption-bar">
+              <span class="masonry-caption">Diversão fresca ao ar livre</span>
+              <span class="masonry-tag">Infláveis</span>
+            </div>
+          </button>
+
+          <button type="button" class="masonry-item shape-a" data-category="brinquedoteca" data-gallery-index="6" aria-label="Ampliar: Casinha de madeira com cozinha infantil rosa">
+            <img src="../imgs/fotos/quintaladoleta/WhatsApp%20Image%202026-12-17%20at%2010.45.10.jpeg" alt="Casinha de madeira com telhado ondulado e cozinha infantil rosa pastel" loading="lazy">
+            <div class="masonry-caption-bar">
+              <span class="masonry-caption">Casinha dos sonhos</span>
+              <span class="masonry-tag">Brinquedoteca</span>
+            </div>
+          </button>
+
+          <button type="button" class="masonry-item shape-b" data-category="momentos" data-gallery-index="7" aria-label="Ampliar: Menino brincando na piscina de bolinhas pastel">
+            <img src="../imgs/fotos/quintaladoleta/WhatsApp%20Image%202026-12-17%20at%2010.39.54%20(1).jpeg" alt="Menino sorrindo e jogando bolinha branca em piscina pastel" loading="lazy">
+            <div class="masonry-caption-bar">
+              <span class="masonry-caption">Alegria em cada detalhe</span>
+              <span class="masonry-tag">Momentos</span>
+            </div>
+          </button>
+
+          <button type="button" class="masonry-item shape-a" data-category="momentos" data-gallery-index="8" aria-label="Ampliar: Menina escorregando no inflável pastel">
+            <img src="../imgs/fotos/quintaladoleta/WhatsApp%20Image%202026-12-17%20at%2010.39.54%20(4).jpeg" alt="Menina se divertindo no escorregador inflável em tons creme e lavanda" loading="lazy">
+            <div class="masonry-caption-bar">
+              <span class="masonry-caption">Tardes inesquecíveis</span>
+              <span class="masonry-tag">Momentos</span>
+            </div>
+          </button>
+
+          <button type="button" class="masonry-item shape-b" data-category="momentos" data-gallery-index="9" aria-label="Ampliar: Menina sorrindo ao lado das mesinhas de madeira">
+            <img src="../imgs/fotos/quintaladoleta/WhatsApp%20Image%202026-12-17%20at%2010.45.09%20(2).jpeg" alt="Menina com vestido floral sorrindo em espaço infantil com mobiliário em madeira" loading="lazy">
+            <div class="masonry-caption-bar">
+              <span class="masonry-caption">Delicadeza em cada sorriso</span>
+              <span class="masonry-tag">Momentos</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) Contato — FORMATO SPLIT (similar ao da Shine Glow!) -> WhatsApp 18982062483 -->
+    <section id="contato" class="contact-split-quintal">
+      <div class="nature-layer" aria-hidden="true">
+        <img src="../imgs/logos/quintal/arvore.png" alt="" class="id-asset anim-tree" style="bottom: -18px; left: -24px; width: 148px; opacity: 0.24;">
+        <img src="../imgs/logos/quintal/passarinho.png" alt="" class="id-asset anim-bird-hover" style="top: 32px; right: 5%; width: 52px; opacity: 0.58;">
+        <span class="organic-dot" style="top: 22%; right: 20%; width: 10px; height: 10px; background: var(--terracotta); opacity: 0.5; animation-duration: 5.1s;"></span>
+      </div>
+
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-5 reveal">
+          <!-- Coluna esquerda -->
+          <div class="col-lg-5">
+            <span class="eyebrow-botanical"><span class="dot"></span>Reserve com Carinho</span>
+            <h2 class="section-title mb-3">
+              Vamos criar o seu <span class="hero-hand-word">quintal</span>?
+            </h2>
+            <p class="text-muted mb-4" style="line-height: 1.8;">
+              Conte como você imagina a celebração. Ao enviar, abrimos o WhatsApp do Quintal Adoleta com todas as informações organizadas para agilizar seu orçamento.
+            </p>
+
+            <div class="contact-promise-item">
+              <span class="contact-promise-icon"><i class="bi bi-flower1"></i></span>
+              <div>
+                <h3 class="h6 mb-1 font-comfortaa fw-bold" style="color: var(--taupe-deep);">Curadoria sob medida</h3>
+                <p class="small text-muted mb-0">Combinamos brinquedos e mobiliário ao estilo da sua festa.</p>
+              </div>
+            </div>
+
+            <div class="contact-promise-item border-bottom-0">
+              <span class="contact-promise-icon"><i class="bi bi-heart"></i></span>
+              <div>
+                <h3 class="h6 mb-1 font-comfortaa fw-bold" style="color: var(--taupe-deep);">Atendimento acolhedor</h3>
+                <p class="small text-muted mb-0">Conversa direta com nossa equipe pelo WhatsApp.</p>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <a href="https://www.instagram.com/quintaladoleta?utm_source=ig_web_button_share_sheet&amp;jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="contact-direct-pill">
+                <i class="bi bi-instagram"></i>@quintaladoleta
+              </a>
+            </div>
+          </div>
+
+          <!-- Coluna direita: formulário aberto com filete botânico lateral -->
+          <div class="col-lg-7">
+            <div class="contact-form-panel">
+              <form id="formContato">
+                <div class="row g-4">
+                  <div class="col-12">
+                    <label for="nomeCompleto" class="form-label">Nome completo *</label>
+                    <input type="text" class="form-control" id="nomeCompleto" placeholder="Seu nome completo" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="dataComemoracao" class="form-label">Data da comemoração *</label>
+                    <input type="date" class="form-control" id="dataComemoracao" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="localComemoracao" class="form-label">Local da comemoração *</label>
+                    <input type="text" class="form-control" id="localComemoracao" placeholder="Casa, chácara, salão ou cidade..." required>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="aniversariante" class="form-label">Aniversariante / Evento <span class="text-muted fw-normal">(opcional)</span></label>
+                    <input type="text" class="form-control" id="aniversariante" placeholder="Ex.: Bento, 3 anos — ou espaço kids de casamento">
+                  </div>
+
+                  <div class="col-12">
+                    <label for="detalhes" class="form-label">Mais detalhes *</label>
+                    <textarea class="form-control" id="detalhes" rows="3" placeholder="Número aproximado de crianças, brinquedos desejados (White Bounce, brinquedoteca, tobogã...)..." required></textarea>
+                  </div>
+
+                  <div class="col-12 pt-2">
+                    <button type="submit" class="btn-quintal-primary w-100 w-sm-auto">
+                      <i class="bi bi-whatsapp"></i>Enviar pedido pelo WhatsApp
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <div id="feedbackContato" class="alert border-0 rounded-4 text-center mt-4 d-none" style="background-color: var(--white); color: var(--sage-deep); border: 1px solid var(--sage) !important;">
+                🌿 Abrimos o WhatsApp do Quintal Adoleta com seus detalhes! Se não abrir automaticamente,
+                <a href="#" id="whatsappFallbackLink" target="_blank" rel="noopener noreferrer" class="fw-bold text-decoration-underline" style="color: var(--terracotta-deep);">clique aqui para enviar</a>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7) Rodapé Sereno + Crédito Plim Studio -->
+  <footer class="footer-quintal text-center">
+    <div class="nature-layer" aria-hidden="true">
+      <img src="../imgs/logos/quintal/folha.png" alt="" class="id-asset anim-leaf" style="bottom: 8px; right: 4%; width: 70px; opacity: 0.45;">
+      <img src="../imgs/logos/quintal/tulipa.png" alt="" class="id-asset anim-tulip" style="bottom: 10px; left: 4%; width: 62px; opacity: 0.45;">
+    </div>
+
+    <div class="container position-relative" style="z-index: 2;">
+      <div>
+        <img src="../imgs/logos/quintal/logo.png" alt="Logo Quintal Adoleta" class="footer-quintal-logo">
+      </div>
+      <p class="small mb-2" style="color: var(--taupe-deep);">
+        Espaço Kids, Brinquedoteca &amp; Infláveis Clean &copy; <span id="ano-atual">2026</span>
+      </p>
+      <p class="small mb-4">
+        <a href="/" class="text-decoration-underline" style="color: var(--ink-soft);">Conhecer o Grupo Colorê</a>
+      </p>
+      <div class="d-flex justify-content-center gap-3 fs-5">
+        <a href="https://www.instagram.com/quintaladoleta?utm_source=ig_web_button_share_sheet&amp;jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram do Quintal Adoleta"><i class="bi bi-instagram"></i></a>
+        <a href="#contato" class="social-link" aria-label="Ir para o formulário de orçamento"><i class="bi bi-whatsapp"></i></a>
+      </div>
+      <p class="footer-plim-credit mb-0">
+        Criado por
+        <a href="https://www.plimstudio.com.br/" target="_blank" rel="noopener noreferrer" class="footer-plim-link">Plim Studio</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal Lightbox da Galeria -->
+  <div class="modal fade lightbox-modal" id="galleryLightbox" tabindex="-1" aria-labelledby="lightboxCaption" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content p-3 p-md-4">
+        <div class="d-flex justify-content-between align-items-center mb-3 gap-3">
+          <span class="eyebrow-botanical mb-0" id="lightboxCounter"><span class="dot"></span>1 / 10</span>
+          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="text-center">
+          <img src="" alt="" id="lightboxImg" class="lightbox-img">
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-3 gap-2">
+          <button type="button" class="lightbox-nav-btn" id="lightboxPrev" aria-label="Foto anterior">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <p class="mb-0 font-hand fs-4 text-center" style="color: var(--taupe-deep);" id="lightboxCaption"></p>
+          <button type="button" class="lightbox-nav-btn" id="lightboxNext" aria-label="Próxima foto">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botão Flutuante WhatsApp (direciona ao formulário) -->
+  <div class="whatsapp-float-wrapper">
+    <span class="whatsapp-tooltip">Peça seu orçamento</span>
+    <a href="#contato" class="whatsapp-float-btn" aria-label="Ir para o formulário de orçamento">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // 1) Filtro suave da galeria masonry
+    const filterButtons = Array.from(document.querySelectorAll('.filter-tab-btn'));
+    const masonryItems = Array.from(document.querySelectorAll('.masonry-item'));
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterButtons.forEach(b => b.classList.toggle('active', b === btn));
+
+        masonryItems.forEach(item => {
+          const match = filter === 'all' || item.dataset.category === filter;
+          item.classList.toggle('is-hidden', !match);
+        });
+      });
+    });
+
+    // 2) Envio do formulário para o WhatsApp do Quintal Adoleta (18982062483)
+    const formContato = document.getElementById('formContato');
+    const feedbackContato = document.getElementById('feedbackContato');
+    const whatsappFallbackLink = document.getElementById('whatsappFallbackLink');
+    const WHATSAPP_QUINTAL = '5518982062483';
+
+    function formatarDataBR(dataISO) {
+      if (!dataISO) return '';
+      const partes = dataISO.split('-');
+      if (partes.length !== 3) return dataISO;
+      return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+
+    if (formContato) {
+      formContato.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const nome = document.getElementById('nomeCompleto').value.trim();
+        const data = formatarDataBR(document.getElementById('dataComemoracao').value);
+        const local = document.getElementById('localComemoracao').value.trim();
+        const aniversariante = document.getElementById('aniversariante').value.trim();
+        const detalhes = document.getElementById('detalhes').value.trim();
+
+        const linhas = [
+          'Olá, equipe Quintal Adoleta! Gostaria de solicitar um orçamento.',
+          '',
+          `*Nome:* ${nome}`,
+          `*Data da comemoração:* ${data}`,
+          `*Local:* ${local}`
+        ];
+
+        if (aniversariante) {
+          linhas.push(`*Aniversariante / Evento:* ${aniversariante}`);
+        }
+
+        linhas.push(`*Detalhes:* ${detalhes}`);
+
+        const mensagem = encodeURIComponent(linhas.join('\n'));
+        const urlWhatsApp = `https://wa.me/${WHATSAPP_QUINTAL}?text=${mensagem}`;
+
+        if (whatsappFallbackLink) {
+          whatsappFallbackLink.href = urlWhatsApp;
+        }
+
+        feedbackContato.classList.remove('d-none');
+        window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    // 3) Fecha menu mobile automaticamente
+    const navLinks = document.querySelectorAll('#menuQuintal .nav-link');
+    const menuCollapse = document.getElementById('menuQuintal');
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (menuCollapse && menuCollapse.classList.contains('show')) {
+          const bsCollapse = new bootstrap.Collapse(menuCollapse);
+          bsCollapse.hide();
+        }
+      });
+    });
+
+    // 4) Scroll Reveal suave
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealElements.forEach(el => observer.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('active'));
+    }
+
+    // 5) Lightbox da galeria (navega entre as fotos visíveis no filtro atual!)
+    const lightboxEl = document.getElementById('galleryLightbox');
+
+    if (masonryItems.length && lightboxEl && window.bootstrap) {
+      const lightboxModal = new bootstrap.Modal(lightboxEl);
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+      let visibleItems = [];
+      let currentIndex = 0;
+
+      function getVisibleItems() {
+        return masonryItems.filter(item => !item.classList.contains('is-hidden'));
+      }
+
+      function showPhoto(index) {
+        if (!visibleItems.length) return;
+        currentIndex = (index + visibleItems.length) % visibleItems.length;
+        const btn = visibleItems[currentIndex];
+        const img = btn.querySelector('img');
+        const caption = btn.querySelector('.masonry-caption');
+        lightboxImg.src = img.getAttribute('src');
+        lightboxImg.alt = img.getAttribute('alt') || '';
+        lightboxCaption.textContent = caption ? caption.textContent.trim() : '';
+        lightboxCounter.innerHTML = `<span class="dot"></span>${currentIndex + 1} / ${visibleItems.length}`;
+      }
+
+      masonryItems.forEach(btn => {
+        btn.addEventListener('click', () => {
+          visibleItems = getVisibleItems();
+          const idx = visibleItems.indexOf(btn);
+          showPhoto(idx >= 0 ? idx : 0);
+          lightboxModal.show();
+        });
+      });
+
+      prevBtn.addEventListener('click', () => showPhoto(currentIndex - 1));
+      nextBtn.addEventListener('click', () => showPhoto(currentIndex + 1));
+
+      document.addEventListener('keydown', event => {
+        if (!lightboxEl.classList.contains('show')) return;
+        if (event.key === 'ArrowLeft') showPhoto(currentIndex - 1);
+        if (event.key === 'ArrowRight') showPhoto(currentIndex + 1);
+      });
+    }
+  </script>
+</body>
+</html>

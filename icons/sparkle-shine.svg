@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="sgGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f6d07a"/>
+      <stop offset="48%" stop-color="#e61f8d"/>
+      <stop offset="100%" stop-color="#d499e6"/>
+    </linearGradient>
+  </defs>
+  <!-- Estrela principal de brilho -->
+  <path d="M15 2l3 9.5L27.5 14.5 18 17.5 15 27l-3-9.5L2.5 14.5 12 11.5z" fill="url(#sgGrad)"/>
+  <!-- Estrelinha menor champagne -->
+  <path d="M25.5 2l1.2 3.8L30.5 7l-3.8 1.2L25.5 12l-1.2-3.8L20.5 7l3.8-1.2z" fill="#f6d07a"/>
+  <!-- Ponto lilás -->
+  <circle cx="6.5" cy="24.5" r="2.2" fill="#d499e6"/>
+</svg>

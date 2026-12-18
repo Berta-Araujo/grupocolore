@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luar do Pijama | Festas do Pijama &amp; Acampamento Lúdico</title>
+  <meta name="description" content="Festas do pijama delicadas e acampamento lúdico sob as estrelas. Cabanas, luzinhas quentinhas e memórias inesquecíveis.">
+
+  <!-- Google Fonts: Grand Hotel, Quicksand e Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Nunito:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../icons/moon-stars.svg">
+
+  <style>
+    :root {
+      --dusk: #4a7396;
+      --dusk-deep: #355673;
+      --dusk-soft: rgba(74, 115, 150, 0.1);
+      --rose: #dca8b5;
+      --rose-deep: #be8090;
+      --gold: #ebc472;
+      --gold-bright: #f5d88f;
+      --gold-deep: #c99b3d;
+      --lavender: #a39fc6;
+      --lavender-deep: #7f79a9;
+      --cream: #f5efeb;
+      --ivory: #fbf8f5;
+      --white: #ffffff;
+      --ink: #435769;
+      --ink-soft: #6f7f8f;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      color: var(--ink);
+      background-color: var(--cream);
+      overflow-x: clip;
+    }
+
+    /* Tipografia */
+    h1, h2, .script-font {
+      font-family: 'Grand Hotel', cursive;
+      font-weight: 400;
+      letter-spacing: 0.4px;
+    }
+
+    h3, h4, h5, h6, .nav-link, .btn, .rounded-font {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+    }
+
+    .text-dusk { color: var(--dusk) !important; }
+    .text-rose { color: var(--rose-deep) !important; }
+    .text-gold { color: var(--gold) !important; }
+    .text-lavender { color: var(--lavender-deep) !important; }
+
+    /* Micro-títulos delicados com filetes dourados */
+    .eyebrow-delicate {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--dusk);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow-delicate::before,
+    .eyebrow-delicate::after {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+    }
+
+    .section-heading {
+      font-family: 'Grand Hotel', cursive;
+      font-size: clamp(2.55rem, 4.4vw, 3.6rem);
+      color: var(--dusk);
+      line-height: 1.08;
+    }
+
+    /* =====================================================
+       HEADER DELICADO CENTRALIZADO (LOGO + NAV ABAIXO)
+       ===================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1030;
+      background: linear-gradient(180deg, rgba(251, 248, 245, 0.96) 0%, rgba(245, 239, 235, 0.92) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(235, 196, 114, 0.42);
+      padding: 12px 0 11px;
+    }
+
+    .header-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s ease;
+    }
+
+    .header-logo-link:hover {
+      transform: scale(1.03);
+    }
+
+    .header-logo {
+      height: 68px;
+      width: auto;
+      display: block;
+    }
+
+    .luar-nav-list {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .luar-nav-list li {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-sep {
+      color: var(--gold);
+      font-size: 0.65rem;
+      margin: 0 6px;
+      opacity: 0.85;
+      user-select: none;
+    }
+
+    .luar-nav-list .nav-link {
+      color: var(--dusk);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      padding: 4px 10px;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+
+    .luar-nav-list .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 0;
+      height: 1.5px;
+      background-color: var(--rose);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s ease;
+    }
+
+    .luar-nav-list .nav-link:hover {
+      color: var(--rose-deep);
+    }
+
+    .luar-nav-list .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .luar-nav-list .nav-link-cta {
+      color: var(--dusk-deep) !important;
+      border: 1px solid rgba(220, 168, 181, 0.9);
+      background-color: rgba(255, 255, 255, 0.65);
+      border-radius: 999px;
+      padding: 5px 18px;
+      margin-left: 8px;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .luar-nav-list .nav-link-cta::after {
+      display: none;
+    }
+
+    .luar-nav-list .nav-link-cta:hover {
+      background-color: var(--rose);
+      border-color: var(--rose);
+      color: var(--white) !important;
+    }
+
+    .luar-toggler {
+      border: 1px solid rgba(74, 115, 150, 0.28);
+      border-radius: 999px;
+      padding: 5px 16px;
+      color: var(--dusk);
+      background-color: rgba(255, 255, 255, 0.72);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.6px;
+    }
+
+    /* Botões delicados (estética editorial) */
+    .btn-editorial-primary {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.7px;
+      color: var(--white);
+      background-color: var(--dusk);
+      border: 1.5px solid var(--dusk);
+      border-radius: 999px;
+      padding: 12px 30px;
+      box-shadow: 0 10px 24px rgba(74, 115, 150, 0.2);
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-editorial-primary:hover {
+      background-color: var(--dusk-deep);
+      border-color: var(--dusk-deep);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(74, 115, 150, 0.26);
+    }
+
+    .btn-editorial-outline {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.7px;
+      color: var(--dusk);
+      background-color: rgba(255, 255, 255, 0.7);
+      border: 1.5px solid rgba(235, 196, 114, 0.95);
+      border-radius: 999px;
+      padding: 12px 30px;
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .btn-editorial-outline:hover {
+      background-color: var(--gold);
+      color: var(--dusk-deep);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================
+       HERO EDITORIAL CENTRALIZADO + TRÍPTICO EM ARCO
+       + LUA BEM VISÍVEL, NUVENS, ESTRELAS E MUITOS PONTOS DE LUZ
+       ===================================================== */
+    .hero-dreamy {
+      position: relative;
+      padding-top: 162px;
+      padding-bottom: 84px;
+      background:
+        radial-gradient(ellipse 65% 48% at 78% 22%, rgba(235, 196, 114, 0.30) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 18% 24%, rgba(163, 159, 198, 0.28) 0%, transparent 65%),
+        radial-gradient(ellipse 55% 45% at 80% 80%, rgba(220, 168, 181, 0.26) 0%, transparent 70%),
+        linear-gradient(180deg, #e7e5f2 0%, #ede8f0 32%, #f5efeb 72%, #fbf8f5 100%);
+      overflow: hidden;
+    }
+
+    .dream-sky-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Lua crescente bem destacada e luminosa */
+    .moon-stage {
+      position: absolute;
+      top: 156px;
+      right: 6%;
+      width: 164px;
+      height: 164px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: moonFloat 8s ease-in-out infinite;
+    }
+
+    .moon-halo {
+      position: absolute;
+      inset: -28px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 216, 143, 0.58) 0%, rgba(235, 196, 114, 0.26) 42%, transparent 72%);
+      animation: haloPulse 5.5s ease-in-out infinite;
+    }
+
+    .dream-moon {
+      position: relative;
+      width: 138px;
+      height: 138px;
+      filter: drop-shadow(0 6px 22px rgba(201, 155, 61, 0.52));
+    }
+
+    @keyframes moonFloat {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    @keyframes haloPulse {
+      0%, 100% { opacity: 0.72; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Nuvens aquareladas bem suaves */
+    .dream-cloud {
+      position: absolute;
+      opacity: 0.78;
+      filter: drop-shadow(0 12px 24px rgba(74, 115, 150, 0.08));
+      animation: cloudDrift linear infinite;
+    }
+
+    .cloud-1 { top: 205px; left: -210px; width: 195px; animation-duration: 44s; animation-delay: -8s; }
+    .cloud-2 { top: 380px; left: -240px; width: 220px; opacity: 0.62; animation-duration: 54s; animation-delay: -26s; }
+    .cloud-3 { bottom: 130px; left: -190px; width: 170px; opacity: 0.68; animation-duration: 48s; animation-delay: -15s; }
+    .cloud-4 { top: 280px; left: -170px; width: 145px; opacity: 0.5; animation-duration: 60s; animation-delay: -38s; }
+
+    @keyframes cloudDrift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 460px)); }
+    }
+
+    /* Estrelinhas cintilantes */
+    .dream-star {
+      position: absolute;
+      transform-origin: center;
+      animation: starTwinkle ease-in-out infinite;
+    }
+
+    .star-1 { top: 178px; left: 8%;   width: 24px; color: var(--gold-deep); animation-duration: 3.4s; }
+    .star-2 { top: 255px; left: 22%;  width: 15px; color: var(--rose-deep); animation-duration: 4.3s; animation-delay: 0.7s; }
+    .star-3 { top: 182px; left: 37%;  width: 18px; color: var(--lavender-deep); animation-duration: 3.8s; animation-delay: 1.5s; }
+    .star-4 { top: 215px; right: 24%; width: 17px; color: var(--gold-deep); animation-duration: 3.2s; animation-delay: 0.4s; }
+    .star-5 { top: 350px; right: 9%;  width: 22px; color: var(--gold); animation-duration: 4.1s; animation-delay: 1.2s; }
+    .star-6 { top: 410px; left: 6%;   width: 20px; color: var(--lavender); animation-duration: 4.6s; animation-delay: 0.9s; }
+    .star-7 { bottom: 200px; right: 6%; width: 18px; color: var(--rose); animation-duration: 3.6s; animation-delay: 1.8s; }
+    .star-8 { bottom: 105px; left: 12%; width: 22px; color: var(--gold); animation-duration: 3.9s; animation-delay: 0.2s; }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.78) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(14deg); }
+    }
+
+    /* Pontos de luz / Fairy lights (muitos pontinhos delicados!) */
+    .light-dot {
+      position: absolute;
+      border-radius: 50%;
+      animation: dotShimmer ease-in-out infinite;
+    }
+
+    .dot-gold {
+      background-color: #f8dfa0;
+      box-shadow: 0 0 12px 4px rgba(235, 196, 114, 0.72), 0 0 24px 8px rgba(245, 216, 143, 0.35);
+    }
+
+    .dot-ivory {
+      background-color: #fffdf8;
+      box-shadow: 0 0 10px 4px rgba(255, 248, 224, 0.85), 0 0 20px 6px rgba(235, 196, 114, 0.32);
+    }
+
+    .dot-rose {
+      background-color: #f0cad4;
+      box-shadow: 0 0 12px 4px rgba(220, 168, 181, 0.65);
+    }
+
+    .dot-lavender {
+      background-color: #d6d2ee;
+      box-shadow: 0 0 12px 4px rgba(163, 159, 198, 0.68);
+    }
+
+    @keyframes dotShimmer {
+      0%, 100% { opacity: 0.25; transform: translateY(0) scale(0.75); }
+      50% { opacity: 1; transform: translateY(-9px) scale(1.22); }
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: 'Grand Hotel', cursive;
+      font-size: clamp(3rem, 6vw, 4.9rem);
+      line-height: 1.03;
+      color: var(--dusk);
+      margin-bottom: 18px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 300;
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+      color: var(--ink-soft);
+      line-height: 1.7;
+      max-width: 580px;
+      margin: 0 auto 30px;
+    }
+
+    /* Tríptico de janelas em arco (visual 100% próprio!) */
+    .arch-triptych {
+      display: grid;
+      grid-template-columns: 1fr 1.16fr 1fr;
+      gap: 24px;
+      align-items: end;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .arch-window {
+      position: relative;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(235, 196, 114, 0.75);
+      border-radius: 999px 999px 22px 22px;
+      box-shadow: 0 22px 48px rgba(74, 115, 150, 0.12);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .arch-window:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 56px rgba(74, 115, 150, 0.18);
+    }
+
+    .arch-window-inner {
+      overflow: hidden;
+      border-radius: 999px 999px 14px 14px;
+      aspect-ratio: 2 / 3;
+      background-color: var(--cream);
+    }
+
+    .arch-window--center {
+      padding: 12px;
+      border-color: rgba(201, 155, 61, 0.85);
+      box-shadow: 0 26px 56px rgba(74, 115, 150, 0.16);
+    }
+
+    .arch-window-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .arch-window:hover img {
+      transform: scale(1.04);
+    }
+
+    .arch-label {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--white);
+      color: var(--dusk);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(235, 196, 114, 0.7);
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(74, 115, 150, 0.08);
+    }
+
+    /* Divisor delicado de seções */
+    .section-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .section-ornament::before,
+    .section-ornament::after {
+      content: "";
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(220, 168, 181, 0.85), transparent);
+    }
+
+    /* =====================================================
+       SOBRE NÓS — LAYOUT EDITORIAL LIMPO COM FILETES DOURADOS
+       ===================================================== */
+    .about-section {
+      position: relative;
+      background:
+        radial-gradient(circle at 8% 18%, rgba(235, 196, 114, 0.14) 0%, transparent 32%),
+        radial-gradient(circle at 92% 84%, rgba(163, 159, 198, 0.12) 0%, transparent 34%),
+        var(--ivory);
+      padding: 96px 0;
+      overflow: hidden;
+    }
+
+    /* Elementos celestes delicados no fundo das seções internas */
+    .section-sky-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .mini-moon {
+      position: absolute;
+      opacity: 0.72;
+      filter: drop-shadow(0 4px 14px rgba(235, 196, 114, 0.42));
+      animation: moonFloat 9s ease-in-out infinite;
+    }
+
+    .mini-cloud {
+      position: absolute;
+      opacity: 0.48;
+      filter: drop-shadow(0 8px 16px rgba(74, 115, 150, 0.06));
+      animation: cloudDrift linear infinite;
+    }
+
+    .mini-star {
+      position: absolute;
+      transform-origin: center;
+      animation: starTwinkle ease-in-out infinite;
+    }
+
+    .about-editorial-frame {
+      position: relative;
+      padding: 14px;
+      border-radius: 28px;
+      background-color: var(--white);
+      border: 1px solid rgba(220, 168, 181, 0.55);
+      box-shadow: 0 24px 52px rgba(74, 115, 150, 0.1);
+    }
+
+    .about-editorial-frame::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 22px;
+      border: 1px solid rgba(235, 196, 114, 0.5);
+      pointer-events: none;
+    }
+
+    .about-editorial-frame img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+    }
+
+    .about-quote {
+      font-family: 'Grand Hotel', cursive;
+      font-size: 1.95rem;
+      color: var(--rose-deep);
+      line-height: 1.25;
+      margin-bottom: 18px;
+    }
+
+    .about-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 32px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(235, 196, 114, 0.5);
+    }
+
+    .metric-item {
+      padding: 0 14px;
+      text-align: center;
+    }
+
+    .metric-item:not(:first-child) {
+      border-left: 1px solid rgba(220, 168, 181, 0.45);
+    }
+
+    .metric-value {
+      font-family: 'Grand Hotel', cursive;
+      font-size: 2.1rem;
+      color: var(--dusk);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    /* =====================================================
+       SERVIÇOS — LISTA EDITORIAL ABERTA E NUMERADA (SEM CARD CAIXA!)
+       ===================================================== */
+    .services-section {
+      position: relative;
+      padding: 96px 0;
+      background: linear-gradient(180deg, #f3eff7 0%, #f5efeb 55%, #f8eff2 100%);
+      overflow: hidden;
+    }
+
+    .service-grid-editorial {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 44px 64px;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .service-chapter {
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(220, 168, 181, 0.55);
+      transition: border-color 0.3s ease;
+    }
+
+    .service-chapter:hover {
+      border-color: var(--gold-deep);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .chapter-num {
+      font-family: 'Grand Hotel', cursive;
+      font-size: 2.4rem;
+      color: var(--gold-deep);
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    .chapter-title {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 1.32rem;
+      color: var(--dusk);
+      margin: 0;
+    }
+
+    .chapter-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .chapter-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 9px;
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .chapter-list li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      color: var(--rose-deep);
+      font-size: 0.78rem;
+    }
+
+    /* =====================================================
+       GALERIA — VITRINE REVISTA (SEM POLAROID, SEM FITA!)
+       ===================================================== */
+    .gallery-section {
+      position: relative;
+      padding: 96px 0;
+      background:
+        radial-gradient(circle at 92% 14%, rgba(235, 196, 114, 0.15) 0%, transparent 32%),
+        radial-gradient(circle at 6% 78%, rgba(220, 168, 181, 0.14) 0%, transparent 36%),
+        radial-gradient(circle at 86% 88%, rgba(163, 159, 198, 0.13) 0%, transparent 30%),
+        var(--ivory);
+      overflow: hidden;
+    }
+
+    .gallery-row-landscape {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    .gallery-row-portrait {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .gallery-tile {
+      position: relative;
+      padding: 0;
+      border: none;
+      background: transparent;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      display: block;
+      width: 100%;
+      box-shadow: 0 12px 30px rgba(74, 115, 150, 0.1);
+      transition: transform 0.38s ease, box-shadow 0.38s ease;
+    }
+
+    .gallery-tile::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-tile:hover,
+    .gallery-tile:focus-visible {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 42px rgba(74, 115, 150, 0.18);
+      outline: none;
+    }
+
+    .gallery-tile:hover::after,
+    .gallery-tile:focus-visible::after {
+      opacity: 1;
+    }
+
+    .tile-landscape { aspect-ratio: 3 / 2; }
+    .tile-portrait { aspect-ratio: 2 / 3; }
+
+    .gallery-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s ease;
+    }
+
+    .gallery-tile:hover img {
+      transform: scale(1.06);
+    }
+
+    .tile-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 48%, rgba(53, 86, 115, 0.72) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .gallery-tile:hover .tile-overlay,
+    .gallery-tile:focus-visible .tile-overlay {
+      opacity: 1;
+    }
+
+    .tile-caption {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--white);
+      text-align: left;
+      line-height: 1.25;
+    }
+
+    .tile-zoom-icon {
+      color: var(--gold-bright);
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-left: 8px;
+    }
+
+    /* Lightbox refinado */
+    .lightbox-modal .modal-content {
+      background-color: var(--ivory);
+      border-radius: 26px;
+      border: 1px solid rgba(235, 196, 114, 0.7);
+      box-shadow: 0 28px 68px rgba(53, 86, 115, 0.3);
+    }
+
+    .lightbox-img {
+      max-height: 74vh;
+      width: 100%;
+      object-fit: contain;
+      background-color: var(--white);
+      border-radius: 14px;
+    }
+
+    .lightbox-nav-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(220, 168, 181, 0.6);
+      background-color: var(--white);
+      color: var(--dusk);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .lightbox-nav-btn:hover {
+      background-color: var(--dusk);
+      border-color: var(--dusk);
+      color: var(--gold-bright);
+    }
+
+    /* =====================================================
+       CONTATO — ESTILO CONVITE IMPRESSO DELICADO
+       ===================================================== */
+    .contact-section {
+      position: relative;
+      padding: 96px 0;
+      background:
+        radial-gradient(circle at 15% 25%, rgba(163, 159, 198, 0.18) 0%, transparent 40%),
+        radial-gradient(circle at 85% 75%, rgba(220, 168, 181, 0.2) 0%, transparent 40%),
+        var(--cream);
+      overflow: hidden;
+    }
+
+    .invitation-card {
+      position: relative;
+      background-color: var(--white);
+      border-radius: 28px;
+      padding: 54px 48px;
+      border: 1px solid rgba(220, 168, 181, 0.45);
+      box-shadow: 0 24px 56px rgba(74, 115, 150, 0.1);
+    }
+
+    .invitation-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(235, 196, 114, 0.55);
+      pointer-events: none;
+    }
+
+    .invitation-crest {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background-color: rgba(235, 196, 114, 0.18);
+      color: var(--gold-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+    }
+
+    .invitation-form .form-label {
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--dusk);
+      margin-bottom: 4px;
+    }
+
+    .invitation-form .form-control {
+      border: 0;
+      border-bottom: 1.5px solid #e0d6d2;
+      border-radius: 0;
+      background-color: transparent;
+      padding: 10px 4px;
+      color: var(--ink);
+      font-weight: 400;
+      box-shadow: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .invitation-form .form-control:focus {
+      border-color: var(--lavender-deep);
+      box-shadow: none;
+      background-color: rgba(163, 159, 198, 0.04);
+    }
+
+    /* =====================================================
+       RODAPÉ ESTRELADO + CRÉDITO PLIM STUDIO
+       ===================================================== */
+    .footer-luar {
+      position: relative;
+      background: linear-gradient(180deg, #4a7396 0%, #3d607e 100%);
+      color: var(--white);
+      padding: 56px 0 34px;
+      overflow: hidden;
+    }
+
+    .footer-sparkles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .footer-luar .social-link {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(235, 196, 114, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-bright);
+      transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .footer-luar .social-link:hover {
+      background-color: var(--gold);
+      color: var(--dusk-deep);
+      transform: translateY(-3px);
+    }
+
+    .footer-plim-credit {
+      border-top: 1px solid rgba(235, 196, 114, 0.28);
+      padding-top: 18px;
+      margin-top: 26px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: rgba(245, 239, 235, 0.86);
+    }
+
+    .footer-plim-link {
+      color: var(--gold-bright);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: color 0.25s ease;
+    }
+
+    .footer-plim-link:hover {
+      color: var(--rose);
+    }
+
+    /* Botão Flutuante delicado */
+    .whatsapp-float-wrapper {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1050;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .whatsapp-tooltip {
+      background-color: var(--white);
+      color: var(--dusk);
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: 0.4px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(235, 196, 114, 0.7);
+      box-shadow: 0 8px 20px rgba(74, 115, 150, 0.14);
+      opacity: 0;
+      transform: translateX(8px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .whatsapp-float-wrapper:hover .whatsapp-tooltip,
+    .whatsapp-float-wrapper:focus-within .whatsapp-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .whatsapp-float-btn {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: var(--dusk);
+      color: var(--gold-bright);
+      border: 1.5px solid rgba(235, 196, 114, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(74, 115, 150, 0.3);
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .whatsapp-float-btn::before {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      opacity: 0.65;
+      animation: softPulse 2.8s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes softPulse {
+      0% { transform: scale(1); opacity: 0.65; }
+      100% { transform: scale(1.52); opacity: 0; }
+    }
+
+    .whatsapp-float-btn:hover {
+      background-color: var(--dusk-deep);
+      color: var(--white);
+      transform: translateY(-3px) scale(1.05);
+    }
+
+    /* Scroll Reveal suave */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsivo */
+    @media (max-width: 1199.98px) {
+      .gallery-row-portrait {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 991.98px) {
+      .moon-stage {
+        width: 118px;
+        height: 118px;
+        top: 152px;
+        right: 3%;
+      }
+
+      .dream-moon {
+        width: 98px;
+        height: 98px;
+      }
+
+      .service-grid-editorial {
+        gap: 32px;
+      }
+
+      .gallery-row-landscape {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .header-logo {
+        height: 56px;
+      }
+
+      .luar-nav-list {
+        flex-direction: column;
+        padding: 8px 0 4px;
+        gap: 2px;
+      }
+
+      .nav-sep {
+        display: none;
+      }
+
+      .luar-nav-list .nav-link-cta {
+        margin-left: 0;
+        margin-top: 6px;
+      }
+
+      .hero-dreamy {
+        padding-top: 164px;
+        padding-bottom: 64px;
+      }
+
+      .moon-stage {
+        width: 84px;
+        height: 84px;
+        top: 150px;
+        right: 2%;
+        opacity: 0.78;
+      }
+
+      .dream-moon {
+        width: 70px;
+        height: 70px;
+      }
+
+      .whatsapp-float-wrapper {
+        bottom: 16px;
+        right: 16px;
+      }
+
+      .whatsapp-tooltip {
+        display: none;
+      }
+
+      .whatsapp-float-btn {
+        width: 52px;
+        height: 52px;
+        font-size: 1.45rem;
+      }
+
+      .arch-triptych {
+        gap: 10px;
+      }
+
+      .arch-window {
+        padding: 5px;
+      }
+
+      .arch-window--center {
+        padding: 6px;
+      }
+
+      .arch-label {
+        display: none;
+      }
+
+      .service-grid-editorial {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .gallery-row-landscape {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-row-portrait {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .invitation-card {
+        padding: 36px 24px;
+      }
+
+      .about-metrics {
+        gap: 12px 0;
+      }
+
+      .metric-value {
+        font-size: 1.75rem;
+      }
+
+      .metric-label {
+        font-size: 0.7rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1) Header Centralizado (Logo ao centro + Nav centralizada abaixo) -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-stack">
+        <a href="#inicio" class="header-logo-link" aria-label="Luar do Pijama - Início">
+          <img src="../imgs/logos/luar-crop.png" alt="Logo Luar do Pijama" class="header-logo">
+        </a>
+
+        <button class="luar-toggler d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuLuar" aria-controls="menuLuar" aria-expanded="false" aria-label="Abrir navegação">
+          <i class="bi bi-list me-1"></i>Menu
+        </button>
+
+        <nav class="collapse d-md-block" id="menuLuar" aria-label="Navegação principal">
+          <ul class="luar-nav-list">
+            <li><a class="nav-link" href="#inicio">Início</a></li>
+            <li aria-hidden="true"><span class="nav-sep">✦</span></li>
+            <li><a class="nav-link" href="#sobre">Sobre nós</a></li>
+            <li aria-hidden="true"><span class="nav-sep">✦</span></li>
+            <li><a class="nav-link" href="#servicos">Serviços</a></li>
+            <li aria-hidden="true"><span class="nav-sep">✦</span></li>
+            <li><a class="nav-link" href="#galeria">Galeria</a></li>
+            <li><a class="nav-link nav-link-cta" href="#contato">Reservar</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2) Seção Início (Hero editorial + Lua luminosa + muitos pontos de luz + Tríptico em arco) -->
+    <section id="inicio" class="hero-dreamy">
+      <div class="dream-sky-layer" aria-hidden="true">
+        <!-- Lua crescente grande, dourada e muito visível com halo luminoso -->
+        <div class="moon-stage">
+          <span class="moon-halo"></span>
+          <svg class="dream-moon" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="moonGrad" x1="20" y1="15" x2="90" y2="105" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fff0c1"/>
+                <stop offset="52%" stop-color="#ebc472"/>
+                <stop offset="100%" stop-color="#d8a649"/>
+              </linearGradient>
+              <mask id="heroMoonMask">
+                <rect width="120" height="120" fill="#000"/>
+                <circle cx="56" cy="64" r="40" fill="#fff"/>
+                <circle cx="76" cy="46" r="33" fill="#000"/>
+              </mask>
+            </defs>
+            <circle cx="56" cy="64" r="40" fill="url(#moonGrad)" mask="url(#heroMoonMask)"/>
+            <!-- Estrelinhas abraçando a lua -->
+            <path d="M88 22l3.1 8.1 8.1 3.1-8.1 3.1L88 44.4l-3.1-8.1-8.1-3.1 8.1-3.1z" fill="#f5d88f"/>
+            <path d="M104 49l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8z" fill="#dca8b5"/>
+          </svg>
+        </div>
+
+        <!-- Nuvens aquareladas passando devagar -->
+        <svg class="dream-cloud cloud-1" viewBox="0 0 180 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M36 66h104c17 0 30-11 30-24s-12-23-28-24C137 8 126 2 113 2c-15 0-28 9-33 22-4-2-9-3-14-3-15 0-27 10-30 23-13 1-24 10-24 22z" fill="#ffffff" stroke="#d5dfec" stroke-width="1.5"/>
+        </svg>
+        <svg class="dream-cloud cloud-2" viewBox="0 0 180 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M36 66h104c17 0 30-11 30-24s-12-23-28-24C137 8 126 2 113 2c-15 0-28 9-33 22-4-2-9-3-14-3-15 0-27 10-30 23-13 1-24 10-24 22z" fill="#fbf9fd" stroke="#a39fc6" stroke-opacity="0.32" stroke-width="1.5"/>
+        </svg>
+        <svg class="dream-cloud cloud-3" viewBox="0 0 180 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M36 66h104c17 0 30-11 30-24s-12-23-28-24C137 8 126 2 113 2c-15 0-28 9-33 22-4-2-9-3-14-3-15 0-27 10-30 23-13 1-24 10-24 22z" fill="#ffffff" stroke="#dca8b5" stroke-opacity="0.35" stroke-width="1.5"/>
+        </svg>
+        <svg class="dream-cloud cloud-4" viewBox="0 0 180 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M36 66h104c17 0 30-11 30-24s-12-23-28-24C137 8 126 2 113 2c-15 0-28 9-33 22-4-2-9-3-14-3-15 0-27 10-30 23-13 1-24 10-24 22z" fill="#fffdf9" stroke="#ebc472" stroke-opacity="0.35" stroke-width="1.5"/>
+        </svg>
+
+        <!-- Estrelinhas cintilantes de 4 pontas -->
+        <svg class="dream-star star-1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+        <svg class="dream-star star-2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+        <svg class="dream-star star-3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+        <svg class="dream-star star-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+        <svg class="dream-star star-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+        <svg class="dream-star star-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+        <svg class="dream-star star-7" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+        <svg class="dream-star star-8" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+
+        <!-- Muitos pontinhos de luz suaves (fairy lights espalhadas por todo o céu) -->
+        <span class="light-dot dot-gold"     style="top: 17%; left: 6%;  width: 8px; height: 8px; animation-duration: 3.1s;"></span>
+        <span class="light-dot dot-ivory"    style="top: 23%; left: 13%; width: 5px; height: 5px; animation-duration: 4.2s; animation-delay: 0.6s;"></span>
+        <span class="light-dot dot-lavender" style="top: 15%; left: 26%; width: 9px; height: 9px; animation-duration: 3.8s; animation-delay: 1.1s;"></span>
+        <span class="light-dot dot-gold"     style="top: 29%; left: 30%; width: 6px; height: 6px; animation-duration: 3.4s; animation-delay: 0.2s;"></span>
+        <span class="light-dot dot-rose"     style="top: 20%; left: 45%; width: 7px; height: 7px; animation-duration: 4.6s; animation-delay: 1.4s;"></span>
+        <span class="light-dot dot-ivory"    style="top: 16%; left: 56%; width: 6px; height: 6px; animation-duration: 2.9s; animation-delay: 0.9s;"></span>
+        <span class="light-dot dot-gold"     style="top: 25%; left: 66%; width: 9px; height: 9px; animation-duration: 4.0s; animation-delay: 0.3s;"></span>
+        <span class="light-dot dot-ivory"    style="top: 19%; right: 20%; width: 5px; height: 5px; animation-duration: 3.5s; animation-delay: 1.7s;"></span>
+        <span class="light-dot dot-gold"     style="top: 34%; right: 17%; width: 7px; height: 7px; animation-duration: 3.9s; animation-delay: 0.5s;"></span>
+        <span class="light-dot dot-rose"     style="top: 40%; right: 5%;  width: 8px; height: 8px; animation-duration: 4.4s; animation-delay: 1.2s;"></span>
+        <span class="light-dot dot-ivory"    style="top: 46%; left: 4%;   width: 10px; height: 10px; animation-duration: 5.0s; animation-delay: 0.8s;"></span>
+        <span class="light-dot dot-gold"     style="top: 52%; left: 15%;  width: 6px; height: 6px; animation-duration: 3.3s; animation-delay: 1.6s;"></span>
+        <span class="light-dot dot-lavender" style="top: 58%; right: 11%; width: 9px; height: 9px; animation-duration: 4.5s; animation-delay: 0.4s;"></span>
+        <span class="light-dot dot-gold"     style="top: 63%; left: 8%;   width: 7px; height: 7px; animation-duration: 3.7s; animation-delay: 1.0s;"></span>
+        <span class="light-dot dot-ivory"    style="top: 70%; right: 4%;  width: 6px; height: 6px; animation-duration: 4.1s; animation-delay: 1.9s;"></span>
+        <span class="light-dot dot-rose"     style="top: 74%; left: 19%;  width: 8px; height: 8px; animation-duration: 3.6s; animation-delay: 0.7s;"></span>
+        <span class="light-dot dot-gold"     style="top: 82%; right: 16%; width: 10px; height: 10px; animation-duration: 4.8s; animation-delay: 0.1s;"></span>
+        <span class="light-dot dot-ivory"    style="top: 86%; left: 32%;  width: 6px; height: 6px; animation-duration: 3.2s; animation-delay: 1.3s;"></span>
+        <span class="light-dot dot-lavender" style="top: 90%; left: 60%;  width: 7px; height: 7px; animation-duration: 4.3s; animation-delay: 0.5s;"></span>
+        <span class="light-dot dot-gold"     style="top: 44%; left: 74%;  width: 5px; height: 5px; animation-duration: 2.8s; animation-delay: 1.5s;"></span>
+        <span class="light-dot dot-rose"     style="top: 32%; left: 11%;  width: 5px; height: 5px; animation-duration: 3.9s; animation-delay: 2.0s;"></span>
+        <span class="light-dot dot-ivory"    style="top: 67%; right: 24%; width: 5px; height: 5px; animation-duration: 3.4s; animation-delay: 0.6s;"></span>
+      </div>
+
+      <div class="container position-relative" style="z-index: 4;">
+        <div class="hero-copy reveal active">
+          <span class="eyebrow-delicate">Festas do Pijama &amp; Acampamento Lúdico</span>
+          <h1 class="hero-title">
+            Noites mágicas sob as <span class="text-rose">estrelas</span> e luzinhas
+          </h1>
+          <p class="hero-subtitle">
+            Cabanas delicadas, enxoval aconchegante e detalhes pensados com poesia para transformar uma noite especial em uma lembrança para a vida toda.
+          </p>
+          <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+            <a href="#servicos" class="btn-editorial-primary text-decoration-none">Explorar a experiência</a>
+            <a href="#contato" class="btn-editorial-outline text-decoration-none">Agendar uma data</a>
+          </div>
+        </div>
+
+        <!-- Tríptico de janelas em arco (3 fotos verticais 2:3 em proporção real!) -->
+        <div class="arch-triptych reveal active">
+          <div class="arch-window">
+            <div class="arch-window-inner">
+              <img src="../imgs/fotos/luardopijama/WhatsApp%20Image%202026-12-17%20at%2010.38.06.jpeg" alt="Cabana amarela pastel decorada com guirlanda de estrelas">
+            </div>
+            <span class="arch-label">Estrelinhas</span>
+          </div>
+
+          <div class="arch-window arch-window--center">
+            <div class="arch-window-inner">
+              <img src="../imgs/fotos/luardopijama/WhatsApp%20Image%202026-12-17%20at%2010.38.08%20(2).jpeg" alt="Cabana cor-de-rosa da Luar do Pijama iluminada por luzinhas rosadas">
+            </div>
+            <span class="arch-label">Aconchego</span>
+          </div>
+
+          <div class="arch-window">
+            <div class="arch-window-inner">
+              <img src="../imgs/fotos/luardopijama/WhatsApp%20Image%202026-12-17%20at%2010.38.08%20(4).jpeg" alt="Cabana rosa aberta com almofadas personalizadas, máscaras e balões">
+            </div>
+            <span class="arch-label">Detalhes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Seção Sobre Nós (Editorial limpo com moldura de filete duplo) -->
+    <section id="sobre" class="about-section">
+      <!-- Fundo delicado com lua, nuvem, estrelinhas e pontos de luz -->
+      <div class="section-sky-layer" aria-hidden="true">
+        <svg class="mini-moon" style="top: 34px; left: 3.5%; width: 68px; height: 68px;" viewBox="0 0 100 100" fill="none">
+          <defs>
+            <mask id="aboutMoonMask">
+              <rect width="100" height="100" fill="#000"/>
+              <circle cx="48" cy="52" r="32" fill="#fff"/>
+              <circle cx="64" cy="37" r="26" fill="#000"/>
+            </mask>
+          </defs>
+          <circle cx="48" cy="52" r="32" fill="#ebc472" mask="url(#aboutMoonMask)"/>
+        </svg>
+
+        <svg class="mini-cloud" style="bottom: 26px; left: -180px; width: 170px; animation-duration: 58s; animation-delay: -18s;" viewBox="0 0 180 80" fill="none">
+          <path d="M36 66h104c17 0 30-11 30-24s-12-23-28-24C137 8 126 2 113 2c-15 0-28 9-33 22-4-2-9-3-14-3-15 0-27 10-30 23-13 1-24 10-24 22z" fill="#f3eff7" stroke="#a39fc6" stroke-opacity="0.32" stroke-width="1.5"/>
+        </svg>
+
+        <svg class="mini-star" style="top: 52px; right: 6%; width: 18px; color: var(--gold); animation-duration: 3.8s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+        <svg class="mini-star" style="top: 52%; left: 2.5%; width: 15px; color: var(--rose); animation-duration: 4.5s; animation-delay: 0.9s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+        <svg class="mini-star" style="bottom: 48px; right: 8%; width: 16px; color: var(--lavender); animation-duration: 4.1s; animation-delay: 1.4s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+
+        <span class="light-dot dot-gold"     style="top: 18%; left: 10%;  width: 6px; height: 6px; animation-duration: 3.5s;"></span>
+        <span class="light-dot dot-lavender" style="top: 14%; right: 16%; width: 7px; height: 7px; animation-duration: 4.4s; animation-delay: 0.5s;"></span>
+        <span class="light-dot dot-rose"     style="top: 40%; right: 4%;  width: 6px; height: 6px; animation-duration: 3.9s; animation-delay: 1.1s;"></span>
+        <span class="light-dot dot-ivory"    style="top: 66%; left: 5%;   width: 8px; height: 8px; animation-duration: 4.8s; animation-delay: 0.3s;"></span>
+        <span class="light-dot dot-gold"     style="bottom: 14%; right: 18%; width: 6px; height: 6px; animation-duration: 3.6s; animation-delay: 1.5s;"></span>
+        <span class="light-dot dot-rose"     style="bottom: 22%; left: 22%; width: 5px; height: 5px; animation-duration: 4.2s; animation-delay: 0.8s;"></span>
+        <span class="light-dot dot-gold"     style="top: 72%; right: 6%;  width: 5px; height: 5px; animation-duration: 3.2s; animation-delay: 1.9s;"></span>
+      </div>
+
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 reveal">
+            <div class="about-editorial-frame">
+              <img src="../imgs/fotos/luardopijama/WhatsApp%20Image%202026-12-17%20at%2010.38.07.jpeg" alt="Cabanas azul e amarela da Luar do Pijama montadas em sala acolhedora">
+            </div>
+          </div>
+
+          <div class="col-lg-6 reveal">
+            <span class="eyebrow-delicate">Nossa Essência</span>
+            <h2 class="section-heading mb-3">Sobre nós</h2>
+            <p class="about-quote">“Pequenas cabanas, grandes sonhos e risadas que ficam na memória.”</p>
+            <p class="mb-3" style="font-weight: 400; line-height: 1.78;">
+              Cada montagem da Luar do Pijama é planejada como um verdadeiro refúgio encantado. Unimos tecidos suaves, iluminação acolhedora e mimos personalizados para criar uma atmosfera leve, segura e inesquecível.
+            </p>
+            <p class="text-muted mb-0" style="line-height: 1.78;">
+              Cuidamos de toda a montagem e desmontagem com delicadeza e pontualidade — levando conforto e encanto para a sua casa, chácara ou salão de festas.
+            </p>
+
+            <div class="about-metrics">
+              <div class="metric-item">
+                <div class="metric-value">+5 anos</div>
+                <div class="metric-label">Faixa etária</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">100%</div>
+                <div class="metric-label">Sob medida</div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-value">5.0 ★</div>
+                <div class="metric-label">Noites doces</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) Seção Serviços (Editorial aberto e numerado, sem card-caixa!) -->
+    <section id="servicos" class="services-section">
+      <div class="dream-sky-layer" aria-hidden="true">
+        <span class="light-dot dot-gold"     style="top: 14%; left: 10%; width: 6px; height: 6px; animation-duration: 3.8s;"></span>
+        <span class="light-dot dot-lavender" style="top: 28%; right: 8%; width: 8px; height: 8px; animation-duration: 4.5s; animation-delay: 0.7s;"></span>
+        <span class="light-dot dot-rose"     style="bottom: 18%; left: 6%; width: 7px; height: 7px; animation-duration: 4.1s; animation-delay: 1.2s;"></span>
+        <span class="light-dot dot-ivory"    style="bottom: 12%; right: 12%; width: 6px; height: 6px; animation-duration: 3.4s; animation-delay: 0.4s;"></span>
+      </div>
+
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="text-center mb-5 reveal">
+          <div class="section-ornament" aria-hidden="true"><span>✦</span></div>
+          <span class="eyebrow-delicate">Experiência Completa</span>
+          <h2 class="section-heading">Nossos Serviços</h2>
+          <p class="text-muted mx-auto" style="max-width: 540px; font-size: 1.05rem;">
+            Cada detalhe pensado para acolher os pequenos com charme, tranquilidade e beleza.
+          </p>
+        </div>
+
+        <div class="service-grid-editorial reveal">
+          <article class="service-chapter">
+            <div class="chapter-header">
+              <span class="chapter-num">01</span>
+              <h3 class="chapter-title">Cabanas &amp; Aconchego</h3>
+            </div>
+            <ul class="chapter-list">
+              <li>Cabanas lúdicas em madeira e tecido suave</li>
+              <li>Colchonetes macios com enxoval higienizado</li>
+              <li>Travesseiros e mantinhas para uma noite quentinha</li>
+            </ul>
+          </article>
+
+          <article class="service-chapter">
+            <div class="chapter-header">
+              <span class="chapter-num">02</span>
+              <h3 class="chapter-title">Decoração &amp; Luzinhas</h3>
+            </div>
+            <ul class="chapter-list">
+              <li>Varal de luzes quentinhas em cada cabana</li>
+              <li>Bandeirolas e estrelas no tema escolhido</li>
+              <li>Paleta delicada harmonizada com o ambiente</li>
+            </ul>
+          </article>
+
+          <article class="service-chapter">
+            <div class="chapter-header">
+              <span class="chapter-num">03</span>
+              <h3 class="chapter-title">Mimos Personalizados</h3>
+            </div>
+            <ul class="chapter-list">
+              <li>Almofadas personalizadas com nome e idade</li>
+              <li>Máscaras de dormir delicadas para os convidados</li>
+              <li>Kits e lembrancinhas especiais sob consulta</li>
+            </ul>
+          </article>
+
+          <article class="service-chapter">
+            <div class="chapter-header">
+              <span class="chapter-num">04</span>
+              <h3 class="chapter-title">Cuidado &amp; Praticidade</h3>
+            </div>
+            <ul class="chapter-list">
+              <li>Montagem e desmontagem completas no local</li>
+              <li>Atendimento em casa, chácara ou salão</li>
+              <li>Comemorações intimistas do início ao fim</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="text-center mt-5 reveal">
+          <a href="#contato" class="btn-editorial-primary text-decoration-none">
+            Solicitar orçamento personalizado
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) Galeria Editorial (3 horizontais 3:2 + 5 verticais 2:3 — sem Polaroid, sem fita!) -->
+    <section id="galeria" class="gallery-section">
+      <!-- Fundo delicado com lua, nuvens, estrelinhas e pontos de luz -->
+      <div class="section-sky-layer" aria-hidden="true">
+        <svg class="mini-moon" style="top: 38px; right: 4%; width: 78px; height: 78px; animation-delay: -3s;" viewBox="0 0 100 100" fill="none">
+          <defs>
+            <mask id="galleryMoonMask">
+              <rect width="100" height="100" fill="#000"/>
+              <circle cx="48" cy="52" r="32" fill="#fff"/>
+              <circle cx="64" cy="37" r="26" fill="#000"/>
+            </mask>
+          </defs>
+          <circle cx="48" cy="52" r="32" fill="#ebc472" mask="url(#galleryMoonMask)"/>
+          <path d="M76 20l2.1 5.4 5.4 2.1-5.4 2.1L76 35l-2.1-5.4-5.4-2.1 5.4-2.1z" fill="#dca8b5"/>
+        </svg>
+
+        <svg class="mini-cloud" style="top: 64px; left: -190px; width: 185px; animation-duration: 62s; animation-delay: -10s;" viewBox="0 0 180 80" fill="none">
+          <path d="M36 66h104c17 0 30-11 30-24s-12-23-28-24C137 8 126 2 113 2c-15 0-28 9-33 22-4-2-9-3-14-3-15 0-27 10-30 23-13 1-24 10-24 22z" fill="#ffffff" stroke="#dca8b5" stroke-opacity="0.32" stroke-width="1.5"/>
+        </svg>
+        <svg class="mini-cloud" style="bottom: 34px; left: -165px; width: 155px; opacity: 0.42; animation-duration: 54s; animation-delay: -32s;" viewBox="0 0 180 80" fill="none">
+          <path d="M36 66h104c17 0 30-11 30-24s-12-23-28-24C137 8 126 2 113 2c-15 0-28 9-33 22-4-2-9-3-14-3-15 0-27 10-30 23-13 1-24 10-24 22z" fill="#f3eff7" stroke="#a39fc6" stroke-opacity="0.3" stroke-width="1.5"/>
+        </svg>
+
+        <svg class="mini-star" style="top: 46px; left: 6%; width: 20px; color: var(--gold); animation-duration: 3.6s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+        <svg class="mini-star" style="top: 40%; right: 2.2%; width: 16px; color: var(--lavender); animation-duration: 4.3s; animation-delay: 0.8s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+        <svg class="mini-star" style="bottom: 58px; left: 4.5%; width: 18px; color: var(--rose); animation-duration: 3.9s; animation-delay: 1.3s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+        <svg class="mini-star" style="bottom: 40px; right: 6.5%; width: 19px; color: var(--gold); animation-duration: 4.6s; animation-delay: 0.4s;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z"/></svg>
+
+        <span class="light-dot dot-gold"     style="top: 9%; left: 16%;   width: 6px; height: 6px; animation-duration: 3.4s;"></span>
+        <span class="light-dot dot-lavender" style="top: 12%; right: 16%; width: 7px; height: 7px; animation-duration: 4.2s; animation-delay: 0.6s;"></span>
+        <span class="light-dot dot-rose"     style="top: 24%; left: 2.5%; width: 6px; height: 6px; animation-duration: 3.8s; animation-delay: 1.2s;"></span>
+        <span class="light-dot dot-ivory"    style="top: 28%; right: 3%;  width: 8px; height: 8px; animation-duration: 4.6s; animation-delay: 0.3s;"></span>
+        <span class="light-dot dot-gold"     style="top: 56%; left: 3%;   width: 5px; height: 5px; animation-duration: 3.3s; animation-delay: 1.6s;"></span>
+        <span class="light-dot dot-rose"     style="top: 62%; right: 2.5%; width: 7px; height: 7px; animation-duration: 4.0s; animation-delay: 0.9s;"></span>
+        <span class="light-dot dot-lavender" style="bottom: 18%; left: 12%; width: 6px; height: 6px; animation-duration: 4.4s; animation-delay: 0.5s;"></span>
+        <span class="light-dot dot-gold"     style="bottom: 10%; left: 28%; width: 5px; height: 5px; animation-duration: 3.7s; animation-delay: 1.4s;"></span>
+        <span class="light-dot dot-ivory"    style="bottom: 12%; right: 22%; width: 6px; height: 6px; animation-duration: 4.1s; animation-delay: 0.7s;"></span>
+        <span class="light-dot dot-gold"     style="bottom: 22%; right: 11%; width: 5px; height: 5px; animation-duration: 3.5s; animation-delay: 1.8s;"></span>
+      </div>
+
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="text-center mb-5 reveal">
+          <div class="section-ornament" aria-hidden="true"><span>✦</span></div>
+          <span class="eyebrow-delicate">Nossos Cenários</span>
+          <h2 class="section-heading">Galeria Encantada</h2>
+          <p class="text-muted mx-auto" style="max-width: 540px; font-size: 1.05rem;">
+            Um olhar delicado sobre nossas noites iluminadas — clique em qualquer foto para ampliar.
+          </p>
+        </div>
+
+        <!-- 3 fotos paisagem (3:2) -->
+        <div class="gallery-row-landscape reveal">
+          <button type="button" class="gallery-tile tile-landscape" data-gallery-index="0" aria-label="Ampliar foto: Cenário completo de cabanas rosa">
+            <img src="../imgs/fotos/luardopijama/WhatsApp%20Image%202026-12-17%20at%2010.38.09%20(1).jpeg" alt="Cabanas cor-de-rosa da Luar do Pijama montadas com arco de balões e luzinhas" loading="lazy">
+            <div class="tile-overlay">
+              <span class="tile-caption">Noite dos sonhos com balões e luzinhas</span>
+              <i class="bi bi-arrows-angle-expand tile-zoom-icon" aria-hidden="true"></i>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-tile tile-landscape" data-gallery-index="1" aria-label="Ampliar foto: Cabanas rosa com pantufas">
+            <img src="../imgs/fotos/luardopijama/WhatsApp%20Image%202026-12-17%20at%2010.38.08%20(1).jpeg" alt="Duas cabanas cor-de-rosa com pantufas, máscaras e almofadas personalizadas" loading="lazy">
+            <div class="tile-overlay">
+              <span class="tile-caption">Cantinhos prontos para sonhar</span>
+              <i class="bi bi-arrows-angle-expand tile-zoom-icon" aria-hidden="true"></i>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-tile tile-landscape" data-gallery-index="2" aria-label="Ampliar foto: Fileira de três cabanas rosa">
+            <img src="../imgs/fotos/luardopijama/WhatsApp%20Image%202026-12-17%20at%2010.38.09.jpeg" alt="Três cabanas cor-de-rosa lado a lado com varal de luzes e bandeirolas" loading="lazy">
+            <div class="tile-overlay">
+              <span class="tile-caption">Clima intimista &amp; delicado</span>
+              <i class="bi bi-arrows-angle-expand tile-zoom-icon" aria-hidden="true"></i>
+            </div>
+          </button>
+        </div>
+
+        <!-- 5 fotos retrato (2:3) em vitrine editorial -->
+        <div class="gallery-row-portrait reveal">
+          <button type="button" class="gallery-tile tile-portrait" data-gallery-index="3" aria-label="Ampliar foto: Varal de luzinhas quentinhas">
+            <img src="../imgs/fotos/luardopijama/WhatsApp%20Image%202026-12-17%20at%2010.38.08%20(3).jpeg" alt="Detalhe de varal com luzinhas quentinhas e bandeirinhas de pijama" loading="lazy">
+            <div class="tile-overlay">
+              <span class="tile-caption">Luzinhas quentinhas</span>
+              <i class="bi bi-arrows-angle-expand tile-zoom-icon" aria-hidden="true"></i>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-tile tile-portrait" data-gallery-index="4" aria-label="Ampliar foto: Bandeirola Pajama Party">
+            <img src="../imgs/fotos/luardopijama/WhatsApp%20Image%202026-12-17%20at%2010.38.08%20(5).jpeg" alt="Detalhe da bandeirola Pajama Party no topo da cabana rosa" loading="lazy">
+            <div class="tile-overlay">
+              <span class="tile-caption">Detalhes autorais</span>
+              <i class="bi bi-arrows-angle-expand tile-zoom-icon" aria-hidden="true"></i>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-tile tile-portrait" data-gallery-index="5" aria-label="Ampliar foto: Cabana azul com balões pastéis">
+            <img src="../imgs/fotos/luardopijama/WhatsApp%20Image%202026-12-17%20at%2010.38.08.jpeg" alt="Cabana azul pastel decorada com tema infantil e balões suaves ao fundo" loading="lazy">
+            <div class="tile-overlay">
+              <span class="tile-caption">Temas sob medida</span>
+              <i class="bi bi-arrows-angle-expand tile-zoom-icon" aria-hidden="true"></i>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-tile tile-portrait" data-gallery-index="6" aria-label="Ampliar foto: Topo de cabana com estrela rosa">
+            <img src="../imgs/fotos/luardopijama/WhatsApp%20Image%202026-12-17%20at%2010.38.07%20(1).jpeg" alt="Topo de madeira da cabana azul com bandeirola temática e estrela rosa" loading="lazy">
+            <div class="tile-overlay">
+              <span class="tile-caption">Estrelas &amp; laços</span>
+              <i class="bi bi-arrows-angle-expand tile-zoom-icon" aria-hidden="true"></i>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-tile tile-portrait" data-gallery-index="7" aria-label="Ampliar foto: Topo de cabana com estrela azul">
+            <img src="../imgs/fotos/luardopijama/WhatsApp%20Image%202026-12-17%20at%2010.38.07%20(2).jpeg" alt="Detalhe de bandeirola temática com estrela azul iluminada ao lado" loading="lazy">
+            <div class="tile-overlay">
+              <span class="tile-caption">Feito com carinho</span>
+              <i class="bi bi-arrows-angle-expand tile-zoom-icon" aria-hidden="true"></i>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) Seção Contato — Convite Impresso Delicado -> WhatsApp -->
+    <section id="contato" class="contact-section">
+      <div class="dream-sky-layer" aria-hidden="true">
+        <span class="light-dot dot-gold"     style="top: 16%; right: 10%; width: 7px; height: 7px; animation-duration: 3.6s;"></span>
+        <span class="light-dot dot-rose"     style="top: 42%; left: 7%;   width: 6px; height: 6px; animation-duration: 4.3s; animation-delay: 0.9s;"></span>
+        <span class="light-dot dot-lavender" style="bottom: 16%; right: 14%; width: 8px; height: 8px; animation-duration: 4.0s; animation-delay: 0.4s;"></span>
+        <span class="light-dot dot-ivory"    style="bottom: 24%; left: 12%; width: 6px; height: 6px; animation-duration: 3.2s; animation-delay: 1.4s;"></span>
+      </div>
+
+      <div class="container position-relative" style="z-index: 2;">
+        <div class="row justify-content-center reveal">
+          <div class="col-lg-8">
+            <div class="invitation-card">
+              <div class="text-center mb-4">
+                <span class="invitation-crest" aria-hidden="true"><i class="bi bi-moon-stars"></i></span>
+                <br>
+                <span class="eyebrow-delicate">Um convite para sonhar</span>
+                <h2 class="section-heading mb-2">Reserve a sua noite</h2>
+                <p class="text-muted mx-auto" style="max-width: 480px;">
+                  Conte-nos como imagina essa celebração e enviaremos seu orçamento pelo WhatsApp.
+                </p>
+              </div>
+
+              <form id="formContato" class="invitation-form">
+                <div class="row g-4">
+                  <div class="col-12">
+                    <label for="nomeCompleto" class="form-label">Nome completo *</label>
+                    <input type="text" class="form-control" id="nomeCompleto" placeholder="Seu nome" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="dataComemoracao" class="form-label">Data da comemoração *</label>
+                    <input type="date" class="form-control" id="dataComemoracao" required>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="localComemoracao" class="form-label">Local da comemoração *</label>
+                    <input type="text" class="form-control" id="localComemoracao" placeholder="Casa, chácara, salão ou bairro..." required>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="aniversariante" class="form-label">Criança aniversariante <span class="text-muted fw-normal text-lowercase">(opcional)</span></label>
+                    <input type="text" class="form-control" id="aniversariante" placeholder="Ex.: Rafaela, 9 anos">
+                  </div>
+
+                  <div class="col-12">
+                    <label for="detalhes" class="form-label">Mais detalhes *</label>
+                    <textarea class="form-control" id="detalhes" rows="3" placeholder="Número aproximado de cabanas/crianças, tema ou cores que você sonha..." required></textarea>
+                  </div>
+
+                  <div class="col-12 text-center pt-2">
+                    <button type="submit" class="btn-editorial-primary">
+                      <i class="bi bi-whatsapp text-gold me-2"></i>Enviar pedido pelo WhatsApp
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+              <div id="feedbackContato" class="alert alert-success border-0 rounded-4 text-center mt-4 d-none fw-bold shadow-sm">
+                🌙 Abrimos o WhatsApp com os detalhes da sua noite do pijama! Se não abrir automaticamente,
+                <a href="#" id="whatsappFallbackLink" target="_blank" rel="noopener noreferrer" class="alert-link text-decoration-underline">clique aqui para enviar</a>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7) Rodapé Estrelado + Crédito Plim Studio -->
+  <footer class="footer-luar text-center">
+    <div class="footer-sparkles" aria-hidden="true">
+      <span class="light-dot dot-gold"  style="top: 18%; left: 10%;  width: 5px; height: 5px; animation-duration: 3.5s;"></span>
+      <span class="light-dot dot-ivory" style="top: 32%; left: 26%;  width: 4px; height: 4px; animation-duration: 4.3s; animation-delay: 0.9s;"></span>
+      <span class="light-dot dot-rose"  style="top: 22%; right: 18%; width: 5px; height: 5px; animation-duration: 3.9s; animation-delay: 0.5s;"></span>
+      <span class="light-dot dot-gold"  style="top: 52%; right: 8%;  width: 6px; height: 6px; animation-duration: 4.6s; animation-delay: 1.2s;"></span>
+      <span class="light-dot dot-ivory" style="bottom: 24%; left: 16%; width: 4px; height: 4px; animation-duration: 3.1s; animation-delay: 0.3s;"></span>
+      <span class="light-dot dot-gold"  style="bottom: 30%; right: 28%; width: 4px; height: 4px; animation-duration: 4.1s; animation-delay: 1.6s;"></span>
+    </div>
+
+    <div class="container position-relative">
+      <p class="script-font fs-1 mb-0 text-white">Luar do Pijama</p>
+      <p class="small opacity-75 mb-3 rounded-font" style="letter-spacing: 0.8px;">Festas do Pijama &amp; Acampamento Lúdico &copy; <span id="ano-atual">2026</span></p>
+      <p class="small opacity-75 mb-4">
+        <a href="/" class="text-white text-decoration-underline">Conhecer o Grupo Colorê</a>
+      </p>
+      <div class="d-flex justify-content-center gap-3 fs-5">
+        <a href="https://www.instagram.com/luardopijamafestas?utm_source=ig_web_button_share_sheet&amp;dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram da Luar do Pijama"><i class="bi bi-instagram"></i></a>
+        <a href="#contato" class="social-link" aria-label="Ir para o formulário de orçamento"><i class="bi bi-whatsapp"></i></a>
+      </div>
+      <p class="footer-plim-credit mb-0">
+        Criado por
+        <a href="https://www.plimstudio.com.br/" target="_blank" rel="noopener noreferrer" class="footer-plim-link">Plim Studio</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal Lightbox da Galeria -->
+  <div class="modal fade lightbox-modal" id="galleryLightbox" tabindex="-1" aria-labelledby="lightboxCaption" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content p-3 p-md-4">
+        <div class="d-flex justify-content-between align-items-center mb-3 gap-3">
+          <span class="eyebrow-delicate mb-0" id="lightboxCounter">1 / 8</span>
+          <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="text-center">
+          <img src="" alt="" id="lightboxImg" class="lightbox-img">
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-3 gap-2">
+          <button type="button" class="lightbox-nav-btn" id="lightboxPrev" aria-label="Foto anterior">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <p class="mb-0 rounded-font text-dusk text-center fs-6" id="lightboxCaption"></p>
+          <button type="button" class="lightbox-nav-btn" id="lightboxNext" aria-label="Próxima foto">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botão Flutuante WhatsApp (direciona ao formulário) -->
+  <div class="whatsapp-float-wrapper">
+    <span class="whatsapp-tooltip">Reserve sua noite</span>
+    <a href="#contato" class="whatsapp-float-btn" aria-label="Ir para o formulário de orçamento">
+      <i class="bi bi-whatsapp"></i>
+    </a>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // 1) Envio do formulário para o WhatsApp com mensagem semi pronta
+    const formContato = document.getElementById('formContato');
+    const feedbackContato = document.getElementById('feedbackContato');
+    const whatsappFallbackLink = document.getElementById('whatsappFallbackLink');
+    const WHATSAPP_LUAR = '5518991082340';
+
+    function formatarDataBR(dataISO) {
+      if (!dataISO) return '';
+      const partes = dataISO.split('-');
+      if (partes.length !== 3) return dataISO;
+      return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+
+    if (formContato) {
+      formContato.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const nome = document.getElementById('nomeCompleto').value.trim();
+        const data = formatarDataBR(document.getElementById('dataComemoracao').value);
+        const local = document.getElementById('localComemoracao').value.trim();
+        const aniversariante = document.getElementById('aniversariante').value.trim();
+        const detalhes = document.getElementById('detalhes').value.trim();
+
+        const linhas = [
+          'Olá, equipe Luar do Pijama! Gostaria de solicitar um orçamento.',
+          '',
+          `*Nome:* ${nome}`,
+          `*Data da comemoração:* ${data}`,
+          `*Local:* ${local}`
+        ];
+
+        if (aniversariante) {
+          linhas.push(`*Aniversariante:* ${aniversariante}`);
+        }
+
+        linhas.push(`*Detalhes:* ${detalhes}`);
+
+        const mensagem = encodeURIComponent(linhas.join('\n'));
+        const urlWhatsApp = `https://wa.me/${WHATSAPP_LUAR}?text=${mensagem}`;
+
+        if (whatsappFallbackLink) {
+          whatsappFallbackLink.href = urlWhatsApp;
+        }
+
+        feedbackContato.classList.remove('d-none');
+        window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    // 2) Fecha menu mobile ao clicar em link
+    const navLinks = document.querySelectorAll('#menuLuar .nav-link');
+    const menuCollapse = document.getElementById('menuLuar');
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (menuCollapse && menuCollapse.classList.contains('show')) {
+          const bsCollapse = new bootstrap.Collapse(menuCollapse);
+          bsCollapse.hide();
+        }
+      });
+    });
+
+    // 3) Scroll Reveal delicado
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      revealElements.forEach(el => observer.observe(el));
+    } else {
+      revealElements.forEach(el => el.classList.add('active'));
+    }
+
+    // 4) Lightbox interativo da Galeria Encantada
+    const galleryButtons = Array.from(document.querySelectorAll('[data-gallery-index]'));
+    const lightboxEl = document.getElementById('galleryLightbox');
+
+    if (galleryButtons.length && lightboxEl && window.bootstrap) {
+      const lightboxModal = new bootstrap.Modal(lightboxEl);
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      const prevBtn = document.getElementById('lightboxPrev');
+      const nextBtn = document.getElementById('lightboxNext');
+      let currentIndex = 0;
+
+      const items = galleryButtons.map(btn => {
+        const img = btn.querySelector('img');
+        const caption = btn.querySelector('.tile-caption');
+        return {
+          src: img.getAttribute('src'),
+          alt: img.getAttribute('alt') || '',
+          caption: caption ? caption.textContent.trim() : ''
+        };
+      });
+
+      function showPhoto(index) {
+        currentIndex = (index + items.length) % items.length;
+        const item = items[currentIndex];
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.alt;
+        lightboxCaption.textContent = item.caption;
+        lightboxCounter.textContent = `${currentIndex + 1} / ${items.length}`;
+      }
+
+      galleryButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          showPhoto(idx);
+          lightboxModal.show();
+        });
+      });
+
+      prevBtn.addEventListener('click', () => showPhoto(currentIndex - 1));
+      nextBtn.addEventListener('click', () => showPhoto(currentIndex + 1));
+
+      document.addEventListener('keydown', event => {
+        if (!lightboxEl.classList.contains('show')) return;
+        if (event.key === 'ArrowLeft') showPhoto(currentIndex - 1);
+        if (event.key === 'ArrowRight') showPhoto(currentIndex + 1);
+      });
+    }
+  </script>
+</body>
+</html>
