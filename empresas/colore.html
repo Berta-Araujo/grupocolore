@@ -968,9 +968,26 @@
 
     @media (min-width: 992px) and (max-width: 1399.98px) {
       .navbar-nav .nav-link {
-        font-size: 0.94rem;
-        padding-left: 0.45rem;
-        padding-right: 0.45rem;
+        font-size: 0.92rem;
+        padding-left: 0.4rem;
+        padding-right: 0.4rem;
+      }
+    }
+
+    @media (min-width: 992px) and (max-width: 1199.98px) {
+      .navbar-logo {
+        height: 40px;
+      }
+
+      .navbar-nav .nav-link {
+        font-size: 0.82rem;
+        padding-left: 0.3rem;
+        padding-right: 0.3rem;
+      }
+
+      .navbar-nav .btn-pink {
+        padding-left: 0.9rem !important;
+        padding-right: 0.9rem !important;
       }
     }
 
@@ -1234,6 +1251,52 @@
     .footer-plim-link:hover {
       color: #ff69ab;
       transform: translateY(-1px);
+    }
+
+    .footer-privacy-link {
+      color: rgba(255, 255, 255, 0.88);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+
+    .footer-privacy-link:hover {
+      color: var(--yellow);
+    }
+
+    .lgpd-form-note {
+      font-size: 0.8rem;
+      color: rgba(43, 75, 124, 0.78);
+      line-height: 1.45;
+    }
+
+    .lgpd-form-note a {
+      color: var(--blue);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    @media (max-width: 767.98px) {
+      .contact-mascot-bubble {
+        display: none;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .contact-card {
+        border-radius: 26px;
+      }
+
+      .contact-card-wrapper {
+        margin-top: 3.5rem;
+      }
+
+      .contact-mascot-bob {
+        width: 112px;
+        top: -92px;
+        right: 18px;
+      }
     }
 
     /* Respeitar preferência por menos movimento */
@@ -1787,6 +1850,10 @@
                     <button type="submit" class="btn btn-fun btn-pink btn-lg rounded-pill px-5">
                       <i class="bi bi-whatsapp me-2"></i>Enviar Pedido pelo WhatsApp
                     </button>
+                    <p class="lgpd-form-note mt-3 mb-0">
+                      Seus dados não são armazenados pelo site e serão usados apenas para atendimento do seu orçamento pelo WhatsApp, conforme nossa
+                      <a href="/politica-de-privacidade">Política de Privacidade (LGPD)</a>.
+                    </p>
                   </div>
                 </div>
               </form>
@@ -1810,8 +1877,10 @@
     <div class="container">
       <p class="mb-2 fw-bold subtitle-font fs-5">Colorê &copy; <span id="ano-atual">2026</span> — Festas Infantis &amp;
         Recreação</p>
-      <p class="small opacity-75 mb-3">
+      <p class="small opacity-75 mb-3 d-flex flex-wrap justify-content-center gap-3">
         <a href="/" class="text-white text-decoration-underline">Conhecer o Grupo Colorê</a>
+        <span aria-hidden="true">·</span>
+        <a href="/politica-de-privacidade" class="footer-privacy-link">Política de Privacidade (LGPD)</a>
       </p>
       <div class="d-flex justify-content-center gap-4 fs-4">
         <a href="https://www.instagram.com/amocoloreeventos?utm_source=ig_web_button_share_sheet&amp;evlk=ZDNlZDc0MzIxNw=="

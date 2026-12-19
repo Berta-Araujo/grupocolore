@@ -1630,6 +1630,29 @@ a {
   display: block;
 }
 
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .brand-logos-nav {
+    gap: 10px;
+    padding: 6px 4px;
+  }
+
+  .brand-logo-link {
+    height: 40px;
+  }
+
+  .brand-logo-link img {
+    max-width: 104px;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-links a {
+    font-size: 0.88rem;
+  }
+}
+
 @media (max-width: 960px) {
   .brand-logos-nav {
     justify-content: center;
@@ -1694,5 +1717,170 @@ a {
 
   .brand-logo-link img {
     max-width: 96px;
+  }
+
+  .pill-button {
+    max-width: 100%;
+    text-align: center;
+    padding: 13px 20px;
+  }
+}
+
+/* =========================================================
+   POLITICA DE PRIVACIDADE (LGPD) & LINKS LEGAIS
+   ========================================================= */
+.footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+}
+
+.footer-legal-links a {
+  color: var(--wine);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.footer-legal-links a:hover {
+  color: var(--pink);
+}
+
+.privacy-page {
+  min-height: 100vh;
+  padding: 36px 20px 76px;
+  background:
+    radial-gradient(ellipse at 90% 4%, rgba(245, 199, 208, 0.45), transparent 32%),
+    var(--bg-vitrine);
+}
+
+.privacy-container {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.privacy-header {
+  margin: 32px auto 28px;
+  max-width: 720px;
+  text-align: center;
+}
+
+.privacy-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 10px;
+}
+
+.privacy-header h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  color: var(--wine);
+  line-height: 1.12;
+  margin-bottom: 12px;
+}
+
+.privacy-updated {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.privacy-card {
+  background: var(--white);
+  border: 1px solid rgba(121, 36, 58, 0.1);
+  border-radius: 26px;
+  padding: clamp(24px, 4vw, 44px);
+  box-shadow: 0 18px 42px rgba(121, 36, 58, 0.08);
+}
+
+.privacy-section + .privacy-section {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(121, 36, 58, 0.1);
+}
+
+.privacy-section h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.28rem, 2.4vw, 1.55rem);
+  color: var(--wine);
+  margin-bottom: 10px;
+}
+
+.privacy-section p,
+.privacy-section li {
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--ink-dark);
+}
+
+.privacy-section ul {
+  padding-left: 1.25rem;
+  margin-bottom: 0;
+}
+
+.privacy-section li + li {
+  margin-top: 6px;
+}
+
+.privacy-highlight {
+  background: rgba(245, 199, 208, 0.24);
+  border-left: 3px solid var(--pink);
+  border-radius: 0 14px 14px 0;
+  padding: 14px 18px;
+  margin: 14px 0;
+}
+
+.privacy-brands-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.privacy-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--cream);
+  border: 1px solid rgba(121, 36, 58, 0.14);
+  color: var(--wine);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.privacy-brand-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--pink);
+  background: #fff;
+}
+
+@media (max-width: 575.98px) {
+  .privacy-page {
+    padding: 24px 14px 56px;
+  }
+
+  .privacy-card {
+    border-radius: 20px;
+    padding: 22px 18px;
+  }
+
+  .privacy-section p,
+  .privacy-section li {
+    font-size: 0.92rem;
   }
 }

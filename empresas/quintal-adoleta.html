@@ -75,8 +75,11 @@
 
     .eyebrow-botanical {
       display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
-      gap: 10px;
+      gap: 6px 10px;
+      max-width: 100%;
       font-family: 'Comfortaa', sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
@@ -992,9 +995,31 @@
       }
     }
 
+    @media (min-width: 992px) and (max-width: 1199.98px) {
+      .quintal-logo {
+        height: 46px;
+      }
+
+      .quintal-header .nav-link {
+        font-size: 0.75rem;
+        padding: 6px 9px;
+      }
+
+      .quintal-header .nav-link-cta {
+        padding: 7px 14px;
+        margin-left: 4px;
+      }
+    }
+
     @media (max-width: 991.98px) {
       .hero-quintal {
         min-height: auto;
+      }
+
+      .quintal-header .nav-link-cta {
+        margin-left: 0;
+        margin-top: 6px;
+        display: inline-block;
       }
 
       .masonry-scrapbook {
@@ -1004,6 +1029,7 @@
       .contact-form-panel {
         padding-left: 0;
         border-left: none;
+        border-image: none;
         padding-top: 28px;
         border-top: 1px solid rgba(158, 144, 117, 0.35);
       }
@@ -1097,6 +1123,11 @@
     }
 
     @media (max-width: 575.98px) {
+      .eyebrow-botanical {
+        font-size: 0.65rem;
+        letter-spacing: 1.4px;
+      }
+
       .hero-quintal .nature-layer .id-asset {
         opacity: 0.36 !important;
       }
@@ -1109,6 +1140,25 @@
       .calm-metric-val {
         font-size: 0.94rem;
       }
+    }
+
+    @media (max-width: 400px) {
+      .calm-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .lgpd-form-note {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .lgpd-form-note a {
+      color: var(--terracotta-deep);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1539,8 +1589,9 @@
             </div>
 
             <div class="mt-4">
-              <a href="https://www.instagram.com/quintaladoleta?utm_source=ig_web_button_share_sheet&amp;jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="contact-direct-pill">
+              <a href="https://www.instagram.com/quintaladoleta?utm_source=ig_web_button_share_sheet&amp;jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="contact-direct-pill" aria-label="Instagram do Quintal Adoleta">
                 <i class="bi bi-instagram"></i>
+              </a>
             </div>
           </div>
 
@@ -1578,6 +1629,10 @@
                     <button type="submit" class="btn-quintal-primary w-100 w-sm-auto">
                       <i class="bi bi-whatsapp"></i>Enviar pedido pelo WhatsApp
                     </button>
+                    <p class="lgpd-form-note mt-3 mb-0">
+                      Seus dados não são armazenados pelo site e serão usados apenas para atendimento do seu orçamento pelo WhatsApp, conforme nossa
+                      <a href="/politica-de-privacidade">Política de Privacidade (LGPD)</a>.
+                    </p>
                   </div>
                 </div>
               </form>
@@ -1607,8 +1662,10 @@
       <p class="small mb-2" style="color: var(--taupe-deep);">
         Espaço Kids, Brinquedoteca &amp; Infláveis Clean &copy; <span id="ano-atual">2026</span>
       </p>
-      <p class="small mb-4">
+      <p class="small mb-4 d-flex flex-wrap justify-content-center gap-3">
         <a href="/" class="text-decoration-underline" style="color: var(--ink-soft);">Conhecer o Grupo Colorê</a>
+        <span aria-hidden="true" style="color: var(--taupe);">·</span>
+        <a href="/politica-de-privacidade" class="text-decoration-underline" style="color: var(--ink-soft);">Política de Privacidade (LGPD)</a>
       </p>
       <div class="d-flex justify-content-center gap-3 fs-5">
         <a href="https://www.instagram.com/quintaladoleta?utm_source=ig_web_button_share_sheet&amp;jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram do Quintal Adoleta"><i class="bi bi-instagram"></i></a>

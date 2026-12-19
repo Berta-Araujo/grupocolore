@@ -85,8 +85,11 @@
     /* Micro-títulos delicados com filetes dourados */
     .eyebrow-delicate {
       display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
       align-items: center;
-      gap: 12px;
+      gap: 6px 12px;
+      max-width: 100%;
       font-family: 'Quicksand', sans-serif;
       font-weight: 600;
       font-size: 0.78rem;
@@ -625,9 +628,9 @@
 
     .metric-value {
       font-family: 'Grand Hotel', cursive;
-      font-size: 2.1rem;
+      font-size: 2rem;
       color: var(--dusk);
-      line-height: 1;
+      line-height: 1.12;
       margin-bottom: 4px;
     }
 
@@ -1229,6 +1232,20 @@
       }
     }
 
+    @media (max-width: 575.98px) {
+      .about-metrics {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 0;
+      }
+
+      .metric-item:nth-child(3) {
+        grid-column: 1 / -1;
+        border-left: none;
+        border-top: 1px solid rgba(220, 168, 181, 0.45);
+        padding-top: 14px;
+      }
+    }
+
     @media (max-width: 480px) {
       .arch-triptych {
         gap: 6px;
@@ -1242,6 +1259,19 @@
       .invitation-form .btn-editorial-primary {
         width: 100%;
       }
+    }
+
+    .lgpd-form-note {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .lgpd-form-note a {
+      color: var(--dusk);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1730,6 +1760,10 @@
                     <button type="submit" class="btn-editorial-primary">
                       <i class="bi bi-whatsapp text-gold me-2"></i>Enviar pedido pelo WhatsApp
                     </button>
+                    <p class="lgpd-form-note mt-3 mb-0">
+                      Seus dados não são armazenados pelo site e serão usados apenas para atendimento do seu orçamento pelo WhatsApp, conforme nossa
+                      <a href="/politica-de-privacidade">Política de Privacidade (LGPD)</a>.
+                    </p>
                   </div>
                 </div>
               </form>
@@ -1759,8 +1793,10 @@
     <div class="container position-relative">
       <p class="script-font fs-1 mb-0 text-white">Luar do Pijama</p>
       <p class="small opacity-75 mb-3 rounded-font" style="letter-spacing: 0.8px;">Festas do Pijama &amp; Acampamento Lúdico &copy; <span id="ano-atual">2026</span></p>
-      <p class="small opacity-75 mb-4">
+      <p class="small opacity-75 mb-4 d-flex flex-wrap justify-content-center gap-3">
         <a href="/" class="text-white text-decoration-underline">Conhecer o Grupo Colorê</a>
+        <span aria-hidden="true">·</span>
+        <a href="/politica-de-privacidade" class="text-white text-decoration-underline">Política de Privacidade (LGPD)</a>
       </p>
       <div class="d-flex justify-content-center gap-3 fs-5">
         <a href="https://www.instagram.com/luardopijamafestas?utm_source=ig_web_button_share_sheet&amp;dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram da Luar do Pijama"><i class="bi bi-instagram"></i></a>

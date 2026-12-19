@@ -5,6 +5,8 @@
 /quemsoueu/ /index.html 200
 /empresas /index.html 200
 /empresas/ /index.html 200
+/questionario/ /questionario.html 200
+/politica-de-privacidade/ /politica-de-privacidade.html 200
 
 # Rewrites para URLs limpas das secoes das empresas (Cloudflare Pages)
 /empresas/colore/* /empresas/colore.html 200
