@@ -1,0 +1,2 @@
+# Rewrites para URLs limpas das secoes da Colore (Cloudflare Pages)
+/empresas/colore/* /empresas/colore.html 200

@@ -5,6 +5,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Colorê | Festas Infantis &amp; Recreação</title>
+  <script>
+    // Mantém caminhos relativos (../imgs/, ../icons/) funcionando tanto localmente (file://)
+    // quanto em URLs limpas (/empresas/colore/inicio) na Cloudflare Pages
+    (function () {
+      var m = window.location.pathname.match(/^(.*?\/empresas\/)colore(?:\.html)?\/[^/]+\/?$/i);
+      if (m) {
+        var base = document.createElement('base');
+        base.href = m[1];
+        document.head.appendChild(base);
+      }
+    })();
+  </script>
 
   <!-- Google Fonts: Fredoka One, Baloo 2 e Varela Round -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1253,7 +1265,7 @@
   <header>
     <nav class="navbar navbar-expand-lg fixed-top navbar-custom">
       <div class="container py-1">
-        <a class="navbar-brand" href="#inicio" aria-label="Colorê - Início">
+        <a class="navbar-brand" href="/empresas/colore/inicio" data-section="inicio" aria-label="Colorê - Início">
           <img src="../imgs/logos/colore-crop.png" alt="Logo Colorê" class="navbar-logo">
         </a>
         <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
@@ -1267,13 +1279,13 @@
                 <i class="bi bi-house-door-fill me-1"></i>Grupo Colorê
               </a>
             </li>
-            <li class="nav-item"><a class="nav-link" href="#inicio">Nosso Mundo</a></li>
-            <li class="nav-item"><a class="nav-link" href="#sobre">Por Trás da Diversão</a></li>
-            <li class="nav-item"><a class="nav-link" href="#turma">Nossa Turma</a></li>
-            <li class="nav-item"><a class="nav-link" href="#servicos">Nosso Jeito de Brincar</a></li>
-            <li class="nav-item"><a class="nav-link" href="#galeria">Mundo Colorê</a></li>
+            <li class="nav-item"><a class="nav-link" href="/empresas/colore/inicio" data-section="inicio">Nosso Mundo</a></li>
+            <li class="nav-item"><a class="nav-link" href="/empresas/colore/sobre" data-section="sobre">Por Trás da Diversão</a></li>
+            <li class="nav-item"><a class="nav-link" href="/empresas/colore/turma" data-section="turma">Nossa Turma</a></li>
+            <li class="nav-item"><a class="nav-link" href="/empresas/colore/servicos" data-section="servicos">Nosso Jeito de Brincar</a></li>
+            <li class="nav-item"><a class="nav-link" href="/empresas/colore/galeria" data-section="galeria">Mundo Colorê</a></li>
             <li class="nav-item">
-              <a class="nav-link btn btn-fun btn-pink text-white px-4 rounded-pill ms-lg-2" href="#contato">
+              <a class="nav-link btn btn-fun btn-pink text-white px-4 rounded-pill ms-lg-2" href="/empresas/colore/contato" data-section="contato">
                 <i class="bi bi-stars me-1"></i>A Diversão Começa Aqui!
               </a>
             </li>
@@ -1335,10 +1347,10 @@
               diversão do jeitinho que cada evento merece.
             </p>
             <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
-              <a href="#servicos" class="btn btn-fun btn-blue btn-lg rounded-pill px-4">
+              <a href="/empresas/colore/servicos" data-section="servicos" class="btn btn-fun btn-blue btn-lg rounded-pill px-4">
                 <i class="bi bi-rocket-takeoff-fill me-2"></i>Ver Serviços
               </a>
-              <a href="#contato" class="btn btn-fun btn-yellow btn-lg rounded-pill px-4">
+              <a href="/empresas/colore/contato" data-section="contato" class="btn btn-fun btn-yellow btn-lg rounded-pill px-4">
                 <i class="bi bi-calendar-heart-fill me-2"></i>Reservar Data
               </a>
             </div>
@@ -1583,7 +1595,7 @@
                       class="service-footer-mascot" loading="lazy">
                     <div class="text-center text-md-start">
                       <p class="mb-2 fw-bold subtitle-font text-navy">A Babi já preparou as cores! Vamos montar sua festa?</p>
-                      <a href="#contato" class="btn btn-fun btn-pink btn-lg rounded-pill px-5">
+                      <a href="/empresas/colore/contato" data-section="contato" class="btn btn-fun btn-pink btn-lg rounded-pill px-5">
                         Quero meu orçamento!
                       </a>
                     </div>
@@ -1804,7 +1816,7 @@
         <a href="https://www.instagram.com/amocoloreeventos?utm_source=ig_web_button_share_sheet&amp;evlk=ZDNlZDc0MzIxNw=="
           target="_blank" rel="noopener noreferrer" class="text-white social-link" aria-label="Instagram da Colorê"><i
             class="bi bi-instagram"></i></a>
-        <a href="#contato" class="text-white social-link" aria-label="Ir para o formulário de orçamento"><i
+        <a href="/empresas/colore/contato" data-section="contato" class="text-white social-link" aria-label="Ir para o formulário de orçamento"><i
             class="bi bi-whatsapp"></i></a>
       </div>
       <p class="footer-plim-credit mb-0">
@@ -1843,7 +1855,7 @@
   <!-- Botão Flutuante Animado do WhatsApp (direciona ao formulário de orçamento) -->
   <div class="whatsapp-float-wrapper">
     <span class="whatsapp-tooltip">Peça seu orçamento!</span>
-    <a href="#contato" class="whatsapp-float-btn" aria-label="Ir para o formulário de orçamento">
+    <a href="/empresas/colore/contato" data-section="contato" class="whatsapp-float-btn" aria-label="Ir para o formulário de orçamento">
       <i class="bi bi-whatsapp"></i>
     </a>
   </div>
@@ -2071,6 +2083,107 @@
         }
       });
     });
+
+    // 7) Navegação por URLs limpas sem '#' (/empresas/colore/inicio, /sobre, /turma, /servicos, /galeria, /contato)
+    const VALID_SECTIONS = ['inicio', 'sobre', 'turma', 'servicos', 'galeria', 'contato'];
+    const pathMatch = window.location.pathname.match(/^(.*?\/empresas\/colore)(?:\.html)?(?:\/([^/]+))?\/?$/i);
+    const BASE_COLORE_PATH = pathMatch ? pathMatch[1] : '/empresas/colore';
+
+    const sectionLinks = document.querySelectorAll('a[data-section]');
+    sectionLinks.forEach(link => {
+      const sec = link.dataset.section;
+      if (VALID_SECTIONS.includes(sec)) {
+        link.setAttribute('href', `${BASE_COLORE_PATH}/${sec}`);
+      }
+    });
+
+    function setActiveNavSection(sectionId) {
+      document.querySelectorAll('.navbar-nav .nav-link[data-section]').forEach(link => {
+        link.classList.toggle('active', link.dataset.section === sectionId);
+      });
+    }
+
+    function ensureBaseForCleanUrl() {
+      if (window.location.protocol === 'file:' || document.querySelector('base')) return;
+      const dirMatch = BASE_COLORE_PATH.match(/^(.*?\/empresas\/)/i);
+      if (dirMatch) {
+        const base = document.createElement('base');
+        base.href = dirMatch[1];
+        document.head.appendChild(base);
+      }
+    }
+
+    function navigateToSection(sectionId, { pushHistory = true, behavior = 'smooth' } = {}) {
+      if (!VALID_SECTIONS.includes(sectionId)) return;
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+
+      target.scrollIntoView({ behavior, block: 'start' });
+      setActiveNavSection(sectionId);
+
+      if (pushHistory && window.location.protocol !== 'file:') {
+        ensureBaseForCleanUrl();
+        const cleanUrl = `${BASE_COLORE_PATH}/${sectionId}`;
+        if (window.location.pathname !== cleanUrl || window.location.hash) {
+          try {
+            window.history.pushState({ section: sectionId }, '', cleanUrl);
+          } catch (_) { /* ignora em contextos restritos */ }
+        }
+      }
+    }
+
+    sectionLinks.forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
+        const sectionId = link.dataset.section;
+        if (!VALID_SECTIONS.includes(sectionId)) return;
+        event.preventDefault();
+        navigateToSection(sectionId, { pushHistory: true, behavior: 'smooth' });
+      });
+    });
+
+    function getSectionFromUrl() {
+      const m = window.location.pathname.match(/\/empresas\/colore(?:\.html)?\/([^/]+)\/?$/i);
+      if (m && VALID_SECTIONS.includes(m[1].toLowerCase())) {
+        return m[1].toLowerCase();
+      }
+      const hash = window.location.hash.replace(/^#/, '').toLowerCase();
+      if (VALID_SECTIONS.includes(hash)) {
+        return hash;
+      }
+      return null;
+    }
+
+    window.addEventListener('popstate', () => {
+      const sectionId = getSectionFromUrl() || 'inicio';
+      navigateToSection(sectionId, { pushHistory: false, behavior: 'smooth' });
+    });
+
+    const initialSection = getSectionFromUrl();
+    if (initialSection) {
+      if (window.location.hash && window.location.protocol !== 'file:') {
+        try {
+          window.history.replaceState({ section: initialSection }, '', `${BASE_COLORE_PATH}/${initialSection}`);
+        } catch (_) { /* ignora */ }
+      }
+      window.addEventListener('load', () => {
+        navigateToSection(initialSection, { pushHistory: false, behavior: 'smooth' });
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const sectionEls = VALID_SECTIONS.map(id => document.getElementById(id)).filter(Boolean);
+      const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActiveNavSection(entry.target.id);
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+      sectionEls.forEach(el => navObserver.observe(el));
+    }
   </script>
 </body>
 
