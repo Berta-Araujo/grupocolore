@@ -33,6 +33,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 86px;
       overflow-x: clip;
     }
 
@@ -86,7 +87,16 @@
       color: var(--navy);
       font-weight: 700;
       font-size: 1.05rem;
+      white-space: nowrap;
       transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .navbar-nav .nav-link-home {
+      color: var(--blue);
+    }
+
+    .navbar-nav .nav-link-home:hover {
+      color: var(--pink);
     }
 
     .navbar-nav .nav-link:hover,
@@ -149,6 +159,7 @@
       padding-top: 110px;
       padding-bottom: 70px;
       position: relative;
+      overflow: hidden;
       background:
         radial-gradient(circle at 12% 20%, rgba(255, 196, 0, 0.22) 0%, transparent 32%),
         radial-gradient(circle at 88% 80%, rgba(0, 136, 204, 0.18) 0%, transparent 35%),
@@ -384,6 +395,10 @@
     }
 
     /* Seção Sobre Nós */
+    #sobre {
+      overflow: hidden;
+    }
+
     .about-polaroid {
       position: relative;
       background-color: var(--white);
@@ -630,6 +645,19 @@
     }
 
     @media (max-width: 991.98px) {
+      .hero-section {
+        min-height: auto;
+      }
+
+      .navbar-collapse {
+        padding: 12px 0 6px;
+      }
+
+      .navbar-nav .btn-pink {
+        display: inline-block;
+        margin-top: 4px;
+      }
+
       .polaroid-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 22px;
@@ -645,7 +673,17 @@
       }
     }
 
+    @media (max-width: 767.98px) {
+      .highlight-card h3 {
+        font-size: clamp(1.5rem, 4.5vw, 2.1rem);
+      }
+    }
+
     @media (max-width: 575.98px) {
+      .navbar-logo {
+        height: 40px;
+      }
+
       .polaroid-grid {
         grid-template-columns: 1fr;
         gap: 24px;
@@ -666,8 +704,19 @@
       }
 
       .hero-section {
-        padding-top: 102px;
+        padding-top: 96px;
         padding-bottom: 54px;
+      }
+
+      .btn-fun.btn-lg {
+        font-size: 1rem;
+        padding-left: 1.5rem !important;
+        padding-right: 1.5rem !important;
+      }
+
+      .service-main-card,
+      .contact-card {
+        border-radius: 26px;
       }
 
       .shape-1 { width: 42px; height: 42px; top: -6px; left: -2px; }
@@ -791,6 +840,11 @@
         </button>
         <div class="collapse navbar-collapse" id="menuNav">
           <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link nav-link-home" href="/" title="Voltar para todas as empresas do Grupo Colorê">
+                <i class="bi bi-house-door-fill me-1"></i>Grupo Colorê
+              </a>
+            </li>
             <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
             <li class="nav-item"><a class="nav-link" href="#sobre">Sobre nós</a></li>
             <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>

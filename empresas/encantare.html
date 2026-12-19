@@ -37,6 +37,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 145px;
       overflow-x: clip;
     }
 
@@ -189,7 +190,12 @@
       color: var(--ink);
       padding: 5px 10px;
       position: relative;
+      white-space: nowrap;
       transition: color 0.25s ease;
+    }
+
+    .royal-nav-list .nav-link-home {
+      color: var(--rose-deep);
     }
 
     .royal-nav-list .nav-link::after {
@@ -974,9 +980,9 @@
     }
 
     /* Responsivo */
-    @media (max-width: 767.98px) {
-      .encantare-logo {
-        height: 50px;
+    @media (max-width: 991.98px) {
+      html {
+        scroll-padding-top: 132px;
       }
 
       .royal-nav-list {
@@ -994,8 +1000,27 @@
       }
 
       .hero-encantare {
-        padding-top: 170px;
+        min-height: auto;
+        padding-top: 162px;
         padding-bottom: 64px;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      .encantare-logo {
+        height: 50px;
+      }
+
+      .hero-encantare {
+        padding-top: 158px;
+        padding-bottom: 60px;
+      }
+
+      .about-royal,
+      .services-royal,
+      .gallery-royal,
+      .contact-royal {
+        padding: 64px 0;
       }
 
       .butterfly {
@@ -1037,6 +1062,26 @@
       }
     }
 
+    @media (max-width: 575.98px) {
+      .palace-menu-card {
+        padding: 28px 22px;
+      }
+
+      .museum-mat {
+        padding: 12px;
+      }
+
+      .btn-royal-gold,
+      .btn-royal-rose {
+        padding: 13px 20px;
+        letter-spacing: 1.5px;
+      }
+
+      .royal-metric-lbl {
+        font-size: 0.86rem;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -1062,12 +1107,14 @@
             <img src="../imgs/logos/encantare-crop.png" alt="Logo Encantare Personagens Vivos" class="encantare-logo">
           </a>
 
-          <button class="royal-toggler d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuEncantare" aria-controls="menuEncantare" aria-expanded="false" aria-label="Abrir navegação">
+          <button class="royal-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuEncantare" aria-controls="menuEncantare" aria-expanded="false" aria-label="Abrir navegação">
             <i class="bi bi-list me-1"></i>Menu
           </button>
 
-          <nav class="collapse d-md-block" id="menuEncantare" aria-label="Navegação principal">
+          <nav class="collapse d-lg-block" id="menuEncantare" aria-label="Navegação principal">
             <ul class="royal-nav-list">
+              <li><a class="nav-link nav-link-home" href="/" title="Voltar para todas as empresas do Grupo Colorê"><i class="bi bi-house-door me-1"></i>Grupo Colorê</a></li>
+              <li aria-hidden="true"><span class="royal-nav-dot">◆</span></li>
               <li><a class="nav-link" href="#inicio">Início</a></li>
               <li aria-hidden="true"><span class="royal-nav-dot">◆</span></li>
               <li><a class="nav-link" href="#sobre">Sobre nós</a></li>

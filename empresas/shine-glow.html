@@ -33,6 +33,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 115px;
       overflow-x: clip;
     }
 
@@ -171,7 +172,12 @@
       color: rgba(253, 246, 250, 0.92);
       padding: 8px 16px;
       border-radius: 999px;
+      white-space: nowrap;
       transition: color 0.25s ease, text-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    .shine-nav-center .nav-link-home {
+      color: var(--champagne);
     }
 
     .shine-nav-center .nav-link:hover {
@@ -197,6 +203,7 @@
       padding: 9px 22px;
       border-radius: 999px;
       text-decoration: none;
+      white-space: nowrap;
       box-shadow: 0 0 18px rgba(230, 31, 141, 0.3);
       transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
     }
@@ -1216,7 +1223,22 @@
     }
 
     /* Responsivo */
+    @media (min-width: 576px) {
+      .w-sm-auto {
+        width: auto !important;
+      }
+    }
+
     @media (max-width: 1199.98px) {
+      .shine-header-grid {
+        grid-template-columns: auto 1fr auto;
+      }
+
+      .shine-nav-center .nav-link {
+        padding: 8px 11px;
+        letter-spacing: 1.5px;
+      }
+
       .slim-services-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1227,6 +1249,10 @@
     }
 
     @media (max-width: 991.98px) {
+      html {
+        scroll-padding-top: 100px;
+      }
+
       .shine-header-grid {
         grid-template-columns: auto auto;
         justify-content: space-between;
@@ -1237,6 +1263,7 @@
       }
 
       .hero-shine {
+        min-height: auto;
         padding-top: 132px;
       }
 
@@ -1254,6 +1281,13 @@
     }
 
     @media (max-width: 767.98px) {
+      .about-editorial,
+      .services-glam,
+      .gallery-banner-section,
+      .contact-split {
+        padding: 64px 0;
+      }
+
       .slim-services-grid {
         grid-template-columns: 1fr;
       }
@@ -1282,6 +1316,10 @@
         height: 40px;
       }
 
+      .about-photo-editorial {
+        margin: 0 10px 10px 0;
+      }
+
       .about-photo-editorial::before {
         inset: 10px -10px -10px 10px;
       }
@@ -1307,7 +1345,7 @@
       }
 
       .hero-shine {
-        padding-top: 138px;
+        padding-top: 130px;
         padding-bottom: 64px;
       }
 
@@ -1334,6 +1372,30 @@
         width: 54px;
         height: 54px;
         font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .hero-sculpture-wrap {
+        padding: 10px;
+      }
+
+      .btn-glam {
+        padding: 14px 20px;
+        letter-spacing: 1.5px;
+      }
+
+      .editorial-stats {
+        gap: 8px;
+      }
+
+      .stat-num {
+        font-size: 1.45rem;
+      }
+
+      .stat-lbl {
+        font-size: 0.6rem;
+        letter-spacing: 1px;
       }
     }
 
@@ -1371,6 +1433,7 @@
           <!-- Menu centralizado (desktop) -->
           <nav class="d-none d-lg-block" aria-label="Navegação principal">
             <ul class="shine-nav-center">
+              <li><a class="nav-link nav-link-home" href="/" title="Voltar para todas as empresas do Grupo Colorê"><i class="bi bi-house-door me-1"></i>Grupo Colorê</a></li>
               <li><a class="nav-link" href="#inicio">Início</a></li>
               <li><a class="nav-link" href="#sobre">Editorial</a></li>
               <li><a class="nav-link" href="#servicos">Serviços</a></li>
@@ -1394,6 +1457,7 @@
       <div class="collapse d-lg-none mobile-menu-panel mt-2" id="menuShineMobile">
         <div class="container">
           <ul class="nav flex-column align-items-center gap-1">
+            <li class="nav-item"><a class="nav-link text-uppercase small" style="letter-spacing: 2px; color: var(--champagne);" href="/" title="Voltar para todas as empresas do Grupo Colorê"><i class="bi bi-house-door me-1"></i>Grupo Colorê</a></li>
             <li class="nav-item"><a class="nav-link text-white text-uppercase small" style="letter-spacing: 2px;" href="#inicio">Início</a></li>
             <li class="nav-item"><a class="nav-link text-white text-uppercase small" style="letter-spacing: 2px;" href="#sobre">Editorial</a></li>
             <li class="nav-item"><a class="nav-link text-white text-uppercase small" style="letter-spacing: 2px;" href="#servicos">Serviços</a></li>

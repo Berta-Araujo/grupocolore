@@ -122,6 +122,13 @@ a {
   border-bottom: 2px var(--coral) inset;
 }
 
+.site-nav .d-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
 .brand {
   color: var(--pink);
   font-size: 1.65rem;
@@ -475,16 +482,17 @@ a {
   }
 
   .hero {
+    min-height: auto;
     padding: 25px 0 42px;
   }
 
   .hero-number {
-    font-size: 8.3rem;
+    font-size: clamp(5.8rem, 25vw, 8.3rem);
     margin-bottom: 10px;
   }
 
   .hero-title {
-    font-size: 2.75rem;
+    font-size: clamp(2.15rem, 8.8vw, 2.75rem);
   }
 
   .hero-copy {
@@ -603,6 +611,10 @@ a {
   line-height: 1.65;
 }
 
+.about-closing {
+  margin-top: 14px;
+}
+
 .about-photo-grid {
   display: grid;
   grid-column: 1;
@@ -612,7 +624,6 @@ a {
   gap: 14px;
   width: 100%;
   max-width: 520px;
-  
 }
 
 .about-photo-slot {
@@ -627,7 +638,7 @@ a {
   position: relative;
   display: inline-block;
   border-radius: 12px;
-  box-shadow: 0 5 15px 10px rgba(255,255,255,0.9),
+  box-shadow: 0 5px 15px 10px rgba(255,255,255,0.9),
   0 0 25px 12px rgba(255,255,255,0.5);
 }
 
@@ -637,7 +648,8 @@ a {
   z-index: 1;
   max-width: 100%;
   max-height: 100%;
-  max-width: none;
+  width: auto;
+  height: auto;
   border-radius: 20px;
   clip-path: inset(0 round 32px);
   object-fit: cover;
@@ -664,22 +676,48 @@ a {
     grid-column: 1;
     grid-row: 2;
     max-width: 680px;
+    margin: 0 auto;
   }
 
   .about-photo-grid {
     grid-column: 1;
     grid-row: 1;
+    margin: 0 auto;
   }
 }
 
 @media (max-width: 575.98px) {
   .about-photo-grid {
-    grid-template-rows: repeat(2, minmax(160px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    gap: 12px;
+    max-width: 100%;
+  }
+
+  .about-photo-slot {
+    min-height: 0;
+    aspect-ratio: 3 / 4;
+    border-radius: 20px;
+    overflow: hidden;
   }
 
   .about-photo-slot--main {
-    min-height: 330px;
+    grid-column: 1 / -1;
+    grid-row: auto;
+    min-height: 0;
+    aspect-ratio: 4 / 5;
+  }
+
+  .about-photo-slot img {
+    position: static;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 20px;
+    clip-path: none;
+    object-fit: cover;
+    object-position: center 22%;
   }
 }
 
@@ -708,6 +746,7 @@ a {
 .title-line {
   height: 1px;
   width: 84px;
+  flex-shrink: 0;
   background-color: #865968;
 }
 
@@ -875,8 +914,10 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-align: center;
   font-size: 0.78rem;
   font-weight: 500;
+  line-height: 1.35;
   padding: 5px 14px;
   border-radius: 999px;
 }
@@ -887,6 +928,7 @@ a {
   gap: 6px;
   font-size: 0.78rem;
   color: var(--ink-muted);
+  text-align: left;
 }
 
 .card-meta-item svg {
@@ -1004,6 +1046,7 @@ a {
 }
 
 .quiz-strip p {
+  margin: 0;
   font-size: 0.9rem;
   color: var(--ink-dark);
   font-weight: 500;
@@ -1118,18 +1161,17 @@ a {
 
 .quiz-back-link,
 .company-back-link {
-  display: inline-block;
+  display: inline-flex;
   background: var(--coral);
   color: #fff;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   padding: 13px 20px;
   border-radius: 999px;
   font-size: 0.82rem;
   font-weight: 800;
   text-decoration: none;
   transition: transform 0.2s ease, background 0.2s ease;
-
 }
 
 .quiz-page-header {
@@ -1243,25 +1285,17 @@ a {
   border-radius: 999px;
   cursor: pointer;
   font: inherit;
-
-  display: inline-block;
+  display: inline-flex;
   background: var(--coral);
   color: #fff;
   align-items: center;
-  gap: 12px;
-  padding: 13px 20px;
-  
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
   font-size: 0.82rem;
   font-weight: 800;
   text-decoration: none;
   transition: transform 0.2s ease, background 0.2s ease;
-
-
-
-
-
-
-
 }
 
 .quiz-submit:hover,
@@ -1285,7 +1319,7 @@ a {
 
 .quiz-result-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
   gap: 14px;
   margin: 22px 0;
 }
@@ -1422,9 +1456,15 @@ a {
    ========================================================= */
 @media (max-width: 960px) {
   .hero-inner {
-    grid-template-columns: 1fr;
+    display: flex;
+    justify-content: center;
     text-align: center;
-    gap: 28px;
+  }
+
+  .hero-inner .foto-container {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
   }
 
   .hero-text-col {
@@ -1437,7 +1477,9 @@ a {
   }
 
   .hero-photo-mask img {
-    height: 390px;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
   }
 
   .grid-top {
@@ -1462,9 +1504,55 @@ a {
   }
 }
 
+@media (max-width: 575.98px) {
+  .container {
+    padding: 0 18px;
+  }
+
+  .vitrine-title-row {
+    gap: 12px;
+  }
+
+  .title-line {
+    width: 24px;
+  }
+
+  .vitrine-header p br {
+    display: none;
+  }
+
+  .empresa-card {
+    padding: 22px 18px 18px;
+  }
+
+  .card-age-pill {
+    border-radius: 16px;
+  }
+
+  .quiz-strip {
+    padding: 18px 16px;
+  }
+
+  .btn-quiz-outline {
+    white-space: normal;
+    text-align: center;
+    width: 100%;
+  }
+
+  .quiz-page-header {
+    margin: 24px auto 22px;
+  }
+
+  .footer-blob-right {
+    width: 160px;
+    height: 90px;
+    opacity: 0.7;
+  }
+}
+
 @media (max-width: 480px) {
   .hero {
-    padding-top: 28px;
+    padding-top: 24px;
   }
 
   .card-logo-box,
@@ -1478,8 +1566,9 @@ a {
     padding-left: 14px;
   }
 
-  .quiz-options {
-    grid-template-columns: 1fr;
+  .quiz-submit,
+  .quiz-restart {
+    width: 100%;
   }
 }
 
@@ -1580,6 +1669,21 @@ a {
   }
 
   .quiz-options {
+    grid-template-columns: 1fr;
     gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-logos-nav {
+    gap: 10px;
+  }
+
+  .brand-logo-link {
+    height: 38px;
+  }
+
+  .brand-logo-link img {
+    max-width: 102px;
   }
 }

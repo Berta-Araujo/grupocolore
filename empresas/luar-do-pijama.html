@@ -40,6 +40,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 135px;
       overflow-x: clip;
     }
 
@@ -167,7 +168,12 @@
       letter-spacing: 0.8px;
       padding: 4px 10px;
       position: relative;
+      white-space: nowrap;
       transition: color 0.25s ease;
+    }
+
+    .luar-nav-list .nav-link-home {
+      color: var(--rose-deep);
     }
 
     .luar-nav-list .nav-link::after {
@@ -1066,6 +1072,25 @@
     }
 
     @media (max-width: 991.98px) {
+      html {
+        scroll-padding-top: 126px;
+      }
+
+      .luar-nav-list {
+        flex-direction: column;
+        padding: 8px 0 4px;
+        gap: 2px;
+      }
+
+      .nav-sep {
+        display: none;
+      }
+
+      .luar-nav-list .nav-link-cta {
+        margin-left: 0;
+        margin-top: 6px;
+      }
+
       .moon-stage {
         width: 118px;
         height: 118px;
@@ -1092,32 +1117,24 @@
         height: 56px;
       }
 
-      .luar-nav-list {
-        flex-direction: column;
-        padding: 8px 0 4px;
-        gap: 2px;
-      }
-
-      .nav-sep {
-        display: none;
-      }
-
-      .luar-nav-list .nav-link-cta {
-        margin-left: 0;
-        margin-top: 6px;
-      }
-
       .hero-dreamy {
-        padding-top: 164px;
+        padding-top: 152px;
         padding-bottom: 64px;
+      }
+
+      .about-section,
+      .services-section,
+      .gallery-section,
+      .contact-section {
+        padding: 64px 0;
       }
 
       .moon-stage {
         width: 84px;
         height: 84px;
-        top: 150px;
+        top: 146px;
         right: 2%;
-        opacity: 0.78;
+        opacity: 0.65;
       }
 
       .dream-moon {
@@ -1170,6 +1187,12 @@
         gap: 12px;
       }
 
+      .gallery-row-portrait .gallery-tile:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        width: calc(50% - 6px);
+        justify-self: center;
+      }
+
       .invitation-card {
         padding: 36px 24px;
       }
@@ -1178,12 +1201,31 @@
         gap: 12px 0;
       }
 
+      .metric-item {
+        padding: 0 6px;
+      }
+
       .metric-value {
-        font-size: 1.75rem;
+        font-size: 1.65rem;
       }
 
       .metric-label {
         font-size: 0.7rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .arch-triptych {
+        gap: 6px;
+      }
+
+      .btn-editorial-primary,
+      .btn-editorial-outline {
+        padding: 12px 20px;
+      }
+
+      .invitation-form .btn-editorial-primary {
+        width: 100%;
       }
     }
 
@@ -1211,12 +1253,14 @@
           <img src="../imgs/logos/luar-crop.png" alt="Logo Luar do Pijama" class="header-logo">
         </a>
 
-        <button class="luar-toggler d-md-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuLuar" aria-controls="menuLuar" aria-expanded="false" aria-label="Abrir navegação">
+        <button class="luar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuLuar" aria-controls="menuLuar" aria-expanded="false" aria-label="Abrir navegação">
           <i class="bi bi-list me-1"></i>Menu
         </button>
 
-        <nav class="collapse d-md-block" id="menuLuar" aria-label="Navegação principal">
+        <nav class="collapse d-lg-block" id="menuLuar" aria-label="Navegação principal">
           <ul class="luar-nav-list">
+            <li><a class="nav-link nav-link-home" href="/" title="Voltar para todas as empresas do Grupo Colorê"><i class="bi bi-house-door me-1"></i>Grupo Colorê</a></li>
+            <li aria-hidden="true"><span class="nav-sep">✦</span></li>
             <li><a class="nav-link" href="#inicio">Início</a></li>
             <li aria-hidden="true"><span class="nav-sep">✦</span></li>
             <li><a class="nav-link" href="#sobre">Sobre nós</a></li>
