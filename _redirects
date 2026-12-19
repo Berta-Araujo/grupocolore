@@ -1,2 +1,14 @@
-# Rewrites para URLs limpas das secoes da Colore (Cloudflare Pages)
+# Rewrites para URLs limpas das secoes da pagina inicial (Cloudflare Pages)
+/inicio /index.html 200
+/inicio/ /index.html 200
+/quemsoueu /index.html 200
+/quemsoueu/ /index.html 200
+/empresas /index.html 200
+/empresas/ /index.html 200
+
+# Rewrites para URLs limpas das secoes das empresas (Cloudflare Pages)
 /empresas/colore/* /empresas/colore.html 200
+/empresas/encantare/* /empresas/encantare.html 200
+/empresas/luar-do-pijama/* /empresas/luar-do-pijama.html 200
+/empresas/quintal-adoleta/* /empresas/quintal-adoleta.html 200
+/empresas/shine-glow/* /empresas/shine-glow.html 200

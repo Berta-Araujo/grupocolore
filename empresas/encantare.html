@@ -4,6 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Encantare | Personagens Vivos &amp; Princesas</title>
+  <script>
+    // Mantém caminhos relativos (../imgs/, ../icons/) funcionando tanto localmente (file://)
+    // quanto em URLs limpas (/empresas/encantare/inicio) na Cloudflare Pages
+    (function () {
+      if (window.location.protocol === 'file:') return;
+      var m = window.location.pathname.match(/^(.*?\/empresas\/)encantare(?:\.html)?\/[^/]*\/?$/i);
+      if (m) {
+        var base = document.createElement('base');
+        base.href = m[1];
+        document.head.appendChild(base);
+      }
+    })();
+  </script>
   <meta name="description" content="Entretenimento de personagens vivos, princesas e experiências mágicas de conto de fadas para festas infantis e celebrações especiais.">
 
   <!-- Google Fonts: Cinzel, EB Garamond e Pinyon Script (fallback elegante para Edwardian Script ITC) -->
@@ -210,11 +223,13 @@
       transition: transform 0.25s ease;
     }
 
-    .royal-nav-list .nav-link:hover {
+    .royal-nav-list .nav-link:hover,
+    .royal-nav-list .nav-link.active:not(.nav-link-cta) {
       color: var(--gold-antique);
     }
 
-    .royal-nav-list .nav-link:hover::after {
+    .royal-nav-list .nav-link:hover::after,
+    .royal-nav-list .nav-link.active:not(.nav-link-cta)::after {
       transform: scaleX(1);
     }
 
@@ -1103,7 +1118,7 @@
     <div class="encantare-header-bar">
       <div class="container">
         <div class="header-stack">
-          <a href="#inicio" class="header-logo-link" aria-label="Encantare - Início">
+          <a href="/empresas/encantare/inicio" data-section="inicio" class="header-logo-link" aria-label="Encantare - Início">
             <img src="../imgs/logos/encantare-crop.png" alt="Logo Encantare Personagens Vivos" class="encantare-logo">
           </a>
 
@@ -1115,14 +1130,14 @@
             <ul class="royal-nav-list">
               <li><a class="nav-link nav-link-home" href="/" title="Voltar para todas as empresas do Grupo Colorê"><i class="bi bi-house-door me-1"></i>Grupo Colorê</a></li>
               <li aria-hidden="true"><span class="royal-nav-dot">◆</span></li>
-              <li><a class="nav-link" href="#inicio">Início</a></li>
+              <li><a class="nav-link" href="/empresas/encantare/inicio" data-section="inicio">Início</a></li>
               <li aria-hidden="true"><span class="royal-nav-dot">◆</span></li>
-              <li><a class="nav-link" href="#sobre">Sobre nós</a></li>
+              <li><a class="nav-link" href="/empresas/encantare/sobre" data-section="sobre">Sobre nós</a></li>
               <li aria-hidden="true"><span class="royal-nav-dot">◆</span></li>
-              <li><a class="nav-link" href="#servicos">Serviços</a></li>
+              <li><a class="nav-link" href="/empresas/encantare/servicos" data-section="servicos">Serviços</a></li>
               <li aria-hidden="true"><span class="royal-nav-dot">◆</span></li>
-              <li><a class="nav-link" href="#galeria">Galeria</a></li>
-              <li><a class="nav-link nav-link-cta" href="#contato">Reservar</a></li>
+              <li><a class="nav-link" href="/empresas/encantare/galeria" data-section="galeria">Galeria</a></li>
+              <li><a class="nav-link nav-link-cta" href="/empresas/encantare/contato" data-section="contato">Reservar</a></li>
             </ul>
           </nav>
         </div>
@@ -1208,15 +1223,15 @@
       <div class="container position-relative" style="z-index: 3;">
         <div class="row align-items-center gy-5">
           <div class="col-lg-6 text-center text-lg-start reveal active">
-            <span class="royal-eyebrow">Personagens Vivos · Alta Caracterização</span>
+            <span class="royal-eyebrow"> · Personagens Vivos · </span>
             <p class="hero-script-lead mb-0">Era uma vez...</p>
             <h1 class="hero-title">A magia real que ganha vida na sua festa</h1>
             <p class="hero-lead mx-auto mx-lg-0">
-              Princesas encantadoras, caracterização impecável e interpretação cheia de ternura para fazer os olhos brilharem e transformar cada celebração em um verdadeiro conto de fadas.
+              Princesas encantadoras, com caracterização impecável e linda interpretação para fazer os olhos brilharem e transformar cada celebração em um verdadeiro conto de fadas.
             </p>
             <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
-              <a href="#contato" class="btn-royal-gold">Reservar a realeza</a>
-              <a href="#servicos" class="btn-royal-rose">Conhecer experiências</a>
+              <a href="/empresas/encantare/contato" data-section="contato" class="btn-royal-gold">Reservar</a>
+              <a href="/empresas/encantare/servicos" data-section="servicos" class="btn-royal-rose">Conhecer experiências</a>
             </div>
           </div>
 
@@ -1251,7 +1266,7 @@
               “A verdadeira magia acontece quando um sonho ganha voz, sorriso e um abraço inesquecível.”
             </p>
             <p class="mb-3" style="line-height: 1.82;">
-              Na <strong>Encantare Personagens Vivos</strong>, cada detalhe é preparado com delicadeza e excelência: figurinos luxuosos, caracterização cuidadosa e atrizes apaixonadas por encantar crianças e emocionar famílias inteiras.
+              Na <strong>Encantare Personagens Vivos</strong>, cada detalhe é preparado com delicadeza e excelência: figurinos feitos sob medida, caracterização cuidadosa e monitoras apaixonadas por encantar e emocionar crianças.
             </p>
             <p class="text-muted mb-0" style="line-height: 1.82;">
               Atendemos festas em salões, chácaras ou residências, sempre levando doçura, pontualidade e encanto para todas as idades.
@@ -1259,16 +1274,16 @@
 
             <div class="royal-metrics">
               <div class="royal-metric">
-                <div class="royal-metric-val">Todas</div>
+                <div class="royal-metric-val">Perfeito para todas</div>
                 <div class="royal-metric-lbl">as idades</div>
               </div>
               <div class="royal-metric">
-                <div class="royal-metric-val">Luxo</div>
+                <div class="royal-metric-val">Atenção aos detalhes</div>
                 <div class="royal-metric-lbl">na caracterização</div>
               </div>
               <div class="royal-metric">
-                <div class="royal-metric-val">5.0 ★</div>
-                <div class="royal-metric-lbl">em encanto</div>
+                <div class="royal-metric-val">Escolha o seu personagem</div>
+                <div class="royal-metric-lbl">que nós criamos</div>
               </div>
             </div>
           </div>
@@ -1280,7 +1295,6 @@
     <section id="servicos" class="services-royal">
       <div class="container position-relative" style="z-index: 2;">
         <div class="text-center mb-5 reveal">
-          <span class="royal-eyebrow">Experiências Reais</span>
           <h2 class="section-royal-title">Nossos Serviços</h2>
           <div class="royal-divider" aria-hidden="true"><span>♛</span></div>
           <p class="text-muted mx-auto" style="max-width: 560px;">
@@ -1294,9 +1308,9 @@
               <div class="palace-icon" aria-hidden="true">♛</div>
               <h3 class="palace-card-title">Princesas &amp; Personagens</h3>
               <ul class="palace-list">
-                <li>Atrizes treinadas com doçura e fidelidade aos personagens</li>
-                <li>Figurinos impecáveis, ricos em detalhes e acabamento</li>
-                <li>Caracterização delicada e realista para encantar de perto</li>
+                <li>Monitoras treinadas com doçura e fidelidade aos personagens</li>
+                <li>Figurinos impecáveis, com detalhes e acabamento perfeito</li>
+                <li>Caracterização delicada para encantar de perto</li>
               </ul>
             </article>
           </div>
@@ -1339,7 +1353,7 @@
         </div>
 
         <div class="text-center mt-5 reveal">
-          <a href="#contato" class="btn-royal-gold">Solicitar orçamento real</a>
+          <a href="/empresas/encantare/contato" data-section="contato" class="btn-royal-gold">Solicitar orçamento real</a>
         </div>
       </div>
     </section>
@@ -1348,8 +1362,7 @@
     <section id="galeria" class="gallery-royal">
       <div class="container position-relative" style="z-index: 2;">
         <div class="text-center mb-5 reveal">
-          <span class="royal-eyebrow">Álbum da Realeza</span>
-          <h2 class="section-royal-title">Galeria</h2>
+         <h2 class="section-royal-title">Galeria</h2>
           <div class="royal-divider" aria-hidden="true"><span>◆</span></div>
           <p class="text-muted mx-auto" style="max-width: 520px;">
             Instantes delicados de encanto e afeto — clique em qualquer fotografia para ampliar.
@@ -1412,7 +1425,6 @@
             <div class="royal-letter-card">
               <div class="text-center mb-4">
                 <div class="text-gold fs-4 mb-1" aria-hidden="true">♛</div>
-                <span class="royal-eyebrow">Correspondência Real</span>
                 <h2 class="section-royal-title mb-2">Reserve a sua data</h2>
                 <p class="text-muted mx-auto" style="max-width: 480px;">
                   Compartilhe os detalhes do seu evento e enviaremos sua proposta personalizada diretamente pelo WhatsApp.
@@ -1479,7 +1491,7 @@
       </p>
       <div class="d-flex justify-content-center gap-3 fs-5">
         <a href="https://www.instagram.com/encantarepersonagensvivos?utm_source=ig_web_button_share_sheet&amp;avpt=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram da Encantare"><i class="bi bi-instagram"></i></a>
-        <a href="#contato" class="social-link" aria-label="Ir para o formulário de orçamento"><i class="bi bi-whatsapp"></i></a>
+        <a href="/empresas/encantare/contato" data-section="contato" class="social-link" aria-label="Ir para o formulário de orçamento"><i class="bi bi-whatsapp"></i></a>
       </div>
       <p class="footer-plim-credit mb-0">
         Criado por
@@ -1514,8 +1526,8 @@
 
   <!-- Botão Flutuante WhatsApp (direciona ao formulário) -->
   <div class="whatsapp-float-wrapper">
-    <span class="whatsapp-tooltip">Reserve a realeza</span>
-    <a href="#contato" class="whatsapp-float-btn" aria-label="Ir para o formulário de orçamento">
+    <span class="whatsapp-tooltip">Reserve sua data</span>
+    <a href="/empresas/encantare/contato" data-section="contato" class="whatsapp-float-btn" aria-label="Ir para o formulário de orçamento">
       <i class="bi bi-whatsapp"></i>
     </a>
   </div>
@@ -1650,6 +1662,133 @@
         if (event.key === 'ArrowLeft') showPhoto(currentIndex - 1);
         if (event.key === 'ArrowRight') showPhoto(currentIndex + 1);
       });
+    }
+
+    // 5) Navegação por URLs limpas sem '#' (/empresas/encantare/inicio, /sobre, /servicos, /galeria, /contato)
+    const VALID_SECTIONS = ['inicio', 'sobre', 'servicos', 'galeria', 'contato'];
+    const pathMatch = window.location.pathname.match(/^(.*?\/empresas\/encantare)(?:\.html)?(?:\/([^/]*))?\/?$/i);
+    const BASE_PAGE_PATH = pathMatch ? pathMatch[1] : '/empresas/encantare';
+
+    const sectionLinks = document.querySelectorAll('a[data-section]');
+    sectionLinks.forEach(link => {
+      const sec = link.dataset.section;
+      if (VALID_SECTIONS.includes(sec)) {
+        link.setAttribute('href', `${BASE_PAGE_PATH}/${sec}`);
+      }
+    });
+
+    function setActiveNavSection(sectionId) {
+      document.querySelectorAll('#menuEncantare .nav-link[data-section]').forEach(link => {
+        link.classList.toggle('active', link.dataset.section === sectionId);
+      });
+    }
+
+    function syncSvgUrlRefs() {
+      if (!document.querySelector('base')) return;
+      const currentPath = window.location.pathname + window.location.search;
+      document.querySelectorAll('svg [fill], svg [stroke], svg [mask], svg [clip-path], svg [filter]').forEach(el => {
+        ['fill', 'stroke', 'mask', 'clip-path', 'filter'].forEach(attr => {
+          const origAttr = `data-svg-orig-${attr}`;
+          let orig = el.getAttribute(origAttr);
+          if (!orig) {
+            const val = el.getAttribute(attr);
+            if (val && /^url\(#[^)]+\)$/.test(val.trim())) {
+              orig = val.trim().slice(4, -1);
+              el.setAttribute(origAttr, orig);
+            }
+          }
+          if (orig) {
+            el.setAttribute(attr, `url(${currentPath}${orig})`);
+          }
+        });
+      });
+    }
+
+    function ensureBaseForCleanUrl() {
+      if (window.location.protocol === 'file:' || document.querySelector('base')) return;
+      const dirMatch = BASE_PAGE_PATH.match(/^(.*?\/empresas\/)/i);
+      if (dirMatch) {
+        const base = document.createElement('base');
+        base.href = dirMatch[1];
+        document.head.appendChild(base);
+      }
+    }
+
+    function navigateToSection(sectionId, { pushHistory = true, behavior = 'smooth' } = {}) {
+      if (!VALID_SECTIONS.includes(sectionId)) return;
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+
+      target.scrollIntoView({ behavior, block: 'start' });
+      setActiveNavSection(sectionId);
+
+      if (pushHistory && window.location.protocol !== 'file:') {
+        ensureBaseForCleanUrl();
+        const cleanUrl = `${BASE_PAGE_PATH}/${sectionId}`;
+        if (window.location.pathname !== cleanUrl || window.location.hash) {
+          try {
+            window.history.pushState({ section: sectionId }, '', cleanUrl);
+          } catch (_) { /* ignora em contextos restritos */ }
+        }
+        syncSvgUrlRefs();
+      }
+    }
+
+    sectionLinks.forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
+        const sectionId = link.dataset.section;
+        if (!VALID_SECTIONS.includes(sectionId)) return;
+        event.preventDefault();
+        navigateToSection(sectionId, { pushHistory: true, behavior: 'smooth' });
+      });
+    });
+
+    function getSectionFromUrl() {
+      const m = window.location.pathname.match(/\/empresas\/encantare(?:\.html)?\/([^/]+)\/?$/i);
+      if (m && VALID_SECTIONS.includes(m[1].toLowerCase())) {
+        return m[1].toLowerCase();
+      }
+      const hash = window.location.hash.replace(/^#/, '').toLowerCase();
+      if (VALID_SECTIONS.includes(hash)) {
+        return hash;
+      }
+      return null;
+    }
+
+    window.addEventListener('popstate', () => {
+      syncSvgUrlRefs();
+      const sectionId = getSectionFromUrl() || 'inicio';
+      navigateToSection(sectionId, { pushHistory: false, behavior: 'smooth' });
+    });
+
+    const initialSection = getSectionFromUrl();
+    if (initialSection) {
+      if (window.location.hash && window.location.protocol !== 'file:') {
+        ensureBaseForCleanUrl();
+        try {
+          window.history.replaceState({ section: initialSection }, '', `${BASE_PAGE_PATH}/${initialSection}`);
+        } catch (_) { /* ignora */ }
+      }
+      window.addEventListener('load', () => {
+        navigateToSection(initialSection, { pushHistory: false, behavior: 'smooth' });
+      });
+    }
+
+    syncSvgUrlRefs();
+
+    if ('IntersectionObserver' in window) {
+      const sectionEls = VALID_SECTIONS.map(id => document.getElementById(id)).filter(Boolean);
+      const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActiveNavSection(entry.target.id);
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+      sectionEls.forEach(el => navObserver.observe(el));
     }
   </script>
 </body>

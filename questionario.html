@@ -6,6 +6,17 @@
   <meta name="description" content="Descubra qual empresa do Grupo Colorê combina com o seu evento." />
   
   <title>Questionário — Grupo Colorê</title>
+  <script>
+    (function () {
+      if (window.location.protocol === 'file:') return;
+      var m = window.location.pathname.match(/^(.*?\/)questionario\/$/i);
+      if (m) {
+        var base = document.createElement('base');
+        base.href = m[1];
+        document.head.appendChild(base);
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">

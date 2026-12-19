@@ -4,6 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Luar do Pijama | Festas do Pijama &amp; Acampamento Lúdico</title>
+  <script>
+    // Mantém caminhos relativos (../imgs/, ../icons/) funcionando tanto localmente (file://)
+    // quanto em URLs limpas (/empresas/luar-do-pijama/inicio) na Cloudflare Pages
+    (function () {
+      if (window.location.protocol === 'file:') return;
+      var m = window.location.pathname.match(/^(.*?\/empresas\/)luar-do-pijama(?:\.html)?\/[^/]*\/?$/i);
+      if (m) {
+        var base = document.createElement('base');
+        base.href = m[1];
+        document.head.appendChild(base);
+      }
+    })();
+  </script>
   <meta name="description" content="Festas do pijama delicadas e acampamento lúdico sob as estrelas. Cabanas, luzinhas quentinhas e memórias inesquecíveis.">
 
   <!-- Google Fonts: Grand Hotel, Quicksand e Nunito -->
@@ -189,11 +202,13 @@
       transition: transform 0.25s ease;
     }
 
-    .luar-nav-list .nav-link:hover {
+    .luar-nav-list .nav-link:hover,
+    .luar-nav-list .nav-link.active:not(.nav-link-cta) {
       color: var(--rose-deep);
     }
 
-    .luar-nav-list .nav-link:hover::after {
+    .luar-nav-list .nav-link:hover::after,
+    .luar-nav-list .nav-link.active:not(.nav-link-cta)::after {
       transform: scaleX(1);
     }
 
@@ -1249,7 +1264,7 @@
   <header class="site-header">
     <div class="container">
       <div class="header-stack">
-        <a href="#inicio" class="header-logo-link" aria-label="Luar do Pijama - Início">
+        <a href="/empresas/luar-do-pijama/inicio" data-section="inicio" class="header-logo-link" aria-label="Luar do Pijama - Início">
           <img src="../imgs/logos/luar-crop.png" alt="Logo Luar do Pijama" class="header-logo">
         </a>
 
@@ -1261,14 +1276,14 @@
           <ul class="luar-nav-list">
             <li><a class="nav-link nav-link-home" href="/" title="Voltar para todas as empresas do Grupo Colorê"><i class="bi bi-house-door me-1"></i>Grupo Colorê</a></li>
             <li aria-hidden="true"><span class="nav-sep">✦</span></li>
-            <li><a class="nav-link" href="#inicio">Início</a></li>
+            <li><a class="nav-link" href="/empresas/luar-do-pijama/inicio" data-section="inicio">Início</a></li>
             <li aria-hidden="true"><span class="nav-sep">✦</span></li>
-            <li><a class="nav-link" href="#sobre">Sobre nós</a></li>
+            <li><a class="nav-link" href="/empresas/luar-do-pijama/sobre" data-section="sobre">Sobre nós</a></li>
             <li aria-hidden="true"><span class="nav-sep">✦</span></li>
-            <li><a class="nav-link" href="#servicos">Serviços</a></li>
+            <li><a class="nav-link" href="/empresas/luar-do-pijama/servicos" data-section="servicos">Serviços</a></li>
             <li aria-hidden="true"><span class="nav-sep">✦</span></li>
-            <li><a class="nav-link" href="#galeria">Galeria</a></li>
-            <li><a class="nav-link nav-link-cta" href="#contato">Reservar</a></li>
+            <li><a class="nav-link" href="/empresas/luar-do-pijama/galeria" data-section="galeria">Galeria</a></li>
+            <li><a class="nav-link nav-link-cta" href="/empresas/luar-do-pijama/contato" data-section="contato">Reservar</a></li>
           </ul>
         </nav>
       </div>
@@ -1361,8 +1376,8 @@
             Cabanas delicadas, enxoval aconchegante e detalhes pensados com poesia para transformar uma noite especial em uma lembrança para a vida toda.
           </p>
           <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
-            <a href="#servicos" class="btn-editorial-primary text-decoration-none">Explorar a experiência</a>
-            <a href="#contato" class="btn-editorial-outline text-decoration-none">Agendar uma data</a>
+            <a href="/empresas/luar-do-pijama/servicos" data-section="servicos" class="btn-editorial-primary text-decoration-none">Explorar a experiência</a>
+            <a href="/empresas/luar-do-pijama/contato" data-section="contato" class="btn-editorial-outline text-decoration-none">Agendar uma data</a>
           </div>
         </div>
 
@@ -1532,7 +1547,7 @@
         </div>
 
         <div class="text-center mt-5 reveal">
-          <a href="#contato" class="btn-editorial-primary text-decoration-none">
+          <a href="/empresas/luar-do-pijama/contato" data-section="contato" class="btn-editorial-primary text-decoration-none">
             Solicitar orçamento personalizado
           </a>
         </div>
@@ -1749,7 +1764,7 @@
       </p>
       <div class="d-flex justify-content-center gap-3 fs-5">
         <a href="https://www.instagram.com/luardopijamafestas?utm_source=ig_web_button_share_sheet&amp;dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram da Luar do Pijama"><i class="bi bi-instagram"></i></a>
-        <a href="#contato" class="social-link" aria-label="Ir para o formulário de orçamento"><i class="bi bi-whatsapp"></i></a>
+        <a href="/empresas/luar-do-pijama/contato" data-section="contato" class="social-link" aria-label="Ir para o formulário de orçamento"><i class="bi bi-whatsapp"></i></a>
       </div>
       <p class="footer-plim-credit mb-0">
         Criado por
@@ -1785,7 +1800,7 @@
   <!-- Botão Flutuante WhatsApp (direciona ao formulário) -->
   <div class="whatsapp-float-wrapper">
     <span class="whatsapp-tooltip">Reserve sua noite</span>
-    <a href="#contato" class="whatsapp-float-btn" aria-label="Ir para o formulário de orçamento">
+    <a href="/empresas/luar-do-pijama/contato" data-section="contato" class="whatsapp-float-btn" aria-label="Ir para o formulário de orçamento">
       <i class="bi bi-whatsapp"></i>
     </a>
   </div>
@@ -1920,6 +1935,133 @@
         if (event.key === 'ArrowLeft') showPhoto(currentIndex - 1);
         if (event.key === 'ArrowRight') showPhoto(currentIndex + 1);
       });
+    }
+
+    // 5) Navegação por URLs limpas sem '#' (/empresas/luar-do-pijama/inicio, /sobre, /servicos, /galeria, /contato)
+    const VALID_SECTIONS = ['inicio', 'sobre', 'servicos', 'galeria', 'contato'];
+    const pathMatch = window.location.pathname.match(/^(.*?\/empresas\/luar-do-pijama)(?:\.html)?(?:\/([^/]*))?\/?$/i);
+    const BASE_PAGE_PATH = pathMatch ? pathMatch[1] : '/empresas/luar-do-pijama';
+
+    const sectionLinks = document.querySelectorAll('a[data-section]');
+    sectionLinks.forEach(link => {
+      const sec = link.dataset.section;
+      if (VALID_SECTIONS.includes(sec)) {
+        link.setAttribute('href', `${BASE_PAGE_PATH}/${sec}`);
+      }
+    });
+
+    function setActiveNavSection(sectionId) {
+      document.querySelectorAll('#menuLuar .nav-link[data-section]').forEach(link => {
+        link.classList.toggle('active', link.dataset.section === sectionId);
+      });
+    }
+
+    function syncSvgUrlRefs() {
+      if (!document.querySelector('base')) return;
+      const currentPath = window.location.pathname + window.location.search;
+      document.querySelectorAll('svg [fill], svg [stroke], svg [mask], svg [clip-path], svg [filter]').forEach(el => {
+        ['fill', 'stroke', 'mask', 'clip-path', 'filter'].forEach(attr => {
+          const origAttr = `data-svg-orig-${attr}`;
+          let orig = el.getAttribute(origAttr);
+          if (!orig) {
+            const val = el.getAttribute(attr);
+            if (val && /^url\(#[^)]+\)$/.test(val.trim())) {
+              orig = val.trim().slice(4, -1);
+              el.setAttribute(origAttr, orig);
+            }
+          }
+          if (orig) {
+            el.setAttribute(attr, `url(${currentPath}${orig})`);
+          }
+        });
+      });
+    }
+
+    function ensureBaseForCleanUrl() {
+      if (window.location.protocol === 'file:' || document.querySelector('base')) return;
+      const dirMatch = BASE_PAGE_PATH.match(/^(.*?\/empresas\/)/i);
+      if (dirMatch) {
+        const base = document.createElement('base');
+        base.href = dirMatch[1];
+        document.head.appendChild(base);
+      }
+    }
+
+    function navigateToSection(sectionId, { pushHistory = true, behavior = 'smooth' } = {}) {
+      if (!VALID_SECTIONS.includes(sectionId)) return;
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+
+      target.scrollIntoView({ behavior, block: 'start' });
+      setActiveNavSection(sectionId);
+
+      if (pushHistory && window.location.protocol !== 'file:') {
+        ensureBaseForCleanUrl();
+        const cleanUrl = `${BASE_PAGE_PATH}/${sectionId}`;
+        if (window.location.pathname !== cleanUrl || window.location.hash) {
+          try {
+            window.history.pushState({ section: sectionId }, '', cleanUrl);
+          } catch (_) { /* ignora em contextos restritos */ }
+        }
+        syncSvgUrlRefs();
+      }
+    }
+
+    sectionLinks.forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
+        const sectionId = link.dataset.section;
+        if (!VALID_SECTIONS.includes(sectionId)) return;
+        event.preventDefault();
+        navigateToSection(sectionId, { pushHistory: true, behavior: 'smooth' });
+      });
+    });
+
+    function getSectionFromUrl() {
+      const m = window.location.pathname.match(/\/empresas\/luar-do-pijama(?:\.html)?\/([^/]+)\/?$/i);
+      if (m && VALID_SECTIONS.includes(m[1].toLowerCase())) {
+        return m[1].toLowerCase();
+      }
+      const hash = window.location.hash.replace(/^#/, '').toLowerCase();
+      if (VALID_SECTIONS.includes(hash)) {
+        return hash;
+      }
+      return null;
+    }
+
+    window.addEventListener('popstate', () => {
+      syncSvgUrlRefs();
+      const sectionId = getSectionFromUrl() || 'inicio';
+      navigateToSection(sectionId, { pushHistory: false, behavior: 'smooth' });
+    });
+
+    const initialSection = getSectionFromUrl();
+    if (initialSection) {
+      if (window.location.hash && window.location.protocol !== 'file:') {
+        ensureBaseForCleanUrl();
+        try {
+          window.history.replaceState({ section: initialSection }, '', `${BASE_PAGE_PATH}/${initialSection}`);
+        } catch (_) { /* ignora */ }
+      }
+      window.addEventListener('load', () => {
+        navigateToSection(initialSection, { pushHistory: false, behavior: 'smooth' });
+      });
+    }
+
+    syncSvgUrlRefs();
+
+    if ('IntersectionObserver' in window) {
+      const sectionEls = VALID_SECTIONS.map(id => document.getElementById(id)).filter(Boolean);
+      const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActiveNavSection(entry.target.id);
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+      sectionEls.forEach(el => navObserver.observe(el));
     }
   </script>
 </body>

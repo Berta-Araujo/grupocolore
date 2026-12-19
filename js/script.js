@@ -1,16 +1,111 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute("href")))
+  const VALID_SECTIONS = ["inicio", "quemsoueu", "empresas"];
+  const sectionLinks = Array.from(document.querySelectorAll("a[data-section]"));
+  if (!sectionLinks.length) return;
+
+  const navLinks = Array.from(document.querySelectorAll(".nav-links a[data-section]"));
+  const sections = VALID_SECTIONS
+    .map((id) => document.getElementById(id))
     .filter(Boolean);
 
   if (!sections.length) return;
 
+  const isFileProtocol = window.location.protocol === "file:";
+  let basePrefix = "";
+  if (!isFileProtocol) {
+    const cleanMatch = window.location.pathname.match(/^(.*?)\/(?:inicio|quemsoueu|empresas)\/?$/i);
+    if (cleanMatch) {
+      basePrefix = cleanMatch[1];
+    } else {
+      const indexMatch = window.location.pathname.match(/^(.*?)\/index\.html$/i);
+      if (indexMatch) {
+        basePrefix = indexMatch[1];
+      } else {
+        basePrefix = window.location.pathname.replace(/\/+$/, "");
+      }
+    }
+  }
+
+  sectionLinks.forEach((link) => {
+    const sec = link.dataset.section;
+    if (VALID_SECTIONS.includes(sec)) {
+      link.setAttribute("href", `${basePrefix}/${sec}`);
+    }
+  });
+
   const setActiveLink = (id) => {
     navLinks.forEach((link) => {
-      link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+      link.classList.toggle("is-active", link.dataset.section === id);
     });
   };
+
+  const ensureBaseForCleanUrl = () => {
+    if (isFileProtocol || document.querySelector("base")) return;
+    const base = document.createElement("base");
+    base.href = `${basePrefix}/`;
+    document.head.appendChild(base);
+  };
+
+  const navigateToSection = (sectionId, { pushHistory = true, behavior = "smooth" } = {}) => {
+    if (!VALID_SECTIONS.includes(sectionId)) return;
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+
+    target.scrollIntoView({ behavior, block: "start" });
+    setActiveLink(sectionId);
+
+    if (pushHistory && !isFileProtocol) {
+      ensureBaseForCleanUrl();
+      const cleanUrl = `${basePrefix}/${sectionId}`;
+      if (window.location.pathname !== cleanUrl || window.location.hash) {
+        try {
+          window.history.pushState({ section: sectionId }, "", cleanUrl);
+        } catch (_) { /* ignora em contextos restritos */ }
+      }
+    }
+  };
+
+  sectionLinks.forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+        return;
+      }
+      const sectionId = link.dataset.section;
+      if (!VALID_SECTIONS.includes(sectionId)) return;
+      event.preventDefault();
+      navigateToSection(sectionId, { pushHistory: true, behavior: "smooth" });
+    });
+  });
+
+  const getSectionFromUrl = () => {
+    const m = window.location.pathname.match(/\/(inicio|quemsoueu|empresas)\/?$/i);
+    if (m && VALID_SECTIONS.includes(m[1].toLowerCase())) {
+      return m[1].toLowerCase();
+    }
+    const hash = window.location.hash.replace(/^#/, "").toLowerCase();
+    if (VALID_SECTIONS.includes(hash)) {
+      return hash;
+    }
+    return null;
+  };
+
+  window.addEventListener("popstate", () => {
+    const sectionId = getSectionFromUrl() || "inicio";
+    navigateToSection(sectionId, { pushHistory: false, behavior: "smooth" });
+  });
+
+  const initialSection = getSectionFromUrl();
+  if (initialSection) {
+    if (window.location.hash && !isFileProtocol) {
+      ensureBaseForCleanUrl();
+      try {
+        window.history.replaceState({ section: initialSection }, "", `${basePrefix}/${initialSection}`);
+      } catch (_) { /* ignora */ }
+    }
+    window.addEventListener("load", () => {
+      navigateToSection(initialSection, { pushHistory: false, behavior: "smooth" });
+    });
+  }
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(

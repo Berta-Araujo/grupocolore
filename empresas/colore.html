@@ -9,7 +9,8 @@
     // Mantém caminhos relativos (../imgs/, ../icons/) funcionando tanto localmente (file://)
     // quanto em URLs limpas (/empresas/colore/inicio) na Cloudflare Pages
     (function () {
-      var m = window.location.pathname.match(/^(.*?\/empresas\/)colore(?:\.html)?\/[^/]+\/?$/i);
+      if (window.location.protocol === 'file:') return;
+      var m = window.location.pathname.match(/^(.*?\/empresas\/)colore(?:\.html)?\/[^/]*\/?$/i);
       if (m) {
         var base = document.createElement('base');
         base.href = m[1];
@@ -2086,7 +2087,7 @@
 
     // 7) Navegação por URLs limpas sem '#' (/empresas/colore/inicio, /sobre, /turma, /servicos, /galeria, /contato)
     const VALID_SECTIONS = ['inicio', 'sobre', 'turma', 'servicos', 'galeria', 'contato'];
-    const pathMatch = window.location.pathname.match(/^(.*?\/empresas\/colore)(?:\.html)?(?:\/([^/]+))?\/?$/i);
+    const pathMatch = window.location.pathname.match(/^(.*?\/empresas\/colore)(?:\.html)?(?:\/([^/]*))?\/?$/i);
     const BASE_COLORE_PATH = pathMatch ? pathMatch[1] : '/empresas/colore';
 
     const sectionLinks = document.querySelectorAll('a[data-section]');
@@ -2100,6 +2101,27 @@
     function setActiveNavSection(sectionId) {
       document.querySelectorAll('.navbar-nav .nav-link[data-section]').forEach(link => {
         link.classList.toggle('active', link.dataset.section === sectionId);
+      });
+    }
+
+    function syncSvgUrlRefs() {
+      if (!document.querySelector('base')) return;
+      const currentPath = window.location.pathname + window.location.search;
+      document.querySelectorAll('svg [fill], svg [stroke], svg [mask], svg [clip-path], svg [filter]').forEach(el => {
+        ['fill', 'stroke', 'mask', 'clip-path', 'filter'].forEach(attr => {
+          const origAttr = `data-svg-orig-${attr}`;
+          let orig = el.getAttribute(origAttr);
+          if (!orig) {
+            const val = el.getAttribute(attr);
+            if (val && /^url\(#[^)]+\)$/.test(val.trim())) {
+              orig = val.trim().slice(4, -1);
+              el.setAttribute(origAttr, orig);
+            }
+          }
+          if (orig) {
+            el.setAttribute(attr, `url(${currentPath}${orig})`);
+          }
+        });
       });
     }
 
@@ -2129,6 +2151,7 @@
             window.history.pushState({ section: sectionId }, '', cleanUrl);
           } catch (_) { /* ignora em contextos restritos */ }
         }
+        syncSvgUrlRefs();
       }
     }
 
@@ -2157,6 +2180,7 @@
     }
 
     window.addEventListener('popstate', () => {
+      syncSvgUrlRefs();
       const sectionId = getSectionFromUrl() || 'inicio';
       navigateToSection(sectionId, { pushHistory: false, behavior: 'smooth' });
     });
@@ -2164,6 +2188,7 @@
     const initialSection = getSectionFromUrl();
     if (initialSection) {
       if (window.location.hash && window.location.protocol !== 'file:') {
+        ensureBaseForCleanUrl();
         try {
           window.history.replaceState({ section: initialSection }, '', `${BASE_COLORE_PATH}/${initialSection}`);
         } catch (_) { /* ignora */ }
@@ -2172,6 +2197,8 @@
         navigateToSection(initialSection, { pushHistory: false, behavior: 'smooth' });
       });
     }
+
+    syncSvgUrlRefs();
 
     if ('IntersectionObserver' in window) {
       const sectionEls = VALID_SECTIONS.map(id => document.getElementById(id)).filter(Boolean);

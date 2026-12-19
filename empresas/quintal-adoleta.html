@@ -4,6 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quintal Adoleta | Espaço Kids, Brinquedoteca &amp; Infláveis Clean</title>
+  <script>
+    // Mantém caminhos relativos (../imgs/, ../icons/) funcionando tanto localmente (file://)
+    // quanto em URLs limpas (/empresas/quintal-adoleta/inicio) na Cloudflare Pages
+    (function () {
+      if (window.location.protocol === 'file:') return;
+      var m = window.location.pathname.match(/^(.*?\/empresas\/)quintal-adoleta(?:\.html)?\/[^/]*\/?$/i);
+      if (m) {
+        var base = document.createElement('base');
+        base.href = m[1];
+        document.head.appendChild(base);
+      }
+    })();
+  </script>
   <meta name="description" content="Recreação infantil ao ar livre, brinquedoteca em madeira e infláveis clean para festas cheias de paz, delicadeza e charme.">
 
   <!-- Google Fonts: Comfortaa, Patrick Hand e Open Sans -->
@@ -131,7 +144,8 @@
       color: var(--terracotta-deep);
     }
 
-    .quintal-header .nav-link:hover {
+    .quintal-header .nav-link:hover,
+    .quintal-header .nav-link.active:not(.nav-link-cta) {
       color: var(--terracotta-deep);
       background-color: rgba(234, 227, 210, 0.65);
     }
@@ -1117,7 +1131,7 @@
   <header>
     <nav class="navbar navbar-expand-lg quintal-header">
       <div class="container">
-        <a class="navbar-brand" href="#inicio" aria-label="Quintal Adoleta - Início">
+        <a class="navbar-brand" href="/empresas/quintal-adoleta/inicio" data-section="inicio" aria-label="Quintal Adoleta - Início">
           <img src="../imgs/logos/quintal/logo.png" alt="Logo Quintal Adoleta" class="quintal-logo">
         </a>
 
@@ -1132,11 +1146,11 @@
                 <i class="bi bi-house-door me-1"></i>Grupo Colorê
               </a>
             </li>
-            <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
-            <li class="nav-item"><a class="nav-link" href="#sobre">Sobre nós</a></li>
-            <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
-            <li class="nav-item"><a class="nav-link" href="#galeria">Galeria</a></li>
-            <li class="nav-item"><a class="nav-link nav-link-cta" href="#contato">Reservar</a></li>
+            <li class="nav-item"><a class="nav-link" href="/empresas/quintal-adoleta/inicio" data-section="inicio">Início</a></li>
+            <li class="nav-item"><a class="nav-link" href="/empresas/quintal-adoleta/sobre" data-section="sobre">Sobre nós</a></li>
+            <li class="nav-item"><a class="nav-link" href="/empresas/quintal-adoleta/servicos" data-section="servicos">Serviços</a></li>
+            <li class="nav-item"><a class="nav-link" href="/empresas/quintal-adoleta/galeria" data-section="galeria">Galeria</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-cta" href="/empresas/quintal-adoleta/contato" data-section="contato">Reservar</a></li>
           </ul>
         </div>
       </div>
@@ -1175,10 +1189,10 @@
               Brinquedos em madeira, infláveis clean e espaços lúdicos desenhados com estética impecável para encantar os pequenos e harmonizar com a beleza da sua festa.
             </p>
             <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
-              <a href="#contato" class="btn-quintal-primary">
+              <a href="/empresas/quintal-adoleta/contato" data-section="contato" class="btn-quintal-primary">
                 <i class="bi bi-whatsapp"></i>Reservar minha data
               </a>
-              <a href="#galeria" class="btn-quintal-soft">
+              <a href="/empresas/quintal-adoleta/galeria" data-section="galeria" class="btn-quintal-soft">
                 Explorar o quintal
               </a>
             </div>
@@ -1306,7 +1320,7 @@
         </div>
 
         <div class="text-center mt-5 reveal">
-          <a href="#contato" class="btn-quintal-primary">
+          <a href="/empresas/quintal-adoleta/contato" data-section="contato" class="btn-quintal-primary">
             <i class="bi bi-whatsapp"></i>Montar meu espaço kids
           </a>
         </div>
@@ -1599,7 +1613,7 @@
       </p>
       <div class="d-flex justify-content-center gap-3 fs-5">
         <a href="https://www.instagram.com/quintaladoleta?utm_source=ig_web_button_share_sheet&amp;jplx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram do Quintal Adoleta"><i class="bi bi-instagram"></i></a>
-        <a href="#contato" class="social-link" aria-label="Ir para o formulário de orçamento"><i class="bi bi-whatsapp"></i></a>
+        <a href="/empresas/quintal-adoleta/contato" data-section="contato" class="social-link" aria-label="Ir para o formulário de orçamento"><i class="bi bi-whatsapp"></i></a>
       </div>
       <p class="footer-plim-credit mb-0">
         Criado por
@@ -1635,7 +1649,7 @@
   <!-- Botão Flutuante WhatsApp (direciona ao formulário) -->
   <div class="whatsapp-float-wrapper">
     <span class="whatsapp-tooltip">Peça seu orçamento</span>
-    <a href="#contato" class="whatsapp-float-btn" aria-label="Ir para o formulário de orçamento">
+    <a href="/empresas/quintal-adoleta/contato" data-section="contato" class="whatsapp-float-btn" aria-label="Ir para o formulário de orçamento">
       <i class="bi bi-whatsapp"></i>
     </a>
   </div>
@@ -1785,6 +1799,108 @@
         if (event.key === 'ArrowLeft') showPhoto(currentIndex - 1);
         if (event.key === 'ArrowRight') showPhoto(currentIndex + 1);
       });
+    }
+
+    // 6) Navegação por URLs limpas sem '#' (/empresas/quintal-adoleta/inicio, /sobre, /servicos, /galeria, /contato)
+    const VALID_SECTIONS = ['inicio', 'sobre', 'servicos', 'galeria', 'contato'];
+    const pathMatch = window.location.pathname.match(/^(.*?\/empresas\/quintal-adoleta)(?:\.html)?(?:\/([^/]*))?\/?$/i);
+    const BASE_PAGE_PATH = pathMatch ? pathMatch[1] : '/empresas/quintal-adoleta';
+
+    const sectionLinks = document.querySelectorAll('a[data-section]');
+    sectionLinks.forEach(link => {
+      const sec = link.dataset.section;
+      if (VALID_SECTIONS.includes(sec)) {
+        link.setAttribute('href', `${BASE_PAGE_PATH}/${sec}`);
+      }
+    });
+
+    function setActiveNavSection(sectionId) {
+      document.querySelectorAll('#menuQuintal .nav-link[data-section]').forEach(link => {
+        link.classList.toggle('active', link.dataset.section === sectionId);
+      });
+    }
+
+    function ensureBaseForCleanUrl() {
+      if (window.location.protocol === 'file:' || document.querySelector('base')) return;
+      const dirMatch = BASE_PAGE_PATH.match(/^(.*?\/empresas\/)/i);
+      if (dirMatch) {
+        const base = document.createElement('base');
+        base.href = dirMatch[1];
+        document.head.appendChild(base);
+      }
+    }
+
+    function navigateToSection(sectionId, { pushHistory = true, behavior = 'smooth' } = {}) {
+      if (!VALID_SECTIONS.includes(sectionId)) return;
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+
+      target.scrollIntoView({ behavior, block: 'start' });
+      setActiveNavSection(sectionId);
+
+      if (pushHistory && window.location.protocol !== 'file:') {
+        ensureBaseForCleanUrl();
+        const cleanUrl = `${BASE_PAGE_PATH}/${sectionId}`;
+        if (window.location.pathname !== cleanUrl || window.location.hash) {
+          try {
+            window.history.pushState({ section: sectionId }, '', cleanUrl);
+          } catch (_) { /* ignora em contextos restritos */ }
+        }
+      }
+    }
+
+    sectionLinks.forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
+        const sectionId = link.dataset.section;
+        if (!VALID_SECTIONS.includes(sectionId)) return;
+        event.preventDefault();
+        navigateToSection(sectionId, { pushHistory: true, behavior: 'smooth' });
+      });
+    });
+
+    function getSectionFromUrl() {
+      const m = window.location.pathname.match(/\/empresas\/quintal-adoleta(?:\.html)?\/([^/]+)\/?$/i);
+      if (m && VALID_SECTIONS.includes(m[1].toLowerCase())) {
+        return m[1].toLowerCase();
+      }
+      const hash = window.location.hash.replace(/^#/, '').toLowerCase();
+      if (VALID_SECTIONS.includes(hash)) {
+        return hash;
+      }
+      return null;
+    }
+
+    window.addEventListener('popstate', () => {
+      const sectionId = getSectionFromUrl() || 'inicio';
+      navigateToSection(sectionId, { pushHistory: false, behavior: 'smooth' });
+    });
+
+    const initialSection = getSectionFromUrl();
+    if (initialSection) {
+      if (window.location.hash && window.location.protocol !== 'file:') {
+        ensureBaseForCleanUrl();
+        try {
+          window.history.replaceState({ section: initialSection }, '', `${BASE_PAGE_PATH}/${initialSection}`);
+        } catch (_) { /* ignora */ }
+      }
+      window.addEventListener('load', () => {
+        navigateToSection(initialSection, { pushHistory: false, behavior: 'smooth' });
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const sectionEls = VALID_SECTIONS.map(id => document.getElementById(id)).filter(Boolean);
+      const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActiveNavSection(entry.target.id);
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+      sectionEls.forEach(el => navObserver.observe(el));
     }
   </script>
 </body>

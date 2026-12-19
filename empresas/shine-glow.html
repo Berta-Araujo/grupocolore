@@ -4,6 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shine Glow | Open Glitter &amp; Brilho para Eventos</title>
+  <script>
+    // Mantém caminhos relativos (../imgs/, ../icons/) funcionando tanto localmente (file://)
+    // quanto em URLs limpas (/empresas/shine-glow/inicio) na Cloudflare Pages
+    (function () {
+      if (window.location.protocol === 'file:') return;
+      var m = window.location.pathname.match(/^(.*?\/empresas\/)shine-glow(?:\.html)?\/[^/]*\/?$/i);
+      if (m) {
+        var base = document.createElement('base');
+        base.href = m[1];
+        document.head.appendChild(base);
+      }
+    })();
+  </script>
   <meta name="description" content="Open Glitter de alto impacto para 15 anos, casamentos, formaturas, eventos corporativos e festas infantis. Muito brilho, glamour e diversão.">
 
   <!-- Google Fonts: Great Vibes, Playfair Display e Montserrat -->
@@ -180,7 +193,8 @@
       color: var(--champagne);
     }
 
-    .shine-nav-center .nav-link:hover {
+    .shine-nav-center .nav-link:hover,
+    .shine-nav-center .nav-link.active {
       color: var(--champagne);
       background-color: rgba(246, 208, 122, 0.1);
       text-shadow: 0 0 14px rgba(246, 208, 122, 0.75);
@@ -1426,7 +1440,7 @@
     <div class="shine-header-bar">
       <div class="container">
         <div class="shine-header-grid">
-          <a class="header-brand-link" href="#inicio" aria-label="Shine Glow - Início">
+          <a class="header-brand-link" href="/empresas/shine-glow/inicio" data-section="inicio" aria-label="Shine Glow - Início">
             <img src="../imgs/logos/shine-crop.png" alt="Logo Shine Glow Open Glitter" class="shine-logo">
           </a>
 
@@ -1434,16 +1448,16 @@
           <nav class="d-none d-lg-block" aria-label="Navegação principal">
             <ul class="shine-nav-center">
               <li><a class="nav-link nav-link-home" href="/" title="Voltar para todas as empresas do Grupo Colorê"><i class="bi bi-house-door me-1"></i>Grupo Colorê</a></li>
-              <li><a class="nav-link" href="#inicio">Início</a></li>
-              <li><a class="nav-link" href="#sobre">Editorial</a></li>
-              <li><a class="nav-link" href="#servicos">Serviços</a></li>
-              <li><a class="nav-link" href="#galeria">Galeria</a></li>
+              <li><a class="nav-link" href="/empresas/shine-glow/inicio" data-section="inicio">Início</a></li>
+              <li><a class="nav-link" href="/empresas/shine-glow/sobre" data-section="sobre">Editorial</a></li>
+              <li><a class="nav-link" href="/empresas/shine-glow/servicos" data-section="servicos">Serviços</a></li>
+              <li><a class="nav-link" href="/empresas/shine-glow/galeria" data-section="galeria">Galeria</a></li>
             </ul>
           </nav>
 
           <!-- Botão à direita (desktop) / Hamburger (mobile) -->
           <div class="header-cta-slot">
-            <a href="#contato" class="header-cta-btn d-none d-lg-inline-flex align-items-center gap-2">
+            <a href="/empresas/shine-glow/contato" data-section="contato" class="header-cta-btn d-none d-lg-inline-flex align-items-center gap-2">
               <i class="bi bi-stars"></i>Reservar
             </a>
             <button class="shine-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#menuShineMobile" aria-controls="menuShineMobile" aria-expanded="false" aria-label="Abrir navegação">
@@ -1458,11 +1472,11 @@
         <div class="container">
           <ul class="nav flex-column align-items-center gap-1">
             <li class="nav-item"><a class="nav-link text-uppercase small" style="letter-spacing: 2px; color: var(--champagne);" href="/" title="Voltar para todas as empresas do Grupo Colorê"><i class="bi bi-house-door me-1"></i>Grupo Colorê</a></li>
-            <li class="nav-item"><a class="nav-link text-white text-uppercase small" style="letter-spacing: 2px;" href="#inicio">Início</a></li>
-            <li class="nav-item"><a class="nav-link text-white text-uppercase small" style="letter-spacing: 2px;" href="#sobre">Editorial</a></li>
-            <li class="nav-item"><a class="nav-link text-white text-uppercase small" style="letter-spacing: 2px;" href="#servicos">Serviços</a></li>
-            <li class="nav-item"><a class="nav-link text-white text-uppercase small" style="letter-spacing: 2px;" href="#galeria">Galeria</a></li>
-            <li class="nav-item mt-2"><a class="header-cta-btn" href="#contato"><i class="bi bi-stars me-1"></i>Reservar</a></li>
+            <li class="nav-item"><a class="nav-link text-white text-uppercase small" style="letter-spacing: 2px;" href="/empresas/shine-glow/inicio" data-section="inicio">Início</a></li>
+            <li class="nav-item"><a class="nav-link text-white text-uppercase small" style="letter-spacing: 2px;" href="/empresas/shine-glow/sobre" data-section="sobre">Editorial</a></li>
+            <li class="nav-item"><a class="nav-link text-white text-uppercase small" style="letter-spacing: 2px;" href="/empresas/shine-glow/servicos" data-section="servicos">Serviços</a></li>
+            <li class="nav-item"><a class="nav-link text-white text-uppercase small" style="letter-spacing: 2px;" href="/empresas/shine-glow/galeria" data-section="galeria">Galeria</a></li>
+            <li class="nav-item mt-2"><a class="header-cta-btn" href="/empresas/shine-glow/contato" data-section="contato"><i class="bi bi-stars me-1"></i>Reservar</a></li>
           </ul>
         </div>
       </div>
@@ -1528,10 +1542,10 @@
               A experiência de Open Glitter que eleva 15 anos, casamentos, formaturas e celebrações, torne seu evento inesquecível.
             </p>
             <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
-              <a href="#contato" class="btn-glam btn-glam-pink">
+              <a href="/empresas/shine-glow/contato" data-section="contato" class="btn-glam btn-glam-pink">
                 <i class="bi bi-stars"></i>Reservar minha data
               </a>
-              <a href="#servicos" class="btn-glam btn-glam-ghost">
+              <a href="/empresas/shine-glow/servicos" data-section="servicos" class="btn-glam btn-glam-ghost">
                 Ver experiência
               </a>
             </div>
@@ -1675,7 +1689,7 @@
         </div>
 
         <div class="text-center mt-5 reveal">
-          <a href="#contato" class="btn-glam btn-glam-pink">
+          <a href="/empresas/shine-glow/contato" data-section="contato" class="btn-glam btn-glam-pink">
             <i class="bi bi-stars"></i>Solicitar orçamento VIP
           </a>
         </div>
@@ -1950,7 +1964,7 @@
       </p>
       <div class="d-flex justify-content-center gap-3 fs-5">
         <a href="https://www.instagram.com/shineglowbardeglitter?utm_source=ig_web_button_share_sheet&amp;hvrq=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram da Shine Glow"><i class="bi bi-instagram"></i></a>
-        <a href="#contato" class="social-link" aria-label="Ir para o formulário de orçamento"><i class="bi bi-whatsapp"></i></a>
+        <a href="/empresas/shine-glow/contato" data-section="contato" class="social-link" aria-label="Ir para o formulário de orçamento"><i class="bi bi-whatsapp"></i></a>
       </div>
       <p class="footer-plim-credit mb-0">
         Criado por
@@ -1986,7 +2000,7 @@
   <!-- Botão Flutuante WhatsApp (direciona ao formulário) -->
   <div class="whatsapp-float-wrapper">
     <span class="whatsapp-tooltip">Reserve seu brilho</span>
-    <a href="#contato" class="whatsapp-float-btn" aria-label="Ir para o formulário de orçamento">
+    <a href="/empresas/shine-glow/contato" data-section="contato" class="whatsapp-float-btn" aria-label="Ir para o formulário de orçamento">
       <i class="bi bi-whatsapp"></i>
     </a>
   </div>
@@ -2257,6 +2271,133 @@
         if (event.key === 'ArrowLeft') showPhoto(currentIndex - 1);
         if (event.key === 'ArrowRight') showPhoto(currentIndex + 1);
       });
+    }
+
+    // 7) Navegação por URLs limpas sem '#' (/empresas/shine-glow/inicio, /sobre, /servicos, /galeria, /contato)
+    const VALID_SECTIONS = ['inicio', 'sobre', 'servicos', 'galeria', 'contato'];
+    const pathMatch = window.location.pathname.match(/^(.*?\/empresas\/shine-glow)(?:\.html)?(?:\/([^/]*))?\/?$/i);
+    const BASE_PAGE_PATH = pathMatch ? pathMatch[1] : '/empresas/shine-glow';
+
+    const sectionLinks = document.querySelectorAll('a[data-section]');
+    sectionLinks.forEach(link => {
+      const sec = link.dataset.section;
+      if (VALID_SECTIONS.includes(sec)) {
+        link.setAttribute('href', `${BASE_PAGE_PATH}/${sec}`);
+      }
+    });
+
+    function setActiveNavSection(sectionId) {
+      document.querySelectorAll('.shine-nav-center .nav-link[data-section], #menuShineMobile .nav-link[data-section]').forEach(link => {
+        link.classList.toggle('active', link.dataset.section === sectionId);
+      });
+    }
+
+    function syncSvgUrlRefs() {
+      if (!document.querySelector('base')) return;
+      const currentPath = window.location.pathname + window.location.search;
+      document.querySelectorAll('svg [fill], svg [stroke], svg [mask], svg [clip-path], svg [filter]').forEach(el => {
+        ['fill', 'stroke', 'mask', 'clip-path', 'filter'].forEach(attr => {
+          const origAttr = `data-svg-orig-${attr}`;
+          let orig = el.getAttribute(origAttr);
+          if (!orig) {
+            const val = el.getAttribute(attr);
+            if (val && /^url\(#[^)]+\)$/.test(val.trim())) {
+              orig = val.trim().slice(4, -1);
+              el.setAttribute(origAttr, orig);
+            }
+          }
+          if (orig) {
+            el.setAttribute(attr, `url(${currentPath}${orig})`);
+          }
+        });
+      });
+    }
+
+    function ensureBaseForCleanUrl() {
+      if (window.location.protocol === 'file:' || document.querySelector('base')) return;
+      const dirMatch = BASE_PAGE_PATH.match(/^(.*?\/empresas\/)/i);
+      if (dirMatch) {
+        const base = document.createElement('base');
+        base.href = dirMatch[1];
+        document.head.appendChild(base);
+      }
+    }
+
+    function navigateToSection(sectionId, { pushHistory = true, behavior = 'smooth' } = {}) {
+      if (!VALID_SECTIONS.includes(sectionId)) return;
+      const target = document.getElementById(sectionId);
+      if (!target) return;
+
+      target.scrollIntoView({ behavior, block: 'start' });
+      setActiveNavSection(sectionId);
+
+      if (pushHistory && window.location.protocol !== 'file:') {
+        ensureBaseForCleanUrl();
+        const cleanUrl = `${BASE_PAGE_PATH}/${sectionId}`;
+        if (window.location.pathname !== cleanUrl || window.location.hash) {
+          try {
+            window.history.pushState({ section: sectionId }, '', cleanUrl);
+          } catch (_) { /* ignora em contextos restritos */ }
+        }
+        syncSvgUrlRefs();
+      }
+    }
+
+    sectionLinks.forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+          return;
+        }
+        const sectionId = link.dataset.section;
+        if (!VALID_SECTIONS.includes(sectionId)) return;
+        event.preventDefault();
+        navigateToSection(sectionId, { pushHistory: true, behavior: 'smooth' });
+      });
+    });
+
+    function getSectionFromUrl() {
+      const m = window.location.pathname.match(/\/empresas\/shine-glow(?:\.html)?\/([^/]+)\/?$/i);
+      if (m && VALID_SECTIONS.includes(m[1].toLowerCase())) {
+        return m[1].toLowerCase();
+      }
+      const hash = window.location.hash.replace(/^#/, '').toLowerCase();
+      if (VALID_SECTIONS.includes(hash)) {
+        return hash;
+      }
+      return null;
+    }
+
+    window.addEventListener('popstate', () => {
+      syncSvgUrlRefs();
+      const sectionId = getSectionFromUrl() || 'inicio';
+      navigateToSection(sectionId, { pushHistory: false, behavior: 'smooth' });
+    });
+
+    const initialSection = getSectionFromUrl();
+    if (initialSection) {
+      if (window.location.hash && window.location.protocol !== 'file:') {
+        ensureBaseForCleanUrl();
+        try {
+          window.history.replaceState({ section: initialSection }, '', `${BASE_PAGE_PATH}/${initialSection}`);
+        } catch (_) { /* ignora */ }
+      }
+      window.addEventListener('load', () => {
+        navigateToSection(initialSection, { pushHistory: false, behavior: 'smooth' });
+      });
+    }
+
+    syncSvgUrlRefs();
+
+    if ('IntersectionObserver' in window) {
+      const sectionEls = VALID_SECTIONS.map(id => document.getElementById(id)).filter(Boolean);
+      const navObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActiveNavSection(entry.target.id);
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+      sectionEls.forEach(el => navObserver.observe(el));
     }
   </script>
 </body>
