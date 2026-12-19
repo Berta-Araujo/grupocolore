@@ -530,10 +530,256 @@
     }
 
     /* Card Principal de Serviços por Tópico */
+    .service-card-wrapper {
+      position: relative;
+    }
+
     .service-main-card {
       border-radius: 36px;
-      border: 4px solid var(--white);
+      border: 3px solid #f0e8e1;
       box-shadow: 0 20px 45px rgba(43, 75, 124, 0.14);
+    }
+
+    .service-bibi-float {
+      position: absolute;
+      top: -42px;
+      right: -24px;
+      width: 112px;
+      height: auto;
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 12px 18px rgba(43, 75, 124, 0.2));
+      animation: mascotFloat 4.2s ease-in-out infinite;
+    }
+
+    .service-footer-mascot {
+      width: 68px;
+      height: auto;
+      filter: drop-shadow(0 8px 14px rgba(43, 75, 124, 0.16));
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .service-footer-cta:hover .service-footer-mascot {
+      transform: translateY(-4px) rotate(-4deg) scale(1.06);
+    }
+
+    /* Seção Turma Colorê (Mascotes Oficiais) */
+    .turma-section {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 8% 18%, rgba(230, 0, 103, 0.08) 0%, transparent 28%),
+        radial-gradient(circle at 92% 22%, rgba(255, 196, 0, 0.15) 0%, transparent 30%),
+        radial-gradient(circle at 50% 95%, rgba(0, 136, 204, 0.09) 0%, transparent 34%),
+        var(--bg-main);
+    }
+
+    .mascot-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      background-color: var(--white);
+      border-radius: 30px;
+      padding: 2.25rem 1.75rem 1.75rem;
+      border: 3px solid #f0e8e1;
+      box-shadow: 0 14px 32px rgba(43, 75, 124, 0.11);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.25s ease;
+    }
+
+    .mascot-card::after {
+      content: "";
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 0;
+      height: 7px;
+      border-radius: 999px 999px 0 0;
+      background-color: var(--mascot-accent, var(--pink));
+      opacity: 0.9;
+    }
+
+    .mascot-card--babi {
+      --mascot-accent: var(--pink);
+      --mascot-halo: rgba(230, 0, 103, 0.14);
+      --mascot-ring: rgba(230, 0, 103, 0.35);
+    }
+
+    .mascot-card--bibi {
+      --mascot-accent: var(--yellow);
+      --mascot-halo: rgba(255, 196, 0, 0.22);
+      --mascot-ring: rgba(255, 196, 0, 0.55);
+    }
+
+    .mascot-card--bob {
+      --mascot-accent: var(--blue);
+      --mascot-halo: rgba(0, 136, 204, 0.14);
+      --mascot-ring: rgba(0, 136, 204, 0.38);
+    }
+
+    .mascot-card:hover,
+    .mascot-card:focus-visible {
+      transform: translateY(-10px);
+      border-color: var(--mascot-accent);
+      box-shadow: 0 24px 44px rgba(43, 75, 124, 0.18);
+      outline: none;
+    }
+
+    .mascot-speech {
+      position: relative;
+      max-width: 100%;
+      width: 100%;
+      background-color: var(--bg-main);
+      color: var(--navy);
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.3;
+      padding: 0.55rem 1rem;
+      border-radius: 18px;
+      border: 2px dashed var(--mascot-ring);
+      margin-bottom: 1.15rem;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+    }
+
+    .mascot-speech::after {
+      content: "";
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 14px;
+      height: 14px;
+      background-color: var(--bg-main);
+      border-right: 2px dashed var(--mascot-ring);
+      border-bottom: 2px dashed var(--mascot-ring);
+    }
+
+    .mascot-speech.is-popping {
+      animation: speechPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes speechPop {
+      0% {
+        transform: scale(0.88);
+      }
+
+      60% {
+        transform: scale(1.06);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .mascot-stage {
+      position: relative;
+      width: 210px;
+      height: 215px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .mascot-halo {
+      position: absolute;
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background-color: var(--mascot-halo);
+      border: 3px dashed var(--mascot-ring);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mascot-card:hover .mascot-halo {
+      transform: scale(1.07) rotate(6deg);
+    }
+
+    .mascot-img {
+      position: relative;
+      z-index: 2;
+      max-height: 210px;
+      max-width: 195px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 16px rgba(43, 75, 124, 0.18));
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .mascot-img--bibi {
+      max-height: 185px;
+      animation: mascotFloat 3.6s ease-in-out infinite;
+    }
+
+    .mascot-card--babi:hover .mascot-img {
+      transform: translateY(-8px) rotate(-3deg) scale(1.05);
+    }
+
+    .mascot-card--bibi:hover .mascot-img {
+      animation-play-state: paused;
+      transform: translateY(-12px) rotate(4deg) scale(1.07);
+    }
+
+    .mascot-card--bob:hover .mascot-img {
+      transform: translateY(-10px) rotate(3deg) scale(1.06);
+    }
+
+    @keyframes mascotFloat {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(-2deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(3deg);
+      }
+    }
+
+    .mascot-role-badge {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .mascot-name {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.75rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .mascot-bio {
+      font-size: 0.97rem;
+      color: rgba(43, 75, 124, 0.82);
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .mascot-tap-hint {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--navy);
+      opacity: 0.65;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .mascot-card:hover .mascot-tap-hint {
+      opacity: 1;
+      color: var(--pink);
     }
 
     .service-topic {
@@ -707,6 +953,14 @@
       transform: scale(1.08);
     }
 
+    @media (min-width: 992px) and (max-width: 1399.98px) {
+      .navbar-nav .nav-link {
+        font-size: 0.94rem;
+        padding-left: 0.45rem;
+        padding-right: 0.45rem;
+      }
+    }
+
     @media (max-width: 991.98px) {
       .hero-section {
         min-height: auto;
@@ -806,6 +1060,26 @@
         bottom: -8px;
       }
 
+      .service-bibi-float {
+        width: 82px;
+        top: -32px;
+        right: -8px;
+      }
+
+      .contact-card-wrapper {
+        margin-top: 3.5rem;
+      }
+
+      .contact-mascot-bob {
+        width: 112px;
+        top: -92px;
+        right: 18px;
+      }
+
+      .contact-mascot-bubble {
+        display: none;
+      }
+
       .whatsapp-float-wrapper {
         bottom: 16px;
         right: 16px;
@@ -823,9 +1097,68 @@
     }
 
     /* Formulário de Contato */
+    .contact-section {
+      position: relative;
+      background:
+        radial-gradient(circle at 10% 85%, rgba(0, 136, 204, 0.08) 0%, transparent 30%),
+        radial-gradient(circle at 90% 18%, rgba(255, 196, 0, 0.14) 0%, transparent 28%),
+        var(--white);
+    }
+
+    .contact-card-wrapper {
+      position: relative;
+      margin-top: 5rem;
+    }
+
+    .contact-mascot-bob {
+      position: absolute;
+      top: -124px;
+      right: 36px;
+      width: 148px;
+      height: auto;
+      z-index: 1;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 16px rgba(43, 75, 124, 0.16));
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .contact-card-wrapper:hover .contact-mascot-bob {
+      transform: translateY(-8px) rotate(-3deg);
+    }
+
+    .contact-mascot-bubble {
+      position: absolute;
+      top: -92px;
+      right: 194px;
+      z-index: 4;
+      background-color: var(--yellow);
+      color: var(--navy);
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: 0.96rem;
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 20px rgba(43, 75, 124, 0.14);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .contact-mascot-bubble::after {
+      content: "";
+      position: absolute;
+      right: -7px;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+      width: 14px;
+      height: 14px;
+      background-color: var(--yellow);
+    }
+
     .contact-card {
+      position: relative;
+      z-index: 2;
       border-radius: 36px;
-      border: 4px solid var(--white);
+      border: 3px solid #f0e8e1;
       border-top: 10px solid var(--pink);
       box-shadow: 0 20px 45px rgba(43, 75, 124, 0.14);
     }
@@ -928,7 +1261,7 @@
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="menuNav">
-          <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
+          <ul class="navbar-nav ms-auto gap-1 gap-xl-2 align-items-lg-center">
             <li class="nav-item">
               <a class="nav-link nav-link-home" href="/" title="Voltar para todas as empresas do Grupo Colorê">
                 <i class="bi bi-house-door-fill me-1"></i>Grupo Colorê
@@ -936,6 +1269,7 @@
             </li>
             <li class="nav-item"><a class="nav-link" href="#inicio">Nosso Mundo</a></li>
             <li class="nav-item"><a class="nav-link" href="#sobre">Por Trás da Diversão</a></li>
+            <li class="nav-item"><a class="nav-link" href="#turma">Nossa Turma</a></li>
             <li class="nav-item"><a class="nav-link" href="#servicos">Nosso Jeito de Brincar</a></li>
             <li class="nav-item"><a class="nav-link" href="#galeria">Mundo Colorê</a></li>
             <li class="nav-item">
@@ -1073,8 +1407,90 @@
       </div>
     </section>
 
+    <!-- 3.5) Seção Conheça a Turma Colorê (Mascotes) -->
+    <section id="turma" class="py-5 turma-section">
+      <div class="container py-5">
+        <div class="text-center mb-5 reveal">
+          <span class="badge bg-yellow text-navy rounded-pill px-3 py-2 mb-2 shadow-sm">
+            <i class="bi bi-hearts text-pink me-1"></i>Mascotes Oficiais
+          </span>
+          <h2 class="display-6 text-navy">Conheça a <span class="text-pink">Turma</span> <span
+              class="text-blue">Colorê</span></h2>
+          <p class="text-muted fs-5 mb-0">Babi, Bibi e Bob levam criatividade, leveza e energia boa para cada festa!</p>
+        </div>
+
+        <div class="row g-4 justify-content-center align-items-stretch reveal">
+          <!-- Mascote 1: Babi -->
+          <div class="col-md-6 col-lg-4 d-flex">
+            <article class="mascot-card mascot-card--babi w-100" role="button" tabindex="0"
+              aria-label="Ouvir uma frase da mascote Babi"
+              data-quotes="Vamos pintar sorrisos e soltar a imaginação?|Mais cor e glitter nessa festa, por favor!|Qual desenho você escolhe na maquiagem artística?">
+              <div class="mascot-speech" aria-live="polite">Vamos pintar sorrisos e soltar a imaginação?</div>
+              <div class="mascot-stage">
+                <span class="mascot-halo" aria-hidden="true"></span>
+                <img src="../imgs/fotos/colore/mascote-babi.png"
+                  alt="Mascote Babi da Colorê usando macacão rosa e segurando um pincel" class="mascot-img"
+                  loading="lazy">
+              </div>
+              <span class="mascot-role-badge bg-pink text-white">Arte &amp; Criatividade</span>
+              <h3 class="mascot-name text-pink">Babi</h3>
+              <p class="mascot-bio">
+                Apaixonada por pincéis, cores vibrantes e oficinas criativas — transforma cada rostinho e cada momento
+                em pura arte!
+              </p>
+              <span class="mascot-tap-hint"><i class="bi bi-chat-heart-fill me-1"></i>Clique para ouvir a Babi</span>
+            </article>
+          </div>
+
+          <!-- Mascote 2: Bibi -->
+          <div class="col-md-6 col-lg-4 d-flex">
+            <article class="mascot-card mascot-card--bibi w-100" role="button" tabindex="0"
+              aria-label="Ouvir uma frase da mascote Bibi"
+              data-quotes="Onde tem festa e cor, eu chego voando!|Espalhando brilho e leveza em cada sorriso!|Quem aí ama esculturas de balões bem coloridas?">
+              <div class="mascot-speech" aria-live="polite">Onde tem festa e cor, eu chego voando!</div>
+              <div class="mascot-stage">
+                <span class="mascot-halo" aria-hidden="true"></span>
+                <img src="../imgs/fotos/colore/mascote-bibi.png"
+                  alt="Mascote Bibi da Colorê, borboleta rosa e amarela com uniforme da Colorê"
+                  class="mascot-img mascot-img--bibi" loading="lazy">
+              </div>
+              <span class="mascot-role-badge bg-yellow text-navy">Magia &amp; Leveza</span>
+              <h3 class="mascot-name text-navy">Bibi</h3>
+              <p class="mascot-bio">
+                A borboleta mais animada da turma! Leva alegria contagiante, balões divertidos e encantamento para todos
+                os pequenos.
+              </p>
+              <span class="mascot-tap-hint"><i class="bi bi-chat-heart-fill me-1"></i>Clique para ouvir a Bibi</span>
+            </article>
+          </div>
+
+          <!-- Mascote 3: Bob -->
+          <div class="col-md-6 col-lg-4 d-flex">
+            <article class="mascot-card mascot-card--bob w-100" role="button" tabindex="0"
+              aria-label="Ouvir uma frase do mascote Bob"
+              data-quotes="Quem topa uma gincana cheia de risadas?|Energia lá em cima! Bora brincar no gramado?|Atenção, turma: hora da caça ao tesouro e da pinhata!">
+              <div class="mascot-speech" aria-live="polite">Quem topa uma gincana cheia de risadas?</div>
+              <div class="mascot-stage">
+                <span class="mascot-halo" aria-hidden="true"></span>
+                <img src="../imgs/fotos/colore/mascote-bob.png"
+                  alt="Mascote Bob da Colorê, dinossauro verde usando camiseta da Colorê" class="mascot-img"
+                  loading="lazy">
+              </div>
+              <span class="mascot-role-badge bg-blue text-white">Aventura &amp; Gincanas</span>
+              <h3 class="mascot-name text-blue">Bob</h3>
+              <p class="mascot-bio">
+                O dinossauro campeão em energia boa! Adora cabo de guerra, caça ao tesouro, pinhata e muitas risadas em
+                equipe.
+              </p>
+              <span class="mascot-tap-hint"><i class="bi bi-chat-heart-fill me-1"></i>Clique para ouvir o Bob</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 4) Card Principal de Serviços por Tópico -->
-    <section id="servicos" class="py-5 bg-cream">
+    <section id="servicos" class="py-5 bg-white">
       <div class="container py-5">
         <div class="text-center mb-5 reveal">
           <span class="badge bg-pink text-white rounded-pill px-3 py-2 mb-2">Nosso Jeito de Brincar</span>
@@ -1084,83 +1500,95 @@
 
         <div class="row justify-content-center reveal">
           <div class="col-lg-10">
-            <div class="card service-main-card overflow-hidden bg-white">
-              <div class="card-header bg-blue text-white p-4 text-center border-0">
-                <h3 class="fw-bold mb-1 fs-2"></i>O que fazemos por você</h3>
-              </div>
-              <div class="card-body p-4 p-md-5">
-                <div class="row g-4">
-                  <!-- Tópico 1 -->
-                  <div class="col-md-6">
-                    <article class="service-topic p-4 h-100">
-                      <h4 class="fw-bold h4 text-blue mb-3 d-flex align-items-center">
-                        <img src="../icons/brincadeira.png" alt="" width="24" height="24"
-                          class="me-2 object-fit-contain" onerror="this.style.border='1px solid red'" />
-                        Recreação &amp; Brincadeiras
-                      </h4>
-                      <ul class="list-unstyled mb-0 service-list">
-                        <li><i class="bi bi-check-circle-fill text-yellow me-2"></i>Gincanas e Circuitos Divertidos</li>
-                        <li><i class="bi bi-check-circle-fill text-yellow me-2"></i>Caça ao Tesouro Personalizada</li>
-                        <li><i class="bi bi-check-circle-fill text-yellow me-2"></i>Oficinas Criativas</li>
-                      </ul>
-                    </article>
-                  </div>
+            <div class="service-card-wrapper">
+              <img src="../imgs/fotos/colore/mascote-bibi.png" alt="" aria-hidden="true" class="service-bibi-float"
+                loading="lazy">
+              <div class="card service-main-card overflow-hidden bg-white">
+                <div class="card-header bg-blue text-white p-4 text-center border-0">
+                  <h3 class="fw-bold mb-1 fs-2">O que fazemos por você</h3>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                  <div class="row g-4">
+                    <!-- Tópico 1 -->
+                    <div class="col-md-6">
+                      <article class="service-topic p-4 h-100">
+                        <h4 class="fw-bold h4 text-blue mb-3 d-flex align-items-center">
+                          <img src="../icons/brincadeira.png" alt="" width="24" height="24"
+                            class="me-2 object-fit-contain" onerror="this.style.border='1px solid red'" />
+                          Recreação &amp; Brincadeiras
+                        </h4>
+                        <ul class="list-unstyled mb-0 service-list">
+                          <li><i class="bi bi-check-circle-fill text-yellow me-2"></i>Gincanas e Circuitos Divertidos</li>
+                          <li><i class="bi bi-check-circle-fill text-yellow me-2"></i>Caça ao Tesouro Personalizada</li>
+                          <li><i class="bi bi-check-circle-fill text-yellow me-2"></i>Oficinas Criativas</li>
+                        </ul>
+                      </article>
+                    </div>
 
-                  <!-- Tópico 2 -->
-                  <div class="col-md-6">
-                    <article class="service-topic p-4 h-100">
-                      <h4 class="fw-bold h4 text-pink mb-3 d-flex align-items-center">
-                        <img src="../icons/cachorrinho.png" alt="" width="24" height="24"
-                          class="me-2 object-fit-contain" onerror="this.style.border='1px solid red'" />
-                        Escultura de Balões
-                      </h4>
-                      <ul class="list-unstyled mb-0 service-list">
-                        <li><i class="bi bi-check-circle-fill text-yellow me-2"></i>Formas Divertidas</li>
-                        <li><i class="bi bi-check-circle-fill text-yellow me-2"></i>Muita Cor e Criatividade</li>
-                        <li><i class="bi bi-check-circle-fill text-yellow me-2"></i>As crianças amam!</li>
-                      </ul>
-                    </article>
-                  </div>
+                    <!-- Tópico 2 -->
+                    <div class="col-md-6">
+                      <article class="service-topic p-4 h-100">
+                        <h4 class="fw-bold h4 text-pink mb-3 d-flex align-items-center">
+                          <img src="../icons/cachorrinho.png" alt="" width="24" height="24"
+                            class="me-2 object-fit-contain" onerror="this.style.border='1px solid red'" />
+                          Escultura de Balões
+                        </h4>
+                        <ul class="list-unstyled mb-0 service-list">
+                          <li><i class="bi bi-check-circle-fill text-yellow me-2"></i>Formas Divertidas</li>
+                          <li><i class="bi bi-check-circle-fill text-yellow me-2"></i>Muita Cor e Criatividade</li>
+                          <li><i class="bi bi-check-circle-fill text-yellow me-2"></i>As crianças amam!</li>
+                        </ul>
+                      </article>
+                    </div>
 
-                  <!-- Tópico 3 -->
-                  <div class="col-md-6">
-                    <article class="service-topic p-4 h-100">
-                      <h4 class="fw-bold h4 text-yellow mb-3 d-flex align-items-center">
-                        <img src="../icons/paletaazul.png" alt="" width="24" height="24" class="me-2 object-fit-contain"
-                          onerror="this.style.border='1px solid red'" />
-                        Maquiagem Artistica
-                      </h4>
-                      <ul class="list-unstyled mb-0 service-list">
-                        <li><i class="bi bi-check-circle-fill text-pink me-2"></i>Pinturas Coloridas e Criativas</li>
-                        <li><i class="bi bi-check-circle-fill text-pink me-2"></i>Desenhos e Personagens</li>
-                        <li><i class="bi bi-check-circle-fill text-pink me-2"></i>Acabamento com muitos detalhes e
-                          glitter</li>
-                      </ul>
-                    </article>
-                  </div>
+                    <!-- Tópico 3 -->
+                    <div class="col-md-6">
+                      <article class="service-topic p-4 h-100">
+                        <h4 class="fw-bold h4 text-yellow mb-3 d-flex align-items-center">
+                          <img src="../icons/paletaazul.png" alt="" width="24" height="24" class="me-2 object-fit-contain"
+                            onerror="this.style.border='1px solid red'" />
+                          Maquiagem Artistica
+                        </h4>
+                        <ul class="list-unstyled mb-0 service-list">
+                          <li><i class="bi bi-check-circle-fill text-pink me-2"></i>Pinturas Coloridas e Criativas</li>
+                          <li><i class="bi bi-check-circle-fill text-pink me-2"></i>Desenhos e Personagens</li>
+                          <li><i class="bi bi-check-circle-fill text-pink me-2"></i>Acabamento com muitos detalhes e
+                            glitter</li>
+                        </ul>
+                      </article>
+                    </div>
 
-                  <!-- Tópico 4 -->
-                  <div class="col-md-6">
-                    <article class="service-topic p-4 h-100">
-                      <h4 class="fw-bold h4 text-blue mb-3 d-flex align-items-center">
-                        <img src="../icons/pinhatas.png" alt="" width="24" height="24" class="me-2 object-fit-contain"
-                          onerror="this.style.border='1px solid red'" />
-                        Pinhatas &amp; Muito mais!!!
-                      </h4>
-                      <ul class="list-unstyled mb-0 service-list">
-                        <li><i class="bi bi-check-circle-fill text-blue me-2"></i>Pinhatas Personalizadas</li>
-                        <li><i class="bi bi-check-circle-fill text-blue me-2"></i>Spa especial para meninas</li>
-                        <li><i class="bi bi-check-circle-fill text-blue me-2"></i>Organização e apoio do início ao fim
-                        </li>
-                      </ul>
-                    </article>
+                    <!-- Tópico 4 -->
+                    <div class="col-md-6">
+                      <article class="service-topic p-4 h-100">
+                        <h4 class="fw-bold h4 text-blue mb-3 d-flex align-items-center">
+                          <img src="../icons/pinhatas.png" alt="" width="24" height="24" class="me-2 object-fit-contain"
+                            onerror="this.style.border='1px solid red'" />
+                          Pinhatas &amp; Muito mais!!!
+                        </h4>
+                        <ul class="list-unstyled mb-0 service-list">
+                          <li><i class="bi bi-check-circle-fill text-blue me-2"></i>Pinhatas Personalizadas</li>
+                          <li><i class="bi bi-check-circle-fill text-blue me-2"></i>Spa especial para meninas</li>
+                          <li><i class="bi bi-check-circle-fill text-blue me-2"></i>Organização e apoio do início ao fim
+                          </li>
+                        </ul>
+                      </article>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div class="card-footer bg-cream p-4 text-center border-0">
-                <a href="#contato" class="btn btn-fun btn-pink btn-lg rounded-pill px-5">
-                  Quero meu orçamento!
-                </a>
+                <div class="card-footer bg-cream p-4 border-0">
+                  <div
+                    class="service-footer-cta d-flex flex-column flex-md-row align-items-center justify-content-center gap-3">
+                    <img src="../imgs/fotos/colore/mascote-babi.png" alt="" aria-hidden="true"
+                      class="service-footer-mascot" loading="lazy">
+                    <div class="text-center text-md-start">
+                      <p class="mb-2 fw-bold subtitle-font text-navy">A Babi já preparou as cores! Vamos montar sua festa?</p>
+                      <a href="#contato" class="btn btn-fun btn-pink btn-lg rounded-pill px-5">
+                        Quero meu orçamento!
+                      </a>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1169,7 +1597,7 @@
     </section>
 
     <!-- 5) Seção Galeria com Moldura Ondulada -->
-    <section id="galeria" class="py-5 bg-white">
+    <section id="galeria" class="py-5 bg-cream">
       <div class="container py-5">
         <div class="text-center mb-5 reveal">
           <span class="badge bg-yellow text-navy rounded-pill px-3 py-2 mb-2">Nossos Momentos</span>
@@ -1279,11 +1707,15 @@
     </section>
 
     <!-- 6) Seção Contato com Campos Solicitados -->
-    <section id="contato" class="py-5 bg-cream">
+    <section id="contato" class="py-5 contact-section">
       <div class="container py-5">
         <div class="row justify-content-center reveal">
           <div class="col-lg-8">
-            <div class="p-4 p-md-5 bg-white contact-card">
+            <div class="contact-card-wrapper">
+              <span class="contact-mascot-bubble" aria-hidden="true">Bora fazer uma festa inesquecível?</span>
+              <img src="../imgs/fotos/colore/mascote-bob.png" alt="" aria-hidden="true" class="contact-mascot-bob"
+                loading="lazy">
+              <div class="p-4 p-md-5 bg-white contact-card">
               <div class="text-center mb-4">
                 <span class="badge bg-blue text-white rounded-pill px-3 py-2 mb-2">Fale Conosco</span>
                 <h2 class="display-6 text-navy">Vamos planejar sua <span class="text-pink">festa?</span></h2>
@@ -1352,6 +1784,7 @@
                 <a href="#" id="whatsappFallbackLink" target="_blank" rel="noopener noreferrer"
                   class="alert-link text-decoration-underline">clique aqui para enviar</a>.
               </div>
+            </div>
             </div>
           </div>
         </div>
@@ -1612,6 +2045,32 @@
 
       requestAnimationFrame(animatePlane);
     }
+
+    // 6) Interatividade dos Mascotes da Turma Colorê (troca de falas ao clicar/teclar)
+    const mascotCards = document.querySelectorAll('.mascot-card[data-quotes]');
+    mascotCards.forEach(card => {
+      const quotes = (card.dataset.quotes || '').split('|').filter(Boolean);
+      const speechEl = card.querySelector('.mascot-speech');
+      if (!quotes.length || !speechEl) return;
+
+      let quoteIdx = 0;
+
+      function nextQuote() {
+        quoteIdx = (quoteIdx + 1) % quotes.length;
+        speechEl.textContent = quotes[quoteIdx];
+        speechEl.classList.remove('is-popping');
+        void speechEl.offsetWidth;
+        speechEl.classList.add('is-popping');
+      }
+
+      card.addEventListener('click', nextQuote);
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          nextQuote();
+        }
+      });
+    });
   </script>
 </body>
 
