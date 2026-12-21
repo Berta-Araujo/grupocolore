@@ -4,8 +4,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KFFZDDHB');</script>
+  <!-- End Google Tag Manager -->
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H39E0EH0LX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-H39E0EH0LX');
+  </script>
   <title>Colorê | Recreação Infantil e Festas em Presidente Prudente</title>
-  <meta name="description" content="Recreação infantil, oficinas criativas, gincanas, maquiagem artística e mascotes para festas e eventos em Presidente Prudente e região. Grupo Colorê.">
+  <meta name="description" content="Recreação infantil, oficinas criativas, gincanas, maquiagem artística, pinhatas, spa infantil e mascotes em Presidente Prudente e região. Grupo Colorê.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#0088cc">
   <meta name="geo.region" content="BR-SP">
@@ -80,6 +95,8 @@
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Recreação Infantil e Brincadeiras Lúdicas" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Oficinas Criativas para Festas Infantis" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Maquiagem Artística Infantil" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pinhatas Personalizadas e Escultura de Balões" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Spa Infantil para Meninas" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mascotes Exclusivos Babi, Bibi e Bob" } }
           ]
         },
@@ -284,8 +301,8 @@
       color: var(--pink);
     }
 
-    .navbar-nav .nav-link:hover,
-    .navbar-nav .nav-link.active {
+    .navbar-nav .nav-link:not(.btn-pink):hover,
+    .navbar-nav .nav-link:not(.btn-pink).active {
       color: var(--pink);
       transform: translateY(-1px);
     }
@@ -302,16 +319,32 @@
       transform: translateY(-4px) scale(1.03);
     }
 
-    .btn-pink {
+    .btn-pink,
+    .btn-pink.active,
+    .btn-pink:active,
+    .btn-pink:focus-visible,
+    .navbar-nav .nav-link.btn-pink,
+    .navbar-nav .nav-link.btn-pink.active {
+      --bs-btn-bg: var(--pink);
+      --bs-btn-color: var(--white);
+      --bs-btn-hover-bg: var(--pink-hover);
+      --bs-btn-hover-color: var(--white);
+      --bs-btn-active-bg: var(--pink);
+      --bs-btn-active-color: var(--white);
+      --bs-btn-active-border-color: transparent;
       background-color: var(--pink);
       color: var(--white);
       box-shadow: 0 6px 0 #a8004b;
     }
 
-    .btn-pink:hover {
+    .btn-pink:hover,
+    .btn-pink.active:hover,
+    .navbar-nav .nav-link.btn-pink:hover,
+    .navbar-nav .nav-link.btn-pink.active:hover {
       background-color: var(--pink-hover);
       color: var(--white);
       box-shadow: 0 9px 0 #a8004b;
+      transform: translateY(-4px) scale(1.03);
     }
 
     .btn-blue {
@@ -1141,6 +1174,7 @@
       .polaroid-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 22px;
+        align-items: start;
       }
 
       .polaroid-card.featured-portrait {
@@ -1289,6 +1323,17 @@
       transform: translateY(-8px) rotate(-3deg);
     }
 
+    .contact-mascot-bob.is-alerting {
+      animation: bobAlertBounce 0.55s ease;
+    }
+
+    @keyframes bobAlertBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-10px) rotate(-5deg); }
+      55% { transform: translateY(-4px) rotate(4deg); }
+      80% { transform: translateY(-8px) rotate(-2deg); }
+    }
+
     .contact-mascot-bubble {
       position: absolute;
       top: -92px;
@@ -1299,11 +1344,14 @@
       font-family: 'Baloo 2', cursive;
       font-weight: 800;
       font-size: 0.96rem;
+      line-height: 1.25;
       padding: 0.5rem 1.05rem;
       border-radius: 999px;
+      max-width: calc(100% - 215px);
+      text-align: center;
       box-shadow: 0 10px 20px rgba(43, 75, 124, 0.14);
-      white-space: nowrap;
       pointer-events: none;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
     }
 
     .contact-mascot-bubble::after {
@@ -1315,6 +1363,115 @@
       width: 14px;
       height: 14px;
       background-color: var(--yellow);
+      transition: background-color 0.25s ease;
+    }
+
+    .contact-mascot-bubble.is-alert {
+      background-color: var(--pink);
+      color: var(--white);
+      border-radius: 20px;
+      animation: bobBubblePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .contact-mascot-bubble.is-alert::after {
+      background-color: var(--pink);
+    }
+
+    .contact-mascot-bubble.is-ready {
+      background-color: var(--blue);
+      color: var(--white);
+      animation: bobBubblePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .contact-mascot-bubble.is-ready::after {
+      background-color: var(--blue);
+    }
+
+    @keyframes bobBubblePop {
+      0% { transform: scale(0.92) translateY(4px); }
+      60% { transform: scale(1.04) translateY(-2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .form-control.is-invalid-bob {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 0.22rem rgba(230, 0, 103, 0.15);
+    }
+
+    .bob-field-hint {
+      display: none;
+      margin-top: 6px;
+      padding-left: 14px;
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.25;
+      color: var(--pink);
+    }
+
+    .bob-field-hint.is-visible {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      animation: bobBubblePop 0.28s ease;
+    }
+
+    .bob-inline-alert {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      border-radius: 20px;
+      background-color: #fff2f8;
+      border: 2px dashed var(--pink);
+      color: var(--navy);
+      box-shadow: 0 10px 22px rgba(230, 0, 103, 0.1);
+      animation: bobBubblePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .bob-inline-alert.is-ready {
+      background-color: #edf8ff;
+      border-color: var(--blue);
+      box-shadow: 0 10px 22px rgba(0, 136, 204, 0.1);
+    }
+
+    .bob-inline-avatar {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: var(--yellow);
+      border: 2px solid var(--white);
+      box-shadow: 0 4px 10px rgba(43, 75, 124, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .bob-inline-avatar img {
+      width: 40px;
+      height: auto;
+      transform: translateY(4px);
+    }
+
+    .bob-inline-copy {
+      font-family: 'Baloo 2', cursive;
+      font-size: 0.96rem;
+      line-height: 1.3;
+    }
+
+    .bob-inline-name {
+      display: inline-block;
+      margin-right: 4px;
+      color: var(--pink);
+      font-weight: 800;
+    }
+
+    .bob-inline-alert.is-ready .bob-inline-name {
+      color: var(--blue);
     }
 
     .contact-card {
@@ -1414,6 +1571,18 @@
       .contact-mascot-bubble {
         display: none;
       }
+
+      .contact-mascot-bubble.is-alert,
+      .contact-mascot-bubble.is-ready {
+        display: block;
+        left: 8px;
+        right: 192px;
+        max-width: none;
+        top: -92px;
+        font-size: 0.86rem;
+        padding: 0.48rem 0.9rem;
+        border-radius: 18px;
+      }
     }
 
     @media (max-width: 575.98px) {
@@ -1422,13 +1591,22 @@
       }
 
       .contact-card-wrapper {
-        margin-top: 3.5rem;
+        margin-top: 4.25rem;
       }
 
       .contact-mascot-bob {
         width: 112px;
         top: -92px;
         right: 18px;
+      }
+
+      .contact-mascot-bubble.is-alert,
+      .contact-mascot-bubble.is-ready {
+        left: 6px;
+        right: 136px;
+        top: -78px;
+        font-size: 0.78rem;
+        padding: 0.42rem 0.78rem;
       }
     }
 
@@ -1457,6 +1635,10 @@
 </head>
 
 <body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KFFZDDHB"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
   <!-- 1) Navegação Fixa -->
   <header>
@@ -1810,7 +1992,7 @@
       <div class="container py-5">
         <div class="text-center mb-5 reveal">
           <span class="badge bg-yellow text-navy rounded-pill px-3 py-2 mb-2">Nossos Momentos</span>
-          <h2 class="display-6 text-navy">Galeria <span class="text-pink">Amo Colorê</span></h2>
+          <h2 class="display-6 text-navy">Galeria <span class="text-pink">Mundo Colorê</span></h2>
           <p class="text-muted fs-5">Espie alguns sorrisos e brincadeiras que já rolou por aqui!</p>
         </div>
 
@@ -1821,7 +2003,7 @@
             <span class="washi-tape tape-pink" aria-hidden="true"></span>
             <div class="polaroid-photo-wrap">
               <img src="../imgs/fotos/colore/WhatsApp%20Image%202026-12-17%20at%2010.40.41%20(2).jpeg"
-                alt="Menino vestido de astronauta se divertindo na gincana com a equipe Colorê" loading="lazy">
+                alt="Menino vestido de astronauta se divertindo na gincana com a equipe Colorê" loading="lazy" decoding="async">
               <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
             </div>
             <p class="polaroid-caption">Energia total na gincana! 🚀</p>
@@ -1833,7 +2015,7 @@
             <span class="washi-tape tape-blue" aria-hidden="true"></span>
             <div class="polaroid-photo-wrap">
               <img src="../imgs/fotos/colore/WhatsApp%20Image%202026-12-17%20at%2013.00.46.jpeg"
-                alt="Menina sorrindo com pintura facial azul brilhante de flocos de neve" loading="lazy">
+                alt="Menina sorrindo com pintura facial azul brilhante de flocos de neve" loading="lazy" decoding="async">
               <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
             </div>
             <p class="polaroid-caption">Pintura facial cheia de brilho ❄️</p>
@@ -1846,7 +2028,7 @@
             <div class="polaroid-photo-wrap">
               <img src="../imgs/fotos/colore/WhatsApp%20Image%202026-12-17%20at%2010.40.41%20(3).jpeg"
                 alt="Aniversariante astronauta pronto para a pinhata de planeta com as crianças sentadas"
-                loading="lazy">
+                loading="lazy" decoding="async">
               <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
             </div>
             <p class="polaroid-caption">Hora da pinhata! 🪐</p>
@@ -1858,7 +2040,7 @@
             <span class="washi-tape tape-blue" aria-hidden="true"></span>
             <div class="polaroid-photo-wrap">
               <img src="../imgs/fotos/colore/WhatsApp%20Image%202026-12-17%20at%2010.40.41.jpeg"
-                alt="Crianças correndo livres pelo gramado em brincadeira ao ar livre" loading="lazy">
+                alt="Crianças correndo livres pelo gramado em brincadeira ao ar livre" loading="lazy" decoding="async">
               <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
             </div>
             <p class="polaroid-caption">Brincadeiras ao ar livre 🌿</p>
@@ -1870,46 +2052,131 @@
             <span class="washi-tape tape-pink" aria-hidden="true"></span>
             <div class="polaroid-photo-wrap">
               <img src="../imgs/fotos/colore/WhatsApp%20Image%202026-12-17%20at%2010.40.40%20(1).jpeg"
-                alt="Crianças puxando a corda juntas no cabo de guerra" loading="lazy">
+                alt="Crianças puxando a corda juntas no cabo de guerra" loading="lazy" decoding="async">
               <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
             </div>
             <p class="polaroid-caption">Força em equipe! 🎉</p>
           </button>
 
-          <!-- Foto 6 (Paisagem) -->
-          <button type="button" class="polaroid-card tilt-left" data-gallery-index="5"
+          <!-- Foto 6 (Destaque Retrato Vertical — Pinhata Coruja) -->
+          <button type="button" class="polaroid-card tilt-soft featured-portrait" data-gallery-index="5"
+            aria-label="Ampliar foto: Pinhata personalizada de coruja">
+            <span class="washi-tape tape-yellow" aria-hidden="true"></span>
+            <div class="polaroid-photo-wrap">
+              <img src="../imgs/fotos/colore/WhatsApp%20Image%202026-12-21%20at%2018.06.28.jpeg"
+                alt="Menina fantasiada de bruxinha sorrindo e segurando uma pinhata personalizada de coruja branca" loading="lazy" decoding="async">
+              <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <p class="polaroid-caption">Pinhata mágica de coruja! 🦉</p>
+          </button>
+
+          <!-- Foto 7 (Paisagem — Pintura Borboleta) -->
+          <button type="button" class="polaroid-card tilt-right" data-gallery-index="6"
+            aria-label="Ampliar foto: Pintura facial de borboleta colorida">
+            <span class="washi-tape tape-pink" aria-hidden="true"></span>
+            <div class="polaroid-photo-wrap">
+              <img src="../imgs/fotos/colore/WhatsApp%20Image%202026-12-21%20at%2018.05.22.jpeg"
+                alt="Menina sorrindo com pintura facial de borboleta amarela e rosa com pedrinha" loading="lazy" decoding="async">
+              <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <p class="polaroid-caption">Pintura facial de borboleta 🦋</p>
+          </button>
+
+          <!-- Foto 8 (Paisagem — Pintura Raposinha) -->
+          <button type="button" class="polaroid-card tilt-left" data-gallery-index="7"
+            aria-label="Ampliar foto: Pintura facial de raposinha">
+            <span class="washi-tape tape-blue" aria-hidden="true"></span>
+            <div class="polaroid-photo-wrap">
+              <img src="../imgs/fotos/colore/WhatsApp%20Image%202026-12-21%20at%2018.05.223.jpeg"
+                alt="Menina sorrindo com maquiagem artística de raposinha e laço rosa no rosto" loading="lazy" decoding="async">
+              <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <p class="polaroid-caption">Raposinha cheia de charme 🦊</p>
+          </button>
+
+          <!-- Foto 9 (Paisagem — Pintura Cachorrinho) -->
+          <button type="button" class="polaroid-card tilt-left" data-gallery-index="8"
+            aria-label="Ampliar foto: Pintura facial de cachorrinho">
+            <span class="washi-tape tape-yellow" aria-hidden="true"></span>
+            <div class="polaroid-photo-wrap">
+              <img src="../imgs/fotos/colore/WhatsApp%20Image%202026-12-21%20at%2018.07.01.jpeg"
+                alt="Menina sorrindo com capacete e pintura facial artística de cachorrinho fofo" loading="lazy" decoding="async">
+              <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <p class="polaroid-caption">Pintura de cachorrinho fofo 🐶</p>
+          </button>
+
+          <!-- Foto 10 (Pintura Unicórnio) -->
+          <button type="button" class="polaroid-card tilt-right" data-gallery-index="9"
+            aria-label="Ampliar foto: Pintura facial de unicórnio colorido">
+            <span class="washi-tape tape-pink" aria-hidden="true"></span>
+            <div class="polaroid-photo-wrap">
+              <img src="../imgs/fotos/colore/WhatsApp%20Image%202026-12-17%20at%2017.25.46.jpeg"
+                alt="Menina sorrindo com maquiagem artística de unicórnio colorido e florzinha"
+                style="object-position: center 22%;" loading="lazy" decoding="async">
+              <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <p class="polaroid-caption">Unicórnio mágico e colorido 🦄</p>
+          </button>
+
+          <!-- Foto 11 (Paisagem — Spa) -->
+          <button type="button" class="polaroid-card tilt-left" data-gallery-index="10"
             aria-label="Ampliar foto: Dia de spa colorido">
             <span class="washi-tape tape-yellow" aria-hidden="true"></span>
             <div class="polaroid-photo-wrap">
               <img src="../imgs/fotos/colore/WhatsApp%20Image%202026-12-17%20at%2011.04.54.jpeg"
-                alt="Meninas de roupão rosa sorrindo durante oficina de spa" loading="lazy">
+                alt="Meninas de roupão rosa sorrindo durante oficina de spa" loading="lazy" decoding="async">
               <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
             </div>
             <p class="polaroid-caption">Dia de spa das amigas 💖</p>
           </button>
 
-          <!-- Foto 7 (Paisagem) -->
-          <button type="button" class="polaroid-card tilt-right" data-gallery-index="6"
+          <!-- Foto 12 (Paisagem — Spa pepino) -->
+          <button type="button" class="polaroid-card tilt-right" data-gallery-index="11"
             aria-label="Ampliar foto: Momento relax com máscara facial">
             <span class="washi-tape tape-pink" aria-hidden="true"></span>
             <div class="polaroid-photo-wrap">
               <img src="../imgs/fotos/colore/WhatsApp%20Image%202026-12-17%20at%2011.04.54%20(1).jpeg"
-                alt="Menina relaxando com rodelas de pepino e máscara facial no spa infantil" loading="lazy">
+                alt="Menina relaxando com rodelas de pepino e máscara facial no spa infantil" loading="lazy" decoding="async">
               <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
             </div>
             <p class="polaroid-caption">Momento relax divertido 🥒</p>
           </button>
 
-          <!-- Foto 8 (Paisagem) -->
-          <button type="button" class="polaroid-card tilt-soft" data-gallery-index="7"
-            aria-label="Ampliar foto: Camarim infantil rosa">
+          <!-- Foto 13 (Destaque Retrato Vertical — Mesa de spa no jardim) -->
+          <button type="button" class="polaroid-card tilt-soft featured-portrait" data-gallery-index="12"
+            aria-label="Ampliar foto: Mesa completa de spa infantil no jardim">
             <span class="washi-tape tape-blue" aria-hidden="true"></span>
             <div class="polaroid-photo-wrap">
-              <img src="../imgs/fotos/colore/WhatsApp%20Image%202026-12-17%20at%2011.04.54%20(2).jpeg"
-                alt="Menina sorrindo diante de espelho camarim infantil cor-de-rosa" loading="lazy">
+              <img src="../imgs/fotos/colore/spa2.jpeg"
+                alt="Mesa de spa infantil ao ar livre no jardim com roupões rosa nas cadeirinhas e espelhos de nuvem" loading="lazy" decoding="async">
               <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
             </div>
-            <p class="polaroid-caption">Camarim cheio de charme 💄</p>
+            <p class="polaroid-caption">Spa infantil montado no jardim 🌸</p>
+          </button>
+
+          <!-- Foto 14 (Paisagem — Detalhes da mesa de spa) -->
+          <button type="button" class="polaroid-card tilt-right" data-gallery-index="13"
+            aria-label="Ampliar foto: Detalhes da mesa de spa infantil">
+            <span class="washi-tape tape-pink" aria-hidden="true"></span>
+            <div class="polaroid-photo-wrap">
+              <img src="../imgs/fotos/colore/spa.jpeg"
+                alt="Detalhes da mesa de spa infantil com faixas de laço, espelhos de nuvem, tigelinhas e escovinhas" loading="lazy" decoding="async">
+              <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <p class="polaroid-caption">Detalhes delicados do nosso spa ✨</p>
+          </button>
+
+          <!-- Foto 15 (Paisagem — Meninas no spa) -->
+          <button type="button" class="polaroid-card tilt-left" data-gallery-index="14"
+            aria-label="Ampliar foto: Meninas sorrindo no dia de spa infantil">
+            <span class="washi-tape tape-yellow" aria-hidden="true"></span>
+            <div class="polaroid-photo-wrap">
+              <img src="../imgs/fotos/colore/spa1.jpeg"
+                alt="Meninas de roupão rosa e tiaras de laço sorrindo com máscara facial durante o spa infantil" loading="lazy" decoding="async">
+              <span class="polaroid-zoom-badge" aria-hidden="true"><i class="bi bi-zoom-in"></i></span>
+            </div>
+            <p class="polaroid-caption">Alegria no dia de spa! 💕</p>
           </button>
         </div>
       </div>
@@ -1921,8 +2188,8 @@
         <div class="row justify-content-center reveal">
           <div class="col-lg-8">
             <div class="contact-card-wrapper">
-              <span class="contact-mascot-bubble" aria-hidden="true">Bora fazer uma festa inesquecível?</span>
-              <img src="../imgs/fotos/colore/mascote-bob.png" alt="" aria-hidden="true" class="contact-mascot-bob"
+              <span class="contact-mascot-bubble" id="bobContactBubble" role="status" aria-live="polite">Bora fazer uma festa inesquecível?</span>
+              <img src="../imgs/fotos/colore/mascote-bob.png" alt="" aria-hidden="true" class="contact-mascot-bob" id="bobContactMascot"
                 loading="lazy">
               <div class="p-4 p-md-5 bg-white contact-card">
               <div class="text-center mb-4">
@@ -1931,7 +2198,7 @@
                 <p class="text-muted">Preencha os dados abaixo para enviarmos o seu orçamento!</p>
               </div>
 
-              <form id="formContato">
+              <form id="formContato" novalidate>
                 <div class="row g-3">
                   <!-- Nome completo -->
                   <div class="col-12">
@@ -1939,7 +2206,8 @@
                       <i class="bi bi-person-fill text-blue me-1"></i>Nome completo *
                     </label>
                     <input type="text" class="form-control rounded-pill" id="nomeCompleto"
-                      placeholder="Digite seu nome completo" required>
+                      placeholder="Digite seu nome completo" aria-describedby="erro-nomeCompleto" required>
+                    <div class="bob-field-hint" id="erro-nomeCompleto" aria-live="polite"></div>
                   </div>
 
                   <!-- Data da comemoração -->
@@ -1947,7 +2215,9 @@
                     <label for="dataComemoracao" class="form-label fw-bold text-navy subtitle-font">
                       <i class="bi bi-calendar-event-fill text-pink me-1"></i>Data da comemoração *
                     </label>
-                    <input type="date" class="form-control rounded-pill" id="dataComemoracao" required>
+                    <input type="date" class="form-control rounded-pill" id="dataComemoracao"
+                      aria-describedby="erro-dataComemoracao" required>
+                    <div class="bob-field-hint" id="erro-dataComemoracao" aria-live="polite"></div>
                   </div>
 
                   <!-- Local da comemoração -->
@@ -1956,7 +2226,8 @@
                       <i class="bi bi-geo-alt-fill text-yellow me-1"></i>Local da comemoração *
                     </label>
                     <input type="text" class="form-control rounded-pill" id="localComemoracao"
-                      placeholder="Buffet, salão, casa, bairro..." required>
+                      placeholder="Buffet, salão, casa, bairro..." aria-describedby="erro-localComemoracao" required>
+                    <div class="bob-field-hint" id="erro-localComemoracao" aria-live="polite"></div>
                   </div>
 
                   <!-- Nome e idade da criança aniversariante (opcional) -->
@@ -1976,10 +2247,20 @@
                     </label>
                     <textarea class="form-control rounded-4" id="detalhes" rows="4"
                       placeholder="Número aproximado de crianças, tema desejado, oficinas ou qualquer ideia especial..."
-                      required></textarea>
+                      aria-describedby="erro-detalhes" required></textarea>
+                    <div class="bob-field-hint" id="erro-detalhes" aria-live="polite"></div>
                   </div>
 
                   <div class="col-12 text-center mt-4">
+                    <div id="bobInlineAlert" class="bob-inline-alert d-none" role="alert" aria-live="polite">
+                      <div class="bob-inline-avatar" aria-hidden="true">
+                        <img src="../imgs/fotos/colore/mascote-bob.png" alt="" loading="lazy">
+                      </div>
+                      <div class="bob-inline-copy">
+                        <strong class="bob-inline-name" id="bobInlineTitle">Bob avisa:</strong>
+                        <span id="bobInlineText"></span>
+                      </div>
+                    </div>
                     <button type="submit" class="btn btn-fun btn-pink btn-lg rounded-pill px-5">
                       <i class="bi bi-whatsapp me-2"></i>Enviar Pedido pelo WhatsApp
                     </button>
@@ -2036,7 +2317,7 @@
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content p-3 p-md-4">
         <div class="d-flex justify-content-between align-items-center mb-3 gap-3">
-          <span class="badge bg-yellow text-navy rounded-pill px-3 py-2" id="lightboxCounter">1 / 8</span>
+          <span class="badge bg-yellow text-navy rounded-pill px-3 py-2" id="lightboxCounter">1 / 15</span>
           <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Fechar"></button>
         </div>
         <div class="text-center">
@@ -2068,10 +2349,15 @@
 
   <!-- JavaScript Interativo -->
   <script>
-    // 1) Envio do formulário para o WhatsApp da Colorê com mensagem semi pronta
+    // 1) Envio do formulário para o WhatsApp da Colorê com validação amigável do mascote Bob
     const formContato = document.getElementById('formContato');
     const feedbackContato = document.getElementById('feedbackContato');
     const whatsappFallbackLink = document.getElementById('whatsappFallbackLink');
+    const bobContactBubble = document.getElementById('bobContactBubble');
+    const bobContactMascot = document.getElementById('bobContactMascot');
+    const bobInlineAlert = document.getElementById('bobInlineAlert');
+    const bobInlineTitle = document.getElementById('bobInlineTitle');
+    const bobInlineText = document.getElementById('bobInlineText');
     const WHATSAPP_COLORE = '5518981685713';
 
     function formatarDataBR(dataISO) {
@@ -2081,10 +2367,144 @@
       return `${partes[2]}/${partes[1]}/${partes[0]}`;
     }
 
+    function atualizarFalaBob(texto, estado = 'default', mostrarInline = false) {
+      if (bobContactBubble) {
+        bobContactBubble.classList.remove('is-alert', 'is-ready');
+        void bobContactBubble.offsetWidth;
+        bobContactBubble.textContent = texto;
+        if (estado === 'alert') {
+          bobContactBubble.classList.add('is-alert');
+        } else if (estado === 'ready') {
+          bobContactBubble.classList.add('is-ready');
+        }
+      }
+      if (bobContactMascot && estado === 'alert') {
+        bobContactMascot.classList.remove('is-alerting');
+        void bobContactMascot.offsetWidth;
+        bobContactMascot.classList.add('is-alerting');
+      }
+      if (bobInlineAlert && bobInlineText) {
+        if (mostrarInline) {
+          bobInlineAlert.classList.remove('d-none', 'is-ready');
+          void bobInlineAlert.offsetWidth;
+          if (estado === 'ready') {
+            bobInlineAlert.classList.add('is-ready');
+            if (bobInlineTitle) bobInlineTitle.textContent = 'Bob aprovou:';
+          } else {
+            if (bobInlineTitle) bobInlineTitle.textContent = 'Bob avisa:';
+          }
+          bobInlineText.textContent = texto;
+        } else {
+          bobInlineAlert.classList.add('d-none');
+          bobInlineAlert.classList.remove('is-ready');
+        }
+      }
+    }
+
     if (formContato) {
+      const camposObrigatorios = [
+        {
+          el: document.getElementById('nomeCompleto'),
+          hint: document.getElementById('erro-nomeCompleto'),
+          nome: 'Nome completo',
+          dicaCurta: 'Preencha seu nome completo para começarmos!',
+          msgIndividual: 'Opa! Faltou preencher o seu nome completo!'
+        },
+        {
+          el: document.getElementById('dataComemoracao'),
+          hint: document.getElementById('erro-dataComemoracao'),
+          nome: 'Data',
+          dicaCurta: 'Selecione a data da comemoração.',
+          msgIndividual: 'Ei! Me conta qual vai ser a data da comemoração!'
+        },
+        {
+          el: document.getElementById('localComemoracao'),
+          hint: document.getElementById('erro-localComemoracao'),
+          nome: 'Local',
+          dicaCurta: 'Informe onde vai ser a festa (buffet, salão, casa...).',
+          msgIndividual: 'Opa! Faltou informar o local da comemoração!'
+        },
+        {
+          el: document.getElementById('detalhes'),
+          hint: document.getElementById('erro-detalhes'),
+          nome: 'Detalhes',
+          dicaCurta: 'Conte um pouco sobre a festa ou o número de crianças.',
+          msgIndividual: 'Conta um pouquinho mais nos detalhes da festa!'
+        }
+      ];
+
+      function marcarCampo(campo, invalido) {
+        if (!campo.el) return;
+        campo.el.classList.toggle('is-invalid-bob', invalido);
+        if (invalido) {
+          campo.el.setAttribute('aria-invalid', 'true');
+          if (campo.hint) {
+            campo.hint.innerHTML = `<i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i><span>${campo.dicaCurta}</span>`;
+            campo.hint.classList.add('is-visible');
+          }
+        } else {
+          campo.el.removeAttribute('aria-invalid');
+          if (campo.hint) {
+            campo.hint.textContent = '';
+            campo.hint.classList.remove('is-visible');
+          }
+        }
+      }
+
+      let houveTentativaInvalida = false;
+
+      camposObrigatorios.forEach(campo => {
+        if (!campo.el) return;
+        const eventoLimpeza = campo.el.type === 'date' ? 'change' : 'input';
+        campo.el.addEventListener(eventoLimpeza, () => {
+          if (campo.el.value.trim()) {
+            marcarCampo(campo, false);
+          }
+          if (houveTentativaInvalida) {
+            const pendentes = camposObrigatorios.filter(c => c.el && !c.el.value.trim());
+            if (pendentes.length === 0) {
+              houveTentativaInvalida = false;
+              atualizarFalaBob('Tudo certinho! Agora é só enviar pro WhatsApp! 🎉', 'ready', true);
+            } else if (pendentes.length === 1) {
+              atualizarFalaBob(pendentes[0].msgIndividual, 'alert', true);
+            } else {
+              const nomes = pendentes.map(c => c.nome);
+              const lista = nomes.length === 2
+                ? `${nomes[0]} e ${nomes[1]}`
+                : `${nomes.slice(0, -1).join(', ')} e ${nomes[nomes.length - 1]}`;
+              atualizarFalaBob(`Falta preencher: ${lista}!`, 'alert', true);
+            }
+          }
+        });
+      });
+
       formContato.addEventListener('submit', function (event) {
         event.preventDefault();
 
+        const faltando = camposObrigatorios.filter(c => c.el && !c.el.value.trim());
+
+        camposObrigatorios.forEach(c => {
+          marcarCampo(c, !c.el || !c.el.value.trim());
+        });
+
+        if (faltando.length > 0) {
+          houveTentativaInvalida = true;
+          if (faltando.length === 1) {
+            atualizarFalaBob(faltando[0].msgIndividual, 'alert', true);
+          } else {
+            const nomes = faltando.map(c => c.nome);
+            const lista = nomes.length === 2
+              ? `${nomes[0]} e ${nomes[1]}`
+              : `${nomes.slice(0, -1).join(', ')} e ${nomes[nomes.length - 1]}`;
+            atualizarFalaBob(`Opa! Faltou preencher: ${lista}!`, 'alert', true);
+          }
+          feedbackContato.classList.add('d-none');
+          faltando[0].el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          faltando[0].el.focus({ preventScroll: true });
+          return;
+        }
+
+        houveTentativaInvalida = false;
         const nome = document.getElementById('nomeCompleto').value.trim();
         const data = formatarDataBR(document.getElementById('dataComemoracao').value);
         const local = document.getElementById('localComemoracao').value.trim();
@@ -2112,6 +2532,7 @@
           whatsappFallbackLink.href = urlWhatsApp;
         }
 
+        atualizarFalaBob('Ebaaa! Já estamos preparando o seu orçamento! 🎉', 'ready', false);
         feedbackContato.classList.remove('d-none');
         window.open(urlWhatsApp, '_blank', 'noopener,noreferrer');
       });
